@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Metrics">
+<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<title>Very Serious Metrics</title>
+<style>
+  :root {
+    --page: #eef0f5;
+    --sheet: #ffffff;
+    --ink: #151a2d;
+    --ink-2: #5b6377;
+    --line: #d9dde7;
+    --field: #f4f5f9;
+    --action: #2343d3;
+    --action-ink: #ffffff;
+    --danger: #b3261e;
+    --up-good: #006c10;
+
+    /* Tile fills: darker steps of the status hues so the text on them stays readable */
+    --green: #0b7a2a;
+    --green-ink: #ffffff;
+    --amber: #f6b40e;
+    --amber-ink: #0b0b0b;
+    --red: #c4282a;
+    --red-ink: #ffffff;
+    --none: #4a5266;
+    --none-ink: #ffffff;
+
+    --zone-green: #0aac23;
+    --zone-amber: #fbb315;
+    --zone-red: #dc3c3d;
+
+    --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0f1218;
+      --sheet: #1a1f2a;
+      --ink: #eef1f7;
+      --ink-2: #9ba5b8;
+      --line: #2d3443;
+      --field: #232937;
+      --action: #9db0ff;
+      --action-ink: #0b0f1f;
+      --danger: #ff8a80;
+      --up-good: #53c556;
+      --none: #3a4254;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+
+  .app {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 92px);
+  }
+
+  /* Masthead */
+  .mast { padding: 0 4px 12px; }
+  .title-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .tally { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .dot.green { background: var(--zone-green); }
+  .dot.amber { background: var(--zone-amber); }
+  .dot.red { background: var(--zone-red); }
+  .verdict { color: var(--ink); font-weight: 600; }
+
+  /* Board */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  @media (min-width: 560px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .board li { display: grid; }
+  .tile {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    width: 100%;
+    min-height: 116px;
+    padding: 10px 12px 9px;
+    border: 0;
+    border-radius: 14px;
+    text-align: left;
+    background: var(--none);
+    color: var(--none-ink);
+    transition: transform 0.12s ease;
+  }
+  .tile:active { transform: scale(0.97); }
+  .tile.green { background: var(--green); color: var(--green-ink); }
+  .tile.amber { background: var(--amber); color: var(--amber-ink); }
+  .tile.red { background: var(--red); color: var(--red-ink); }
+
+  .tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .state, .trend { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .state svg, .trend svg { width: 14px; height: 14px; flex: none; }
+  .trend { opacity: 0.92; }
+
+  .tile-name {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  .tile-desc {
+    margin-top: 2px;
+    font-size: 12px;
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tile-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .value {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .value b {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .value span {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .spark { flex: none; display: block; }
+
+  /* Empty board */
+  .empty {
+    padding: 36px 20px;
+    border: 2px dashed var(--line);
+    border-radius: 14px;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  .empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
+
+  /* Bottom bar */
+  .bar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: center;
+    padding: 12px 12px calc(env(safe-area-inset-bottom) + 12px);
+    background: linear-gradient(to top, var(--page) 62%, transparent);
+    pointer-events: none;
+  }
+  .bar .btn { pointer-events: auto; min-width: 200px; box-shadow: 0 6px 18px rgba(21, 26, 45, 0.22); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--action);
+    color: var(--action-ink);
+    font-weight: 700;
+  }
+  .btn.quiet { background: var(--field); color: var(--ink); }
+  .btn.text { background: none; color: var(--danger); padding: 0 8px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Sheets */
+  dialog {
+    width: 100%;
+    max-width: 520px;
+    max-height: 92dvh;
+    margin: auto auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    background: var(--sheet);
+    color: var(--ink);
+    overflow: auto;
+  }
+  @media (min-width: 560px) { dialog { margin: auto; border-radius: 22px; } }
+  dialog::backdrop { background: rgba(10, 13, 24, 0.55); }
+  dialog[open] { animation: rise 0.2s ease-out; }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    dialog[open] { animation: none; }
+    .tile { transition: none; }
+  }
+  .sheet { padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px); }
+  .sheet-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .sheet-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; overflow-wrap: anywhere; }
+  .close {
+    flex: none;
+    width: 36px; height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--field);
+    display: grid;
+    place-items: center;
+  }
+  .close svg { width: 16px; height: 16px; }
+
+  /* Detail sheet */
+  .d-desc { margin: 0 0 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .d-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .d-main .value b { font-size: 48px; }
+  .d-main .value span { font-size: 16px; }
+  .d-state { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+    padding: 0 12px 0 8px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--none);
+    color: var(--none-ink);
+  }
+  .chip svg { width: 15px; height: 15px; }
+  .chip.green { background: var(--green); color: var(--green-ink); }
+  .chip.amber { background: var(--amber); color: var(--amber-ink); }
+  .chip.red { background: var(--red); color: var(--red-ink); }
+  .chip.plain { background: var(--field); color: var(--ink); }
+  .d-trend { margin: 10px 0 0; font-size: 15px; }
+  .d-trend.good { color: var(--up-good); font-weight: 600; }
+  .d-trend.bad { color: var(--danger); font-weight: 600; }
+
+  .meter-wrap { margin-top: 18px; }
+  .meter { position: relative; display: flex; gap: 2px; height: 8px; }
+  .meter i { display: block; height: 100%; border-radius: 4px; min-width: 6px; }
+  .meter i.green { background: var(--zone-green); }
+  .meter i.amber { background: var(--zone-amber); }
+  .meter i.red { background: var(--zone-red); }
+  .meter .pin {
+    position: absolute;
+    top: 50%;
+    width: 16px; height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--sheet);
+  }
+  .limits { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+
+  .log {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .log input { flex: 1; min-width: 0; }
+  .d-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+  /* Forms */
+  label, legend { display: block; margin: 0 0 5px; padding: 0; font-size: 14px; font-weight: 700; }
+  .hint { font-weight: 400; color: var(--ink-2); }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--field);
+    font-size: 16px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 20px, calc(100% - 14px) 20px;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 36px;
+  }
+  textarea { min-height: 68px; resize: vertical; }
+  .field { margin-bottom: 14px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); }
+  .seg label { margin: 0; font-weight: 600; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: grid; place-items: center; min-height: 38px; border-radius: 10px; font-size: 15px; }
+  .seg input:checked + span { background: var(--action); color: var(--action-ink); }
+  .seg input:focus-visible + span { outline: 3px solid var(--action); outline-offset: 2px; }
+  .error { margin: 0 0 12px; color: var(--danger); font-size: 14px; font-weight: 600; }
+  .error:empty { display: none; }
+  .form-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+  .form-actions .right { display: flex; gap: 8px; margin-left: auto; }
+  .units-title { margin: 16px 0 6px; font-size: 14px; font-weight: 700; }
+  .units { display: flex; flex-wrap: wrap; gap: 6px; }
+  .unit-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; padding: 0 10px 0 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--field); font-size: 14px; font-weight: 600;
+  }
+  .unit-chip svg { width: 12px; height: 12px; }
+  .board-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="mast">
+    <button class="title-btn" id="titleBtn" type="button" aria-label="Rename this board"></button>
+    <div class="summary" id="summary" aria-live="polite"></div>
+  </header>
+  <main>
+    <ul class="board" id="board"></ul>
+    <div class="empty" id="empty" hidden>
+      <strong>No metrics yet</strong>
+      Add one to start measuring something that probably doesn't need measuring.
+    </div>
+  </main>
+</div>
+
+<div class="bar">
+  <button class="btn" id="addBtn" type="button">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+    Add metric
+  </button>
+</div>
+
+<!-- Metric detail -->
+<dialog id="detail" aria-labelledby="dName">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="dName"></h2>
+      <button class="close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <p class="d-desc" id="dDesc"></p>
+    <div class="d-main">
+      <div class="value" id="dValue"></div>
+      <div id="dSpark"></div>
+    </div>
+    <div class="d-state" id="dState"></div>
+    <p class="d-trend" id="dTrend"></p>
+    <div class="meter-wrap" id="dMeterWrap">
+      <div class="meter" id="dMeter" role="img"></div>
+      <p class="limits" id="dLimits"></p>
+    </div>
+    <form class="log" id="logForm">
+      <input type="number" step="any" inputmode="decimal" id="logValue" placeholder="New value" aria-label="New value" required>
+      <button class="btn" type="submit">Log value</button>
+    </form>
+    <div class="d-actions">
+      <button class="btn quiet" type="button" id="editBtn">Edit metric</button>
+      <button class="btn text" type="button" id="undoBtn">Undo last value</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Add / edit metric -->
+<dialog id="editor" aria-labelledby="eTitle">
+  <form class="sheet" id="editForm" novalidate>
+    <div class="sheet-head">
+      <h2 id="eTitle">Add metric</h2>
+      <button class="close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="fName">Metric name</label>
+      <input type="text" id="fName" maxlength="60" placeholder="Dad jokes landed" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="fDesc">Description <span class="hint">(optional)</span></label>
+      <textarea id="fDesc" maxlength="200" placeholder="What it measures and why it matters deeply"></textarea>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="fValue">Value</label>
+        <input type="number" step="any" inputmode="decimal" id="fValue" placeholder="7">
+      </div>
+      <div class="field">
+        <label for="fUnit">Measured in</label>
+        <select id="fUnit"></select>
+      </div>
+    </div>
+    <div class="field" id="customWrap" hidden>
+      <label for="fCustom">Your own unit</label>
+      <input type="text" id="fCustom" maxlength="14" placeholder="cups, naps, km" autocomplete="off" autocapitalize="off">
+    </div>
+
+    <fieldset>
+      <legend>Which way is good?</legend>
+      <div class="seg">
+        <label><input type="radio" name="dir" value="up" checked><span>Higher is better</span></label>
+        <label><input type="radio" name="dir" value="down"><span>Lower is better</span></label>
+      </div>
+    </fieldset>
+
+    <div class="pair">
+      <div class="field">
+        <label for="fGreen" id="lGreen">Green at or above</label>
+        <input type="number" step="any" inputmode="decimal" id="fGreen" placeholder="No limit">
+      </div>
+      <div class="field">
+        <label for="fRed" id="lRed">Red at or below</label>
+        <input type="number" step="any" inputmode="decimal" id="fRed" placeholder="No limit">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fTrend">Trend</label>
+      <select id="fTrend">
+        <option value="auto">Work it out from logged values</option>
+        <option value="up">Always show trending up</option>
+        <option value="down">Always show trending down</option>
+        <option value="flat">Always show steady</option>
+      </select>
+    </div>
+
+    <p class="error" id="eError" role="alert"></p>
+    <div class="form-actions">
+      <button class="btn text" type="button" id="deleteBtn">Delete metric</button>
+      <div class="right">
+        <button class="btn" type="submit" id="saveBtn">Add metric</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Board settings -->
+<dialog id="boardDlg" aria-labelledby="bTitle">
+  <form class="sheet" id="boardForm">
+    <div class="sheet-head">
+      <h2 id="bTitle">Board</h2>
+      <button class="close" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <div class="field">
+      <label for="fTitle">Board name</label>
+      <input type="text" id="fTitle" maxlength="40" autocomplete="off">
+    </div>
+    <div class="form-actions">
+      <div class="right"><button class="btn" type="submit">Save name</button></div>
+    </div>
+    <div id="unitsWrap" hidden>
+      <p class="units-title">Your own units</p>
+      <div class="units" id="unitsList"></div>
+    </div>
+    <div class="board-tools">
+      <button class="btn text" type="button" id="clearBtn">Delete all metrics</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var KEY = 'very-serious-metrics-v1';
+  var MAX_HISTORY = 12;
+
+  var ICONS = {
+    green: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>',
+    amber: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 3v6"/><path d="M8 12.6v.2"/></svg>',
+    red: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+    none: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>',
+    up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8M6 4h6v6"/></svg>',
+    down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l9 8M6 12h6V6"/></svg>',
+    flat: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9.5 4.5L13 8l-3.5 3.5"/></svg>'
+  };
+  var STATE_LABEL = { green: 'Green', amber: 'Amber', red: 'Red', none: 'No limits' };
+  var TREND_LABEL = { up: 'Trending up', down: 'Trending down', flat: 'Steady' };
+  var TILE_TREND = { up: 'Increasing', down: 'Declining', flat: 'Steady' };
+  var UNITS = [
+    { value: '', label: 'Count' },
+    { value: '%', label: 'Percentage (%)' },
+    { value: 'people', label: 'People' },
+    { value: 'FTE', label: 'FTE' },
+    { value: '$', label: 'Dollars ($)' },
+    { value: 'hrs', label: 'Hours' },
+    { value: 'days', label: 'Days' },
+    { value: '/ 10', label: 'Score out of 10' }
+  ];
+  var CUSTOM = '__custom__';
+
+  function uid() {
+    return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'm' + Date.now() + Math.random().toString(16).slice(2);
+  }
+
+  function seed() {
+    return {
+      title: 'Very Serious Metrics',
+      units: [],
+      metrics: [
+        { id: uid(), name: 'Dad jokes landed', desc: 'Groans count as a pass.', unit: 'per day', dir: 'up', green: 5, red: 2, trend: 'auto', history: [3, 4, 4, 6, 7] },
+        { id: uid(), name: 'Washing-up crew', desc: 'Staffing level at the sink after dinner.', unit: 'FTE', dir: 'up', green: 2, red: 1, trend: 'auto', history: [2, 1.5, 1.5, 0.5] },
+        { id: uid(), name: 'Snacks unaccounted for', desc: 'Pantry stocktake variance. Nobody knows anything.', unit: '', dir: 'down', green: 1, red: 5, trend: 'auto', history: [2, 4, 3, 3] },
+        { id: uid(), name: 'Awake past 9pm', desc: 'Household members still upright.', unit: 'people', dir: 'up', green: 4, red: 1, trend: 'auto', history: [4, 3, 3, 2] },
+        { id: uid(), name: 'Coffees before speaking', desc: 'Cups needed before anyone gets a full sentence.', unit: 'cups', dir: 'down', green: 1, red: 3, trend: 'auto', history: [3, 2, 2, 1] },
+        { id: uid(), name: 'Couch occupancy', desc: 'Share of the evening spent horizontal.', unit: '%', dir: 'up', green: 80, red: 40, trend: 'auto', history: [70, 76, 85, 92] }
+      ]
+    };
+  }
+
+  // Storage: saved in this browser where allowed, otherwise kept for this visit only.
+  var data;
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.metrics)) {
+          if (!Array.isArray(parsed.units)) parsed.units = [];
+          return parsed;
+        }
+      }
+    } catch (e) { /* fall through to a fresh board */ }
+    return seed();
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* in-memory only */ }
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function fmt(n) {
+    if (!isNum(n)) return '–';
+    var abs = Math.abs(n);
+    if (abs >= 1e6) return (n / 1e6).toFixed(abs >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+    if (abs >= 1e4) return (n / 1e3).toFixed(abs >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K';
+    return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(n);
+  }
+  function current(m) { return m.history[m.history.length - 1]; }
+
+  function statusOf(m) {
+    var v = current(m), g = m.green, r = m.red, up = m.dir === 'up';
+    var hasG = isNum(g), hasR = isNum(r);
+    if (!hasG && !hasR) return 'none';
+    var meetsGreen = hasG && (up ? v >= g : v <= g);
+    var hitsRed = hasR && (up ? v <= r : v >= r);
+    if (meetsGreen) return 'green';
+    if (hitsRed) return 'red';
+    if (hasG && hasR) return 'amber';
+    return hasG ? 'red' : 'green';
+  }
+
+  function trendOf(m) {
+    var v = current(m);
+    var prev = m.history.length > 1 ? m.history[m.history.length - 2] : null;
+    var way;
+    if (m.trend && m.trend !== 'auto') way = m.trend;
+    else if (prev === null) way = null;
+    else way = v > prev ? 'up' : v < prev ? 'down' : 'flat';
+    var tone = 'neutral';
+    if (way === 'up' || way === 'down') tone = (way === 'up') === (m.dir === 'up') ? 'good' : 'bad';
+    return { way: way, tone: tone, prev: prev, forced: m.trend && m.trend !== 'auto' };
+  }
+
+  function valueHTML(m) {
+    var unit = (m.unit || '').trim();
+    var v = fmt(current(m));
+    if (/^[$£€¥]$/.test(unit)) return '<b>' + esc(unit) + v + '</b>';
+    if (unit === '%') return '<b>' + v + '%</b>';
+    return '<b>' + v + '</b>' + (unit ? '<span>' + esc(unit) + '</span>' : '');
+  }
+  function valueText(m) {
+    var unit = (m.unit || '').trim();
+    var v = fmt(current(m));
+    if (/^[$£€¥]$/.test(unit)) return unit + v;
+    if (unit === '%') return v + '%';
+    return v + (unit ? ' ' + unit : '');
+  }
+
+  function spark(values, w, h, strokeOpacity) {
+    if (values.length < 2) return '';
+    var pts = values.slice(-MAX_HISTORY);
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+    var span = hi - lo || 1, pad = 5;
+    var step = (w - pad * 2) / (pts.length - 1);
+    var xy = pts.map(function (p, i) {
+      return [pad + i * step, pad + (h - pad * 2) * (1 - (p - lo) / span)];
+    });
+    var last = xy[xy.length - 1];
+    return '<svg class="spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
+      '<polyline fill="none" stroke="currentColor" stroke-opacity="' + strokeOpacity + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' +
+      xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' +
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4" fill="currentColor"/></svg>';
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var board = $('board');
+
+  function verdict(counts, total) {
+    if (!total) return '';
+    var rated = counts.green + counts.amber + counts.red;
+    if (!rated) return 'Nothing has limits. Nothing can go wrong.';
+    if (counts.green === rated) return 'All green. Suspicious.';
+    if (counts.red === rated) return 'All red. Convene an emergency meeting.';
+    if (counts.red > counts.green) return 'Questions will be asked.';
+    if (counts.red === 0) return 'Cautiously smug.';
+    return 'Could be worse.';
+  }
+
+  function render() {
+    $('titleBtn').textContent = data.title || 'Very Serious Metrics';
+    document.title = data.title || 'Very Serious Metrics';
+
+    var counts = { green: 0, amber: 0, red: 0, none: 0 };
+    board.innerHTML = data.metrics.map(function (m) {
+      var s = statusOf(m), t = trendOf(m);
+      counts[s]++;
+      var aria = m.name + ', ' + valueText(m) + ', ' + STATE_LABEL[s] + (t.way ? ', ' + TREND_LABEL[t.way] : '');
+      return '<li><button type="button" class="tile ' + s + '" data-id="' + esc(m.id) + '" aria-label="' + esc(aria) + '">' +
+        '<span class="tile-top">' +
+          '<span class="state">' + ICONS[s] + STATE_LABEL[s] + '</span>' +
+          (t.way ? '<span class="trend">' + ICONS[t.way] + TILE_TREND[t.way] + '</span>' : '') +
+        '</span>' +
+        '<span class="tile-name">' + esc(m.name) + '</span>' +
+        '<span class="tile-desc">' + esc(m.desc || '') + '</span>' +
+        '<span class="tile-foot"><span class="value">' + valueHTML(m) + '</span>' + spark(m.history, 58, 26, 0.6) + '</span>' +
+        '</button></li>';
+    }).join('');
+
+    $('empty').hidden = data.metrics.length > 0;
+    board.hidden = data.metrics.length === 0;
+
+    var parts = ['green', 'amber', 'red'].filter(function (k) { return counts[k]; }).map(function (k) {
+      return '<span class="tally"><span class="dot ' + k + '"></span>' + counts[k] + ' ' + k + '</span>';
+    });
+    var v = verdict(counts, data.metrics.length);
+    $('summary').innerHTML = parts.join('') + (v ? '<span class="verdict">' + esc(v) + '</span>' : '');
+  }
+
+  /* ---------- Detail sheet ---------- */
+  var detail = $('detail');
+  var openId = null;
+  function find(id) { return data.metrics.filter(function (m) { return m.id === id; })[0]; }
+
+  function limitsText(m) {
+    var up = m.dir === 'up', bits = [];
+    if (isNum(m.green)) bits.push('Green at ' + fmt(m.green) + (up ? ' or more' : ' or less'));
+    if (isNum(m.red)) bits.push((bits.length ? 'red' : 'Red') + ' at ' + fmt(m.red) + (up ? ' or less' : ' or more'));
+    return bits.length ? bits.join(', ') + '.' : '';
+  }
+
+  function meterHTML(m) {
+    var v = current(m), up = m.dir === 'up';
+    var marks = [m.green, m.red].filter(isNum);
+    if (!marks.length) return '';
+    var all = marks.concat([v]);
+    var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var pad = (hi - lo || Math.abs(hi) || 1) * 0.2;
+    lo -= pad; hi += pad;
+    var span = hi - lo;
+    var cuts = marks.slice().sort(function (a, b) { return a - b; });
+    var order;
+    if (marks.length === 2) order = up ? ['red', 'amber', 'green'] : ['green', 'amber', 'red'];
+    else if (isNum(m.green)) order = up ? ['red', 'green'] : ['green', 'red'];
+    else order = up ? ['red', 'green'] : ['green', 'red'];
+    var edges = [lo].concat(cuts, [hi]);
+    var segs = order.map(function (zone, i) {
+      return '<i class="' + zone + '" style="flex:' + Math.max(edges[i + 1] - edges[i], 0.0001) / span + ' 1 0"></i>';
+    }).join('');
+    var pct = Math.min(100, Math.max(0, (v - lo) / span * 100));
+    return segs + '<span class="pin" style="left:' + pct.toFixed(1) + '%"></span>';
+  }
+
+  function trendSentence(m, t) {
+    if (!t.way) return 'No trend yet. Log another value to see one.';
+    if (t.forced) return TREND_LABEL[t.way] + (t.tone === 'good' ? ', which is good.' : t.tone === 'bad' ? ', which is not good.' : '.');
+    if (t.way === 'flat') return 'Steady, no change from last time.';
+    var diff = Math.abs(current(m) - t.prev);
+    return (t.tone === 'good' ? 'Improving' : 'Declining') + ', ' + t.way + ' ' + fmt(diff) + ' from ' + fmt(t.prev) + '.';
+  }
+
+  function showDetail(id) {
+    var m = find(id);
+    if (!m) return;
+    openId = id;
+    var s = statusOf(m), t = trendOf(m);
+    $('dName').textContent = m.name;
+    $('dDesc').textContent = m.desc || '';
+    $('dDesc').hidden = !m.desc;
+    $('dValue').innerHTML = valueHTML(m);
+    $('dSpark').innerHTML = spark(m.history, 120, 44, 0.45);
+    $('dState').innerHTML =
+      '<span class="chip ' + s + '">' + ICONS[s] + STATE_LABEL[s] + '</span>' +
+      (t.way ? '<span class="chip plain">' + ICONS[t.way] + TREND_LABEL[t.way] + '</span>' : '');
+    var dt = $('dTrend');
+    dt.textContent = trendSentence(m, t);
+    dt.className = 'd-trend' + (t.tone === 'good' ? ' good' : t.tone === 'bad' ? ' bad' : '');
+    var meter = meterHTML(m);
+    $('dMeterWrap').hidden = !meter;
+    $('dMeter').innerHTML = meter;
+    $('dMeter').setAttribute('aria-label', 'Value ' + valueText(m) + '. ' + limitsText(m));
+    $('dLimits').textContent = limitsText(m);
+    $('logValue').value = '';
+    $('undoBtn').hidden = m.history.length < 2;
+    if (!detail.open) detail.showModal();
+  }
+
+  board.addEventListener('click', function (e) {
+    var tile = e.target.closest('.tile');
+    if (tile) showDetail(tile.dataset.id);
+  });
+
+  $('logForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = find(openId), v = parseFloat($('logValue').value);
+    if (!m || !isNum(v)) return;
+    m.history.push(v);
+    if (m.history.length > MAX_HISTORY) m.history = m.history.slice(-MAX_HISTORY);
+    save(); render(); showDetail(openId);
+  });
+
+  $('undoBtn').addEventListener('click', function () {
+    var m = find(openId);
+    if (!m || m.history.length < 2) return;
+    m.history.pop();
+    save(); render(); showDetail(openId);
+  });
+
+  /* ---------- Add / edit ---------- */
+  var editor = $('editor');
+  var editingId = null;
+
+  function dirValue() { return document.querySelector('input[name="dir"]:checked').value; }
+  function syncLimitLabels() {
+    var up = dirValue() === 'up';
+    $('lGreen').textContent = up ? 'Green at or above' : 'Green at or below';
+    $('lRed').textContent = up ? 'Red at or below' : 'Red at or above';
+  }
+  document.querySelectorAll('input[name="dir"]').forEach(function (r) { r.addEventListener('change', syncLimitLabels); });
+
+  function unitOptions(selected) {
+    var known = UNITS.map(function (u) { return u.value; });
+    var own = [];
+    data.units.concat(data.metrics.map(function (x) { return (x.unit || '').trim(); }), [selected || ''])
+      .forEach(function (u) { if (u && known.indexOf(u) < 0 && own.indexOf(u) < 0) own.push(u); });
+    $('fUnit').innerHTML = UNITS.concat(own.map(function (u) { return { value: u, label: u }; }))
+      .map(function (u) { return '<option value="' + esc(u.value) + '">' + esc(u.label) + '</option>'; }).join('') +
+      '<option value="' + CUSTOM + '">Add your own\u2026</option>';
+    $('fUnit').value = selected || '';
+    syncCustom();
+  }
+  function syncCustom() {
+    var on = $('fUnit').value === CUSTOM;
+    $('customWrap').hidden = !on;
+    if (on) $('fCustom').focus();
+  }
+  $('fUnit').addEventListener('change', syncCustom);
+
+  function openEditor(m) {
+    editingId = m ? m.id : null;
+    $('eTitle').textContent = m ? 'Edit metric' : 'Add metric';
+    $('saveBtn').textContent = m ? 'Save changes' : 'Add metric';
+    $('deleteBtn').hidden = !m;
+    $('fName').value = m ? m.name : '';
+    $('fDesc').value = m ? (m.desc || '') : '';
+    $('fValue').value = m ? current(m) : '';
+    $('fCustom').value = '';
+    unitOptions(m ? (m.unit || '').trim() : '');
+    document.querySelector('input[name="dir"][value="' + (m ? m.dir : 'up') + '"]').checked = true;
+    $('fGreen').value = m && isNum(m.green) ? m.green : '';
+    $('fRed').value = m && isNum(m.red) ? m.red : '';
+    $('fTrend').value = m ? (m.trend || 'auto') : 'auto';
+    $('eError').textContent = '';
+    syncLimitLabels();
+    editor.showModal();
+  }
+
+  function numOrNull(id) {
+    var raw = $(id).value.trim();
+    if (raw === '') return null;
+    var n = parseFloat(raw);
+    return isNum(n) ? n : NaN;
+  }
+
+  $('editForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('fName').value.trim();
+    var value = numOrNull('fValue'), green = numOrNull('fGreen'), red = numOrNull('fRed');
+    var dir = dirValue(), err = '';
+    if (!name) err = 'Give the metric a name.';
+    else if (value === null || isNaN(value)) err = 'Enter a number for the value.';
+    else if ((green !== null && isNaN(green)) || (red !== null && isNaN(red))) err = 'Limits need to be numbers, or left blank.';
+    else if (green !== null && red !== null && (dir === 'up' ? green <= red : green >= red)) {
+      err = dir === 'up'
+        ? 'When higher is better, the green limit needs to be above the red limit.'
+        : 'When lower is better, the green limit needs to be below the red limit.';
+    }
+    var unit = $('fUnit').value;
+    if (!err && unit === CUSTOM) {
+      unit = $('fCustom').value.trim();
+      if (!unit) err = 'Type your own unit, or pick one from the list.';
+    }
+    if (err) { $('eError').textContent = err; return; }
+    if (unit && data.units.indexOf(unit) < 0 && !UNITS.some(function (u) { return u.value === unit; })) data.units.push(unit);
+
+    var fields = {
+      name: name, desc: $('fDesc').value.trim(), unit: unit,
+      dir: dir, green: green, red: red, trend: $('fTrend').value
+    };
+    var m = editingId ? find(editingId) : null;
+    if (m) {
+      Object.keys(fields).forEach(function (k) { m[k] = fields[k]; });
+      m.history[m.history.length - 1] = value;   // editing corrects the current value
+    } else {
+      fields.id = uid();
+      fields.history = [value];
+      data.metrics.push(fields);
+    }
+    save(); render();
+    editor.close();
+    if (m && detail.open) showDetail(m.id);
+  });
+
+  $('addBtn').addEventListener('click', function () { openEditor(null); });
+  $('editBtn').addEventListener('click', function () { openEditor(find(openId)); });
+  $('deleteBtn').addEventListener('click', function () {
+    var m = find(editingId);
+    if (!m || !confirm('Delete "' + m.name + '"? This can\'t be undone.')) return;
+    data.metrics = data.metrics.filter(function (x) { return x.id !== editingId; });
+    save(); render();
+    editor.close();
+    if (detail.open) detail.close();
+  });
+
+  /* ---------- Board settings ---------- */
+  var boardDlg = $('boardDlg');
+  function renderUnits() {
+    $('unitsWrap').hidden = data.units.length === 0;
+    $('unitsList').innerHTML = data.units.map(function (u, i) {
+      return '<button type="button" class="unit-chip" data-i="' + i + '" aria-label="Remove ' + esc(u) + '">' + esc(u) +
+        '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>';
+    }).join('');
+  }
+  $('unitsList').addEventListener('click', function (e) {
+    var chip = e.target.closest('.unit-chip');
+    if (!chip) return;
+    data.units.splice(+chip.dataset.i, 1);
+    save(); renderUnits();
+  });
+  $('titleBtn').addEventListener('click', function () {
+    renderUnits();
+    $('fTitle').value = data.title || '';
+    boardDlg.showModal();
+  });
+  $('boardForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    data.title = $('fTitle').value.trim() || 'Very Serious Metrics';
+    save(); render();
+    boardDlg.close();
+  });
+  $('clearBtn').addEventListener('click', function () {
+    if (!data.metrics.length || !confirm('Delete all ' + data.metrics.length + ' metrics? This can\'t be undone.')) return;
+    data.metrics = [];
+    save(); render();
+    boardDlg.close();
+  });
+
+  /* ---------- Closing sheets ---------- */
+  document.querySelectorAll('dialog').forEach(function (dlg) {
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+    });
+  });
+
+  data = load();
+  render();
+})();
+</script>
+</body>
+</html>
