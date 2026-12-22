@@ -75,9 +75,7 @@
   :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
 
   .app {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: calc(env(safe-area-inset-top) + 14px) 12px calc(env(safe-area-inset-bottom) + 92px);
+    padding: calc(env(safe-area-inset-top) + 14px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 76px) max(12px, env(safe-area-inset-left));
   }
 
   /* Masthead */
@@ -110,30 +108,32 @@
   .dot.amber { background: var(--zone-amber); }
   .dot.red { background: var(--zone-red); }
   .verdict { color: var(--ink); font-weight: 600; }
-  .ver { margin: 10px 4px 0; text-align: right; font-size: 11px; color: var(--ink-2); opacity: 0.6; }
+  .ver { margin: 4px 4px 0; line-height: 14px; text-align: right; font-size: 11px; color: var(--ink-2); opacity: 0.6; }
 
-  /* Board */
+  /* Board: the script shares the screen between the tiles (columns, row height, type size) */
   .board {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+    grid-auto-rows: var(--row, 116px);
     gap: 8px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  @media (min-width: 560px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  .board li { display: grid; }
+  .board li { display: grid; min-width: 0; }
   .tile {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
+    height: 100%;
     min-width: 0;
     overflow: hidden;
-    min-height: 116px;
-    padding: 10px 12px 9px;
+    padding: 0.62em 0.75em 0.56em;
     border: 0;
     border-radius: 14px;
+    font-size: 16px;
     text-align: left;
     background: var(--none);
     color: var(--none-ink);
@@ -148,17 +148,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    font-size: 12px;
+    gap: 0.5em;
+    font-size: 0.75em;
     font-weight: 700;
   }
-  .state, .trend { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .state svg, .trend svg { width: 14px; height: 14px; flex: none; }
+  .state, .trend { display: inline-flex; align-items: center; gap: 0.33em; white-space: nowrap; }
+  .state svg, .trend svg { width: 1.17em; height: 1.17em; flex: none; }
   .trend { opacity: 0.92; }
 
+  .tile-top, .tile-head, .tile-foot { flex: none; }
+  .tile-head { display: block; margin-top: 0.4em; }
   .tile-name {
-    margin-top: 6px;
-    font-size: 15px;
+    font-size: 0.94em;
     font-weight: 700;
     line-height: 1.2;
     display: -webkit-box;
@@ -167,20 +168,28 @@
     overflow: hidden;
     overflow-wrap: anywhere;
   }
+  /* The description takes whatever height is left; the script trims it to whole lines */
   .tile-desc {
-    margin-top: 2px;
-    font-size: 12px;
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: 0.15em;
+    font-size: 0.75em;
+    line-height: 1.35;
     opacity: 0.85;
-    white-space: nowrap;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
     overflow: hidden;
-    text-overflow: ellipsis;
+    overflow-wrap: anywhere;
   }
   .tile-foot {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 8px;
-    margin-top: 6px;
+    gap: 0.5em;
+    margin-top: auto;
+    padding-top: 0.4em;
+    min-width: 0;
   }
   .value {
     display: flex;
@@ -195,8 +204,23 @@
     letter-spacing: -0.02em;
     line-height: 1;
   }
-  .value.long b { font-size: 26px; }
-  .value.longer b { font-size: 21px; }
+  .tile .value { gap: 0.25em; }
+  .tile .value b { font-size: var(--vf, 32px); }
+  .tile .value span { font-size: 0.75em; }
+
+  /* Short tiles drop the description and tighten up */
+  .tile.tight { padding: 0.45em 0.75em 0.4em; }
+  .tile.tight .tile-desc { display: none; }
+  .tile.tight .tile-name { -webkit-line-clamp: 1; }
+  .tile.tight .tile-head { margin-top: 0.25em; }
+  .tile.tight .tile-foot { padding-top: 0.25em; }
+
+  /* Big tiles: the value gets its own row and the history runs full width underneath */
+  .tile.hero .tile-foot { flex-direction: column; align-items: stretch; }
+  .tile.hero .value { flex-wrap: wrap; row-gap: 0; }
+  .tile.hero .value span { font-size: max(14px, calc(var(--vf) * 0.26)); }
+  .tile.hero .spark { width: 100%; margin-top: 0.3em; }
+
   .value span {
     font-size: 12px;
     font-weight: 600;
@@ -597,7 +621,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.2';
+  var VERSION = '1.3';
   var KEY = 'very-serious-metrics-v1';
   var MAX_HISTORY = 120;
 
@@ -722,20 +746,21 @@
     return v + (unit ? ' ' + unit : '');
   }
 
-  function spark(values, w, h, strokeOpacity, points) {
+  function spark(values, w, h, strokeOpacity, points, weight) {
     if (values.length < 2) return '';
+    weight = weight || 1;
     var pts = values.slice(-points);
     var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
-    var span = hi - lo || 1, pad = 5;
+    var span = hi - lo || 1, r = 4 * weight, pad = r + 1;
     var step = (w - pad * 2) / (pts.length - 1);
     var xy = pts.map(function (p, i) {
       return [pad + i * step, pad + (h - pad * 2) * (1 - (p - lo) / span)];
     });
     var last = xy[xy.length - 1];
     return '<svg class="spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
-      '<polyline fill="none" stroke="currentColor" stroke-opacity="' + strokeOpacity + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="' +
+      '<polyline fill="none" stroke="currentColor" stroke-opacity="' + strokeOpacity + '" stroke-width="' + (2 * weight) + '" stroke-linecap="round" stroke-linejoin="round" points="' +
       xy.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' +
-      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4" fill="currentColor"/></svg>';
+      '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="' + r + '" fill="currentColor"/></svg>';
   }
 
   var $ = function (id) { return document.getElementById(id); };
@@ -752,35 +777,111 @@
     return 'Could be worse.';
   }
 
+  /* Share the screen between the tiles: pick the column count whose tiles are closest to a
+     comfortable shape, and fall back to a scrolling two-up grid when there are too many to fit. */
+  var GAP = 8, MIN_H = 84, MIN_W = 165, SHAPE = 1.45;
+  function planBoard(n) {
+    var app = document.querySelector('.app');
+    var W = board.clientWidth;
+    var H = window.innerHeight - board.getBoundingClientRect().top - window.scrollY -
+      parseFloat(getComputedStyle(app).paddingBottom) - $('ver').offsetHeight - 5;
+    var best = null, maxCols = Math.max(1, Math.min(6, Math.floor((W + GAP) / (MIN_W + GAP))));
+    for (var c = 1; c <= Math.min(maxCols, n); c++) {
+      var rows = Math.ceil(n / c);
+      var w = (W - GAP * (c - 1)) / c, h = Math.floor((H - GAP * (rows - 1)) / rows);
+      if (h < MIN_H) continue;
+      var score = Math.abs(Math.log(w / h / SHAPE)) + 0.15 * (c * rows - n);   // prefer fewer leftover cells
+      if (!best || score < best.score) best = { cols: c, rows: rows, w: w, h: h, score: score };
+    }
+    if (!best) {
+      var cols = Math.max(Math.min(2, maxCols), Math.min(maxCols, Math.floor(W / 190)));
+      best = { cols: cols, rows: Math.ceil(n / cols), w: (W - GAP * (cols - 1)) / cols, h: 120 };
+    }
+    best.W = W;
+    return best;
+  }
+
+  function tileHTML(m, s, t, w, h, span) {
+    var unit = (m.unit || '').trim(), glued = unit === '%' || /^[$£€¥]$/.test(unit);
+    var chars = fmt(current(m)).length + (glued ? 1 : 0);
+    var unitChars = glued ? 0 : unit.length;
+    var hero = h >= 230 || (h >= 190 && w / h < 1.1);
+    var k = Math.max(1, hero ? Math.min(w / 175, h / 190, 1.9) : Math.min(w / 175, h / 118, 2.2));
+    var em = 16 * k, inner = w - 1.5 * em;
+    var cls = 'tile ' + s, vf, sparkHTML;
+    if (hero) {
+      cls += ' hero';
+      vf = Math.min(h * 0.26, inner / (chars * 0.62 + unitChars * 0.17 + 0.2), 220);
+      var sh = Math.round(Math.max(36, Math.min(150, h * 0.18)));
+      sparkHTML = spark(m.history, Math.round(inner), sh, 0.6, 24, Math.min(1.75, Math.max(1.25, k * 0.8)));
+    } else {
+      if (h < 108 * k) cls += ' tight';
+      vf = 32 * k * (cls.indexOf('tight') > 0 ? 0.85 : 1) * (chars >= 6 ? 0.66 : chars >= 4 ? 0.81 : 1);
+      var need = chars * 0.62 * vf + (unitChars ? unitChars * 0.42 * em + 6 : 0);
+      if (need > inner) vf = Math.max(15, vf * inner / need);
+      var sw = Math.round(58 * k), sh2 = Math.round(26 * k);
+      sparkHTML = need + sw + 10 <= inner ? spark(m.history, sw, sh2, 0.6, 12, Math.min(1.5, k)) : '';
+    }
+    var aria = m.name + ', ' + valueText(m) + ', ' + STATE_LABEL[s] + (t.way ? ', ' + TREND_LABEL[t.way] : '');
+    return '<li' + (span > 1 ? ' style="grid-column: span ' + span + '"' : '') + '>' +
+      '<button type="button" class="' + cls + '" data-id="' + esc(m.id) + '" aria-label="' + esc(aria) + '"' +
+      ' style="font-size:' + em.toFixed(1) + 'px;--vf:' + vf.toFixed(1) + 'px;border-radius:' + Math.min(26, 14 * k).toFixed(0) + 'px">' +
+      '<span class="tile-top">' +
+        '<span class="state">' + (s === 'none' ? '' : ICONS[s]) + STATE_LABEL[s] + '</span>' +
+        (t.way ? '<span class="trend">' + ICONS[t.way] + TILE_TREND[t.way] + '</span>' : '') +
+      '</span>' +
+      '<span class="tile-head"><span class="tile-name">' + esc(m.name) + '</span></span>' +
+      '<span class="tile-desc">' + esc(m.desc || '') + '</span>' +
+      '<span class="tile-foot"><span class="value">' + valueHTML(m) + '</span>' + sparkHTML + '</span>' +
+      '</button></li>';
+  }
+
   function render() {
     $('titleBtn').textContent = data.title || 'Very Serious Metrics';
     document.title = data.title || 'Very Serious Metrics';
 
+    var n = data.metrics.length;
     var counts = { green: 0, amber: 0, red: 0, none: 0 };
-    board.innerHTML = data.metrics.map(function (m) {
-      var s = statusOf(m), t = trendOf(m);
-      counts[s]++;
-      var aria = m.name + ', ' + valueText(m) + ', ' + STATE_LABEL[s] + (t.way ? ', ' + TREND_LABEL[t.way] : '');
-      return '<li><button type="button" class="tile ' + s + '" data-id="' + esc(m.id) + '" aria-label="' + esc(aria) + '">' +
-        '<span class="tile-top">' +
-          '<span class="state">' + (s === 'none' ? '' : ICONS[s]) + STATE_LABEL[s] + '</span>' +
-          (t.way ? '<span class="trend">' + ICONS[t.way] + TILE_TREND[t.way] + '</span>' : '') +
-        '</span>' +
-        '<span class="tile-name">' + esc(m.name) + '</span>' +
-        '<span class="tile-desc">' + esc(m.desc || '') + '</span>' +
-        '<span class="tile-foot"><span class="value' + valueSize(m) + '">' + valueHTML(m) + '</span>' + spark(m.history, 58, 26, 0.6, 12) + '</span>' +
-        '</button></li>';
-    }).join('');
-
-    $('empty').hidden = data.metrics.length > 0;
-    board.hidden = data.metrics.length === 0;
-
+    var states = data.metrics.map(function (m) { var s = statusOf(m); counts[s]++; return s; });
     var parts = ['green', 'amber', 'red'].filter(function (k) { return counts[k]; }).map(function (k) {
       return '<span class="tally"><span class="dot ' + k + '"></span>' + counts[k] + ' ' + k + '</span>';
     });
-    var v = verdict(counts, data.metrics.length);
+    var v = verdict(counts, n);
     $('summary').innerHTML = parts.join('') + (v ? '<span class="verdict">' + esc(v) + '</span>' : '');
+
+    $('empty').hidden = n > 0;
+    board.hidden = n === 0;
+    if (!n) { board.innerHTML = ''; return; }
+
+    // The header above is final now, so the space left for the board can be measured
+    var plan = planBoard(n);
+    board.style.setProperty('--cols', plan.cols);
+    board.style.setProperty('--row', plan.h + 'px');
+    var spare = plan.cols * plan.rows - n;
+    board.innerHTML = data.metrics.map(function (m, i) {
+      var span = i === n - 1 ? spare + 1 : 1;
+      var w = plan.w * span + GAP * (span - 1);
+      return tileHTML(m, states[i], trendOf(m), w, plan.h, span);
+    }).join('');
+
+    // Show as many whole lines of each description as its tile has room for
+    Array.prototype.forEach.call(board.querySelectorAll('.tile-desc'), function (d) {
+      var lh = parseFloat(getComputedStyle(d).lineHeight);
+      var lines = Math.min(4, Math.floor((d.clientHeight + 1) / lh));
+      if (lines >= 1 && d.textContent) {
+        d.style.webkitLineClamp = lines;
+        d.style.maxHeight = (lines * lh).toFixed(1) + 'px';
+      } else d.style.display = 'none';
+    });
   }
+
+  var relayout = 0;
+  function onResize() {
+    cancelAnimationFrame(relayout);
+    relayout = requestAnimationFrame(render);
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
 
   /* ---------- Detail sheet ---------- */
   var detail = $('detail');
