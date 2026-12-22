@@ -110,6 +110,7 @@
   .dot.amber { background: var(--zone-amber); }
   .dot.red { background: var(--zone-red); }
   .verdict { color: var(--ink); font-weight: 600; }
+  .ver { margin: 10px 4px 0; text-align: right; font-size: 11px; color: var(--ink-2); opacity: 0.6; }
 
   /* Board */
   .board {
@@ -414,6 +415,7 @@
       Add one to start measuring something that probably doesn't need measuring.
     </div>
   </main>
+  <p class="ver" id="ver"></p>
 </div>
 
 <div class="bar">
@@ -595,6 +597,7 @@
 (function () {
   'use strict';
 
+  var VERSION = '1.2';
   var KEY = 'very-serious-metrics-v1';
   var MAX_HISTORY = 120;
 
@@ -1417,6 +1420,7 @@
     });
   });
 
+  $('ver').textContent = 'v' + VERSION;
   data = load();
   render();
 })();
