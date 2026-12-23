@@ -58,6 +58,7 @@
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html { -webkit-text-size-adjust: 100%; }
   html, body { overflow-x: hidden; }
   body {
@@ -256,6 +257,11 @@
   }
   .bar .btn { pointer-events: auto; padding: 0 18px; white-space: nowrap; box-shadow: 0 6px 18px rgba(21, 26, 45, 0.22); }
   .bar .btn.quiet { background: var(--sheet); }
+  @media (max-width: 520px) {
+    .bar .btn { padding: 0 16px; }
+    .bar .lbl { display: none; }
+    #dataBtn { padding: 0; width: 48px; }
+  }
 
   .btn {
     display: inline-flex;
@@ -410,6 +416,58 @@
   .error:empty { display: none; }
   .form-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
   .form-actions .right { display: flex; gap: 8px; margin-left: auto; }
+  /* Table view */
+  dialog.full {
+    width: 100vw; max-width: none;
+    height: 100vh; height: 100dvh; max-height: none;
+    margin: 0; border-radius: 0; overflow: hidden;
+  }
+  @media (min-width: 760px) and (min-height: 600px) {
+    dialog.full { width: min(96vw, 1180px); height: min(92dvh, 900px); margin: auto; border-radius: 22px; }
+  }
+  .tsheet {
+    display: flex; flex-direction: column; height: 100%;
+    padding: calc(env(safe-area-inset-top) + 14px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left));
+  }
+  .tsheet .sheet-head { margin-bottom: 8px; padding: 0 4px; }
+  .t-tools { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+  .t-tools label { margin: 0; flex: none; font-size: 14px; }
+  .t-tools select { min-height: 40px; padding-top: 6px; padding-bottom: 6px; font-size: 16px; background-position: calc(100% - 20px) 17px, calc(100% - 14px) 17px; }
+  .t-note { margin: 8px 4px; font-size: 13px; color: var(--ink-2); }
+  .t-scroll {
+    flex: 1 1 0; min-height: 0; overflow: auto;
+    border: 1px solid var(--line); border-radius: 12px;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  .grid { min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; }
+  .grid th, .grid td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; background: var(--sheet); }
+  .grid th {
+    position: sticky; top: 0; z-index: 2;
+    padding: 9px 12px; text-align: left; white-space: nowrap;
+    font-size: 13px; font-weight: 700; color: var(--ink-2); background: var(--field);
+  }
+  .grid th:first-child, .grid td.c-name { position: sticky; left: 0; z-index: 1; }
+  .grid th:first-child { z-index: 3; }
+  .grid td.c-name { box-shadow: 2px 0 0 var(--line); }
+  .grid input, .grid select {
+    display: block; width: 100%; min-height: 44px;
+    border: 0; border-radius: 0; background-color: transparent;
+  }
+  .grid select { background-position: calc(100% - 18px) 19px, calc(100% - 12px) 19px; padding-right: 32px; }
+  .grid input:focus-visible, .grid select:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  .grid td.bad { box-shadow: inset 0 0 0 2px var(--danger); }
+  .grid tr.gone td { background: var(--field); }
+  .grid tr.gone [data-f] { opacity: 0.45; text-decoration: line-through; }
+  .w-name { min-width: 150px; } .w-num { min-width: 92px; } .w-unit { min-width: 168px; }
+  .w-dir { min-width: 178px; } .w-trend { min-width: 168px; } .w-desc { min-width: 260px; }
+  .row-del {
+    display: block; width: 100%; min-height: 44px; padding: 0 14px;
+    border: 0; background: none; font-size: 14px; font-weight: 700; color: var(--danger); white-space: nowrap;
+  }
+  .grid tr.gone .row-del { color: var(--action); }
+  .tsheet .error { margin: 8px 4px 0; }
+  .t-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+
   .sheet h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 800; }
   .sheet h3:first-of-type { margin-top: 0; }
   .note { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
@@ -449,9 +507,13 @@
 </div>
 
 <div class="bar">
-  <button class="btn quiet" id="dataBtn" type="button">
+  <button class="btn quiet" id="dataBtn" type="button" aria-label="Import and export">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V4M2.5 7.5L6 4l3.5 3.5M14 4v12M10.5 12.5L14 16l3.5-3.5"/></svg>
-    Import / export
+    <span class="lbl">Import / export</span>
+  </button>
+  <button class="btn quiet" id="tableBtn" type="button">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 8h15M2.5 12h15M8 8v8.5"/></svg>
+    Table
   </button>
   <button class="btn" id="addBtn" type="button">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
@@ -590,6 +652,49 @@
   </form>
 </dialog>
 
+<!-- Table view -->
+<dialog id="tableDlg" class="full" aria-labelledby="tTitle">
+  <div class="tsheet">
+    <div class="sheet-head">
+      <h2 id="tTitle">Edit all metrics</h2>
+      <button class="close" type="button" id="tClose" aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <div class="t-tools">
+      <label for="tMode">When a value changes</label>
+      <select id="tMode">
+        <option value="replace">Replace current</option>
+        <option value="log">Log as new</option>
+      </select>
+    </div>
+    <p class="t-note">Fill a blank row to add a metric. Blank rows are ignored, and you can paste rows copied from a spreadsheet.</p>
+    <div class="t-scroll">
+      <table class="grid">
+        <thead>
+          <tr>
+            <th class="w-name" scope="col">Metric</th>
+            <th class="w-num" scope="col">Value</th>
+            <th class="w-unit" scope="col">Measured in</th>
+            <th class="w-dir" scope="col">Good direction</th>
+            <th class="w-num" scope="col">Green limit</th>
+            <th class="w-num" scope="col">Red limit</th>
+            <th class="w-trend" scope="col">Trend</th>
+            <th class="w-desc" scope="col">Description</th>
+            <th scope="col"><span class="sr">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+    <p class="error" id="tError" role="alert"></p>
+    <div class="t-foot">
+      <button class="btn quiet" type="button" id="tAdd">Add 5 rows</button>
+      <button class="btn" type="button" id="tSave">Save all</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- Import and export -->
 <dialog id="dataDlg" aria-labelledby="xTitle">
   <div class="sheet">
@@ -629,7 +734,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.6';
+  var VERSION = '1.7';
   var KEY = 'very-serious-metrics-v1';
   var MAX_HISTORY = 120;
 
@@ -1536,8 +1641,199 @@
   $('impMerge').addEventListener('click', function () { if (pending) applyImport(pending, false); dataDlg.close(); });
   $('impBack').addEventListener('click', dataHome);
 
+  /* ---------- Table view: create and edit many metrics at once ---------- */
+  var tableDlg = $('tableDlg'), tBody = $('tBody'), tDirty = false, tUnits = [];
+
+  function tableUnitOptions(selected) {
+    var known = UNITS.map(function (u) { return u.value; }), own = [];
+    data.units.concat(data.metrics.map(function (x) { return (x.unit || '').trim(); }), tUnits, [selected || ''])
+      .forEach(function (u) { if (u && known.indexOf(u) < 0 && own.indexOf(u) < 0) own.push(u); });
+    return UNITS.concat(own.map(function (u) { return { value: u, label: u }; })).map(function (u) {
+      return '<option value="' + esc(u.value) + '"' + (u.value === (selected || '') ? ' selected' : '') + '>' + esc(u.label) + '</option>';
+    }).join('') + '<option value="' + CUSTOM + '">Add your own\u2026</option>';
+  }
+  function pick(options, selected) {
+    return options.map(function (o) {
+      return '<option value="' + o[0] + '"' + (o[0] === selected ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('');
+  }
+  function tableRow(m) {
+    var n = function (v) { return isNum(v) ? v : ''; };
+    var tr = document.createElement('tr');
+    if (m) tr.dataset.id = m.id;
+    var unit = m ? (m.unit || '').trim() : '';
+    tr.innerHTML =
+      '<td class="c-name"><input type="text" data-f="name" maxlength="60" autocomplete="off" aria-label="Metric name" placeholder="New metric" value="' + esc(m ? m.name : '') + '"></td>' +
+      '<td><input type="number" step="any" inputmode="decimal" data-f="value" aria-label="Value" value="' + (m ? n(current(m)) : '') + '"></td>' +
+      '<td><select data-f="unit" aria-label="Measured in" data-prev="' + esc(unit) + '">' + tableUnitOptions(unit) + '</select></td>' +
+      '<td><select data-f="dir" aria-label="Good direction">' + pick([['up', 'Higher is better'], ['down', 'Lower is better']], m ? m.dir : 'up') + '</select></td>' +
+      '<td><input type="number" step="any" inputmode="decimal" data-f="green" aria-label="Green limit" placeholder="None" value="' + (m ? n(m.green) : '') + '"></td>' +
+      '<td><input type="number" step="any" inputmode="decimal" data-f="red" aria-label="Red limit" placeholder="None" value="' + (m ? n(m.red) : '') + '"></td>' +
+      '<td><select data-f="trend" aria-label="Trend">' + pick([['auto', 'Auto'], ['up', 'Trending up'], ['down', 'Trending down'], ['flat', 'Steady']], m ? (m.trend || 'auto') : 'auto') + '</select></td>' +
+      '<td><input type="text" data-f="desc" maxlength="200" autocomplete="off" aria-label="Description" value="' + esc(m ? (m.desc || '') : '') + '"></td>' +
+      '<td class="c-act"><button type="button" class="row-del">' + (m ? 'Delete' : 'Clear') + '</button></td>';
+    tBody.appendChild(tr);
+    return tr;
+  }
+  function cellOf(tr, f) { return tr.querySelector('[data-f="' + f + '"]'); }
+  function rowIsBlank(tr) {
+    return !tr.dataset.id && ['name', 'value', 'green', 'red', 'desc'].every(function (f) {
+      var c = cellOf(tr, f);
+      return c.value.trim() === '' && !c.validity.badInput;
+    });
+  }
+  function keepSpareRow() {
+    var last = tBody.rows[tBody.rows.length - 1];
+    if (!last || !rowIsBlank(last)) tableRow(null);
+  }
+  function refreshUnitLists() {
+    Array.prototype.forEach.call(tBody.querySelectorAll('select[data-f="unit"]'), function (sel) {
+      var v = sel.value === CUSTOM ? sel.dataset.prev : sel.value;
+      sel.innerHTML = tableUnitOptions(v);
+      sel.value = v;
+    });
+  }
+  function setUnit(sel, unit) {
+    unit = unit.slice(0, 14);
+    if (unit && tUnits.indexOf(unit) < 0 && !UNITS.some(function (u) { return u.value === unit; })) tUnits.push(unit);
+    sel.dataset.prev = unit;
+    refreshUnitLists();
+    sel.value = unit;
+  }
+
+  function openTable() {
+    tUnits = []; tDirty = false;
+    tBody.innerHTML = '';
+    data.metrics.forEach(tableRow);
+    for (var i = 0; i < (data.metrics.length ? 3 : 8); i++) tableRow(null);
+    $('tError').textContent = '';
+    $('tMode').value = 'replace';
+    tableDlg.showModal();
+    document.querySelector('.t-scroll').scrollTop = 0;
+  }
+  function closeTable() {
+    if (tDirty && !confirm('Close without saving your changes?')) return;
+    tableDlg.close();
+  }
+  $('tableBtn').addEventListener('click', openTable);
+  $('tClose').addEventListener('click', closeTable);
+  tableDlg.addEventListener('cancel', function (e) { e.preventDefault(); closeTable(); });
+  $('tAdd').addEventListener('click', function () {
+    var first = tableRow(null);
+    for (var i = 0; i < 4; i++) tableRow(null);
+    first.scrollIntoView({ block: 'nearest' });
+    cellOf(first, 'name').focus();
+  });
+
+  tBody.addEventListener('input', function (e) {
+    tDirty = true;
+    var td = e.target.closest('td');
+    if (td) td.classList.remove('bad');
+    keepSpareRow();
+  });
+  tBody.addEventListener('change', function (e) {
+    var sel = e.target;
+    if (!sel.matches || !sel.matches('select[data-f="unit"]')) return;
+    if (sel.value !== CUSTOM) { sel.dataset.prev = sel.value; return; }
+    var typed = (prompt('Your own unit, for example cups, naps or km') || '').trim();
+    if (typed) setUnit(sel, typed); else sel.value = sel.dataset.prev;
+  });
+  tBody.addEventListener('click', function (e) {
+    var btn = e.target.closest('.row-del');
+    if (!btn) return;
+    var tr = btn.closest('tr');
+    tDirty = true;
+    if (!tr.dataset.id) { tr.remove(); keepSpareRow(); return; }
+    var gone = tr.classList.toggle('gone');
+    btn.textContent = gone ? 'Undo' : 'Delete';
+    Array.prototype.forEach.call(tr.querySelectorAll('[data-f]'), function (c) { c.disabled = gone; });
+    Array.prototype.forEach.call(tr.cells, function (td) { td.classList.remove('bad'); });
+  });
+
+  // Paste a block copied from a spreadsheet: it fills across and down from the cell you are in
+  function setCell(ctl, text) {
+    var f = ctl.dataset.f, low = text.toLowerCase();
+    if (f === 'unit') setUnit(ctl, Object.prototype.hasOwnProperty.call(UNIT_WORDS, low) ? UNIT_WORDS[low] : text);
+    else if (f === 'dir') ctl.value = /low|down|decreas|less|small/.test(low) ? 'down' : 'up';
+    else if (f === 'trend') ctl.value = /up|increas|ris/.test(low) ? 'up' : /down|declin|decreas|fall/.test(low) ? 'down' : /steady|flat|stable/.test(low) ? 'flat' : 'auto';
+    else if (ctl.type === 'number') { var num = toNum(text); ctl.value = num === null ? '' : num; }
+    else ctl.value = cellText(text).slice(0, ctl.maxLength > 0 ? ctl.maxLength : 200);
+  }
+  tBody.addEventListener('paste', function (e) {
+    var text = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\r/g, '').replace(/\n+$/, '');
+    var td = e.target.closest('td');
+    if (!td || !/[\t\n]/.test(text)) return;                 // a single value pastes as normal
+    e.preventDefault();
+    var startRow = td.parentNode.sectionRowIndex, startCol = td.cellIndex;
+    text.split('\n').forEach(function (line, r) {
+      while (tBody.rows.length <= startRow + r) tableRow(null);
+      var tr = tBody.rows[startRow + r];
+      if (tr.classList.contains('gone')) return;
+      line.split('\t').forEach(function (value, c) {
+        var cell = tr.cells[startCol + c], ctl = cell && cell.querySelector('[data-f]');
+        if (ctl) { setCell(ctl, value.trim()); cell.classList.remove('bad'); }
+      });
+    });
+    tDirty = true;
+    keepSpareRow();
+  });
+
+  $('tSave').addEventListener('click', function () {
+    var problems = [], keep = [], removed = 0, logNew = $('tMode').value === 'log';
+    Array.prototype.forEach.call(tBody.querySelectorAll('td.bad'), function (td) { td.classList.remove('bad'); });
+    Array.prototype.forEach.call(tBody.rows, function (tr, i) {
+      if (tr.classList.contains('gone')) { removed++; return; }
+      if (rowIsBlank(tr)) return;
+      var get = function (f) { return cellOf(tr, f); };
+      var bad = function (f, msg) { get(f).closest('td').classList.add('bad'); problems.push({ row: i + 1, msg: msg, el: get(f) }); };
+      var numOf = function (f) {
+        var c = get(f);
+        if (c.validity.badInput) return NaN;
+        return c.value.trim() === '' ? null : parseFloat(c.value);
+      };
+      var name = get('name').value.trim(), value = numOf('value'), green = numOf('green'), red = numOf('red'), dir = get('dir').value;
+      if (!name) bad('name', 'add a name');
+      if (value === null || isNaN(value)) bad('value', 'add a number for the value');
+      if (green !== null && isNaN(green)) bad('green', 'the green limit needs to be a number');
+      if (red !== null && isNaN(red)) bad('red', 'the red limit needs to be a number');
+      if (isNum(green) && isNum(red) && (dir === 'up' ? green <= red : green >= red)) {
+        bad('green', dir === 'up' ? 'green needs to be above red when higher is better' : 'green needs to be below red when lower is better');
+        get('red').closest('td').classList.add('bad');
+      }
+      var unit = get('unit').value === CUSTOM ? get('unit').dataset.prev : get('unit').value;
+      keep.push({ id: tr.dataset.id, name: name, desc: get('desc').value.trim(), unit: unit, dir: dir,
+        green: green, red: red, trend: get('trend').value, value: value });
+    });
+
+    if (problems.length) {
+      var rows = problems.map(function (p) { return p.row; }).filter(function (r, i, a) { return a.indexOf(r) === i; });
+      $('tError').textContent = (rows.length === 1 ? '1 row needs' : rows.length + ' rows need') + ' fixing before saving. Row ' +
+        problems[0].row + ': ' + problems[0].msg + '.';
+      problems[0].el.scrollIntoView({ block: 'center', inline: 'center' });
+      problems[0].el.focus({ preventScroll: true });
+      return;
+    }
+    if (removed && !confirm('Save changes and delete ' + removed + (removed === 1 ? ' metric' : ' metrics') + '? This can\'t be undone.')) return;
+
+    data.metrics = keep.map(function (row) {
+      var m = row.id ? find(row.id) : null;
+      if (!m) m = { id: uid(), history: [row.value] };
+      else if (row.value !== current(m)) {
+        if (logNew) m.history = m.history.concat([row.value]).slice(-MAX_HISTORY);
+        else m.history[m.history.length - 1] = row.value;
+      }
+      ['name', 'desc', 'unit', 'dir', 'green', 'red', 'trend'].forEach(function (k) { m[k] = row[k]; });
+      if (m.unit && data.units.indexOf(m.unit) < 0 && !UNITS.some(function (u) { return u.value === m.unit; })) data.units.push(m.unit);
+      return m;
+    });
+    save(); render();
+    tDirty = false;
+    tableDlg.close();
+  });
+
   /* ---------- Closing sheets ---------- */
   document.querySelectorAll('dialog').forEach(function (dlg) {
+    if (dlg.id === 'tableDlg') return;   // the table asks before discarding changes
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
     });
