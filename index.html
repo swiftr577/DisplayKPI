@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Metrics">
 <meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
@@ -38,6 +39,7 @@
     --zone-amber: #fbb315;
     --zone-red: #dc3c3d;
 
+    --kb: 0px;   /* height of the on-screen keyboard, set by the script */
     --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -74,32 +76,53 @@
   button, input, select, textarea { font: inherit; color: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+  ::placeholder { color: var(--ink-2); opacity: 1; }
 
   .app {
-    padding: calc(env(safe-area-inset-top) + 14px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 76px) max(12px, env(safe-area-inset-left));
+    padding: calc(env(safe-area-inset-top) + 10px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left));
   }
 
-  /* Masthead */
-  .mast { padding: 0 4px 12px; }
+  /* Masthead: the board name, and the only two buttons on the board */
+  .mast {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 8px;
+    align-items: center;
+    padding: 0 4px 10px;
+  }
   .title-btn {
-    display: block;
-    width: 100%;
+    min-height: 44px;
     padding: 0;
     border: 0;
     background: none;
     text-align: left;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.1;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
+  .mast-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sheet);
+    color: var(--ink);
+  }
+  .icon-btn.primary { background: var(--action); color: var(--action-ink); }
+  .icon-btn svg { width: 20px; height: 20px; }
   .summary {
+    grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 12px;
-    margin-top: 6px;
+    gap: 2px 12px;
     font-size: 14px;
     color: var(--ink-2);
   }
@@ -109,7 +132,8 @@
   .dot.amber { background: var(--zone-amber); }
   .dot.red { background: var(--zone-red); }
   .verdict { color: var(--ink); font-weight: 600; }
-  .ver { margin: 4px 4px 0; line-height: 14px; text-align: right; font-size: 11px; color: var(--ink-2); opacity: 0.6; }
+  body.presenting .mast-actions { visibility: hidden; }
+  body.presenting .tile:active { transform: none; }
 
   /* Board: the script shares the screen between the tiles (columns, row height, type size) */
   .board {
@@ -121,9 +145,9 @@
     margin: 0;
     padding: 0;
   }
-
   .board li { display: grid; min-width: 0; }
   .tile {
+    --chip: rgba(255, 255, 255, 0.22);
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -142,24 +166,36 @@
   }
   .tile:active { transform: scale(0.97); }
   .tile.green { background: var(--green); color: var(--green-ink); }
-  .tile.amber { background: var(--amber); color: var(--amber-ink); }
+  .tile.amber { background: var(--amber); color: var(--amber-ink); --chip: rgba(0, 0, 0, 0.13); }
   .tile.red { background: var(--red); color: var(--red-ink); }
 
+  /* Status is carried by colour plus a badge whose glyph differs per state */
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 50%;
+    background: var(--chip);
+  }
+  .badge svg { width: 1em; height: 1em; }
+  .arrow { display: inline-grid; place-items: center; flex: none; }
+  .arrow svg { width: 1.35em; height: 1.35em; }
+
+  .tile-top, .tile-head, .tile-foot { flex: none; }
   .tile-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5em;
-    font-size: 0.75em;
     font-weight: 700;
   }
-  .state, .trend { display: inline-flex; align-items: center; gap: 0.33em; white-space: nowrap; }
-  .state svg, .trend svg { width: 1.17em; height: 1.17em; flex: none; }
-  .trend { opacity: 0.92; }
-
-  .tile-top, .tile-head, .tile-foot { flex: none; }
-  .tile-head { display: block; margin-top: 0.4em; }
+  .tile-top .state, .tile-top .trend { display: inline-flex; align-items: center; gap: 0.45em; white-space: nowrap; }
+  .tile-head { display: flex; align-items: flex-start; gap: 0.5em; margin-top: 0.3em; }
   .tile-name {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: 0.94em;
     font-weight: 700;
     line-height: 1.2;
@@ -169,14 +205,14 @@
     overflow: hidden;
     overflow-wrap: anywhere;
   }
+  .tile-marks { display: flex; align-items: center; gap: 0.3em; flex: none; }
   /* The description takes whatever height is left; the script trims it to whole lines */
   .tile-desc {
     flex: 1 1 0;
     min-height: 0;
-    margin-top: 0.15em;
-    font-size: 0.75em;
+    margin-top: 0.2em;
+    font-size: 0.8em;
     line-height: 1.35;
-    opacity: 0.85;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 1;
@@ -189,7 +225,7 @@
     justify-content: space-between;
     gap: 0.5em;
     margin-top: auto;
-    padding-top: 0.4em;
+    padding-top: 0.3em;
     min-width: 0;
   }
   .value {
@@ -197,40 +233,41 @@
     align-items: baseline;
     gap: 4px;
     min-width: 0;
-    font-variant-numeric: tabular-nums;
   }
   .value b {
     font-size: 32px;
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1;
+    white-space: nowrap;
   }
-  .tile .value { gap: 0.25em; }
-  .tile .value b { font-size: var(--vf, 32px); }
-  .tile .value span { font-size: 0.75em; }
-
-  /* Short tiles drop the description and tighten up */
-  .tile.tight { padding: 0.45em 0.75em 0.4em; }
-  .tile.tight .tile-desc { display: none; }
-  .tile.tight .tile-name { -webkit-line-clamp: 1; }
-  .tile.tight .tile-head { margin-top: 0.25em; }
-  .tile.tight .tile-foot { padding-top: 0.25em; }
-
-  /* Big tiles: the value gets its own row and the history runs full width underneath */
-  .tile.hero .tile-foot { flex-direction: column; align-items: stretch; }
-  .tile.hero .value { flex-wrap: wrap; row-gap: 0; }
-  .tile.hero .value span { font-size: max(14px, calc(var(--vf) * 0.26)); }
-  .tile.hero .spark { width: 100%; margin-top: 0.3em; }
-
   .value span {
     font-size: 12px;
     font-weight: 600;
-    opacity: 0.9;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .tile .value { gap: 0.25em; }
+  .tile .value b { font-size: var(--vf, 32px); }
+  .tile .value span { font-size: 0.8em; }
   .spark { flex: none; display: block; }
+
+  /* Large tiles: words beside the badges, a description, the history full width */
+  .tile.hero .tile-top { font-size: max(13px, 0.8em); }
+  .tile.hero .tile-head { margin-top: 0.5em; }
+  .tile.hero .tile-foot { flex-direction: column; align-items: stretch; }
+  .tile.hero .value { flex-wrap: wrap; row-gap: 0; }
+  .tile.hero .value span { font-size: max(14px, calc(var(--vf) * 0.26)); }
+  .tile.hero .spark { width: 100%; margin-top: 0.3em; }
+  /* Short tiles tighten their spacing so the name still gets a full row */
+  .tile.snug { padding: 0.45em 0.75em 0.4em; }
+  .tile.snug .tile-head { margin-top: 0.15em; }
+  .tile.snug .tile-foot { padding-top: 0.15em; }
+  /* Small tiles: one row for the name and badges, one for the value */
+  .tile.small { padding: 0.45em 0.75em 0.4em; }
+  .tile.small .tile-head { margin-top: 0; align-items: center; }
+  .tile.small .tile-foot { padding-top: 0.2em; }
 
   /* Empty board */
   .empty {
@@ -240,28 +277,9 @@
     text-align: center;
     color: var(--ink-2);
   }
-  .empty-act { margin-top: 16px; }
-  .empty .btn.quiet { background: var(--sheet); }
   .empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
-
-  /* Bottom bar */
-  .bar {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    padding: 12px 12px calc(env(safe-area-inset-bottom) + 12px);
-    background: linear-gradient(to top, var(--page) 62%, transparent);
-    pointer-events: none;
-  }
-  .bar .btn { pointer-events: auto; padding: 0 18px; white-space: nowrap; box-shadow: 0 6px 18px rgba(21, 26, 45, 0.22); }
-  .bar .btn.quiet { background: var(--sheet); }
-  @media (max-width: 520px) {
-    .bar .btn { padding: 0 16px; }
-    .bar .lbl { display: none; }
-    #dataBtn { padding: 0; width: 48px; }
-  }
+  .empty-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .empty .btn.quiet { background: var(--sheet); }
 
   .btn {
     display: inline-flex;
@@ -275,17 +293,56 @@
     background: var(--action);
     color: var(--action-ink);
     font-weight: 700;
+    white-space: nowrap;
   }
   .btn.quiet { background: var(--field); color: var(--ink); }
   .btn.text { background: none; color: var(--danger); padding: 0 8px; }
+  .btn.text.plain { color: var(--action); }
+  .btn.small { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .btn.wide { width: 100%; }
   .btn svg { width: 18px; height: 18px; }
+  .btn:disabled { opacity: 0.4; }
+
+  /* Toast with undo */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom) + 16px);
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: calc(100vw - 24px);
+    min-height: 48px;
+    padding: 4px 6px 4px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--page);
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(10, 13, 24, 0.3);
+  }
+  .toast span { padding: 8px 12px 8px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toast button {
+    flex: none;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--page);
+    color: var(--ink);
+    font-weight: 800;
+  }
 
   /* Sheets */
   dialog {
     width: 100%;
     max-width: 520px;
-    max-height: 92dvh;
+    max-height: calc(92vh - var(--kb));
+    max-height: calc(92dvh - var(--kb));
     margin: auto auto 0;
+    inset-block-end: var(--kb);
     padding: 0;
     border: 0;
     border-radius: 22px 22px 0 0;
@@ -302,6 +359,7 @@
     .tile { transition: none; }
   }
   .sheet { padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px); }
+  .sheet:focus { outline: none; }
   .sheet-head {
     display: flex;
     align-items: flex-start;
@@ -309,10 +367,10 @@
     gap: 12px;
     margin-bottom: 12px;
   }
-  .sheet-head h2 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; overflow-wrap: anywhere; }
+  .sheet-head h2 { margin: 0; padding-top: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; overflow-wrap: anywhere; }
   .close {
     flex: none;
-    width: 36px; height: 36px;
+    width: 44px; height: 44px;
     border: 0;
     border-radius: 50%;
     background: var(--field);
@@ -320,15 +378,20 @@
     place-items: center;
   }
   .close svg { width: 16px; height: 16px; }
+  .note { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
+  .sheet h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 800; }
+  .sheet h3:first-of-type { margin-top: 0; }
 
   /* Detail sheet */
-  .d-desc { margin: 0 0 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+  .log { display: flex; gap: 8px; margin-bottom: 18px; }
+  .log input { flex: 1; min-width: 0; }
   .d-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .d-main .value { flex-wrap: wrap; }
   .d-main .value b { font-size: 48px; }
   .d-main .value.long b { font-size: 40px; }
   .d-main .value.longer b { font-size: 32px; }
-  .d-main .value { flex-wrap: wrap; }
   .d-main .value span { font-size: 16px; }
+  .d-exact { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .d-state { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     display: inline-flex;
@@ -350,7 +413,6 @@
   .d-trend { margin: 10px 0 0; font-size: 15px; }
   .d-trend.good { color: var(--up-good); font-weight: 600; }
   .d-trend.bad { color: var(--danger); font-weight: 600; }
-
   .meter-wrap { margin-top: 18px; }
   .meter { position: relative; display: flex; gap: 2px; height: 8px; }
   .meter i { display: block; height: 100%; border-radius: 4px; min-width: 6px; }
@@ -367,19 +429,8 @@
     box-shadow: 0 0 0 3px var(--sheet);
   }
   .limits { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
-
-  .log {
-    display: flex;
-    gap: 8px;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-  }
-  .log input { flex: 1; min-width: 0; }
-  .d-actions { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-  .d-undo { display: flex; justify-content: flex-end; }
-  .d-undo .btn { min-height: 40px; font-size: 14px; }
-  .btn.text.plain { color: var(--ink-2); }
+  .d-desc { margin: 16px 0 0; color: var(--ink-2); overflow-wrap: anywhere; }
+  .d-actions { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
 
   /* Forms */
   label, legend { display: block; margin: 0 0 5px; padding: 0; font-size: 14px; font-weight: 700; }
@@ -405,21 +456,89 @@
   textarea { min-height: 68px; resize: vertical; }
   .field { margin-bottom: 14px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rule { margin: -6px 0 14px; font-size: 14px; color: var(--ink-2); }
   fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); }
   .seg label { margin: 0; font-weight: 600; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span { display: grid; place-items: center; min-height: 38px; border-radius: 10px; font-size: 15px; }
+  .seg span { display: grid; place-items: center; min-height: 44px; border-radius: 10px; font-size: 15px; }
   .seg input:checked + span { background: var(--action); color: var(--action-ink); }
   .seg input:focus-visible + span { outline: 3px solid var(--action); outline-offset: 2px; }
   .error { margin: 0 0 12px; color: var(--danger); font-size: 14px; font-weight: 600; }
   .error:empty { display: none; }
-  .form-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
-  .form-actions .right { display: flex; gap: 8px; margin-left: auto; }
+  .form-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+  .form-actions .right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+
+  /* Folded sections */
+  details.fold { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+  details.fold > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after {
+    content: "";
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--ink-2);
+    border-bottom: 2px solid var(--ink-2);
+    transform: rotate(45deg) translate(-2px, -2px);
+  }
+  details.fold[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+  details.fold > .fold-body { padding: 4px 14px 2px; }
+  .tool-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 14px; white-space: nowrap; }
+  .tool-row .btns { display: flex; gap: 6px; flex: none; }
+
+  /* More menu */
+  .menu { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .menu button {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 14px 8px 10px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--field);
+    text-align: left;
+  }
+  .menu .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sheet); }
+  .menu .ico svg { width: 20px; height: 20px; }
+  .menu b { display: block; font-size: 16px; }
+  .menu small { display: block; font-size: 13px; color: var(--ink-2); }
+  .ver { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--ink-2); }
+
+  /* Board settings */
+  .units { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .unit-chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 12px 0 14px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--field); font-size: 14px; font-weight: 600;
+  }
+  .unit-chip svg { width: 12px; height: 12px; }
+  .unit-chip.used { color: var(--ink-2); }
+  .unit-chip.used small { font-weight: 400; }
+  .stack { display: grid; gap: 4px; justify-items: start; }
+
+  /* Import preview */
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn-stack { display: grid; gap: 8px; margin-top: 14px; }
+  #xFound { margin: 0; font-weight: 700; }
+  .notes { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+
   /* Table view */
   dialog.full {
     width: 100vw; max-width: none;
-    height: 100vh; height: 100dvh; max-height: none;
+    height: calc(100vh - var(--kb)); height: calc(100dvh - var(--kb)); max-height: none;
     margin: 0; border-radius: 0; overflow: hidden;
   }
   @media (min-width: 760px) and (min-height: 600px) {
@@ -427,12 +546,12 @@
   }
   .tsheet {
     display: flex; flex-direction: column; height: 100%;
-    padding: calc(env(safe-area-inset-top) + 14px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left));
+    padding: calc(env(safe-area-inset-top) + 10px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left));
   }
-  .tsheet .sheet-head { margin-bottom: 8px; padding: 0 4px; }
+  .tsheet .sheet-head { margin-bottom: 6px; padding: 0 4px; }
   .t-tools { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
   .t-tools label { margin: 0; flex: none; font-size: 14px; }
-  .t-tools select { min-height: 40px; padding-top: 6px; padding-bottom: 6px; font-size: 16px; background-position: calc(100% - 20px) 17px, calc(100% - 14px) 17px; }
+  .t-tools select { min-height: 44px; padding-top: 8px; padding-bottom: 8px; background-position: calc(100% - 20px) 19px, calc(100% - 14px) 19px; }
   .t-note { margin: 8px 4px; font-size: 13px; color: var(--ink-2); }
   .t-scroll {
     flex: 1 1 0; min-height: 0; overflow: auto;
@@ -446,9 +565,9 @@
     padding: 9px 12px; text-align: left; white-space: nowrap;
     font-size: 13px; font-weight: 700; color: var(--ink-2); background: var(--field);
   }
-  .grid th:first-child, .grid td.c-name { position: sticky; left: 0; z-index: 1; }
-  .grid th:first-child { z-index: 3; }
-  .grid td.c-name { box-shadow: 2px 0 0 var(--line); }
+  .grid:not(.compact) th:first-child, .grid:not(.compact) td.c-name { position: sticky; left: 0; z-index: 1; }
+  .grid:not(.compact) th:first-child { z-index: 3; }
+  .grid:not(.compact) td.c-name { box-shadow: 2px 0 0 var(--line); }
   .grid input, .grid select {
     display: block; width: 100%; min-height: 44px;
     border: 0; border-radius: 0; background-color: transparent;
@@ -458,41 +577,42 @@
   .grid td.bad { box-shadow: inset 0 0 0 2px var(--danger); }
   .grid tr.gone td { background: var(--field); }
   .grid tr.gone [data-f] { opacity: 0.45; text-decoration: line-through; }
-  .w-name { min-width: 150px; } .w-num { min-width: 92px; } .w-unit { min-width: 168px; }
+  .w-name { min-width: 150px; } .w-num, .w-lim { min-width: 92px; } .w-unit { min-width: 168px; }
   .w-dir { min-width: 178px; } .w-trend { min-width: 168px; } .w-desc { min-width: 260px; }
   .row-del {
-    display: block; width: 100%; min-height: 44px; padding: 0 14px;
-    border: 0; background: none; font-size: 14px; font-weight: 700; color: var(--danger); white-space: nowrap;
+    display: grid; place-items: center; width: 44px; min-height: 44px; margin: 0 auto; padding: 0;
+    border: 0; background: none; color: var(--danger);
   }
+  .row-del svg { width: 16px; height: 16px; }
   .grid tr.gone .row-del { color: var(--action); }
+  /* Phone layout: the four columns that matter, no sideways scrolling */
+  .grid.compact { width: 100%; table-layout: fixed; }
+  .grid.compact .x { display: none; }
+  .grid.compact th { padding: 9px 8px; }
+  .grid.compact input { padding: 10px 8px; }
+  .grid.compact .w-name { min-width: 0; width: auto; }
+  .grid.compact .w-num { min-width: 0; width: 78px; }
+  .grid.compact .w-lim { min-width: 0; width: 62px; }
+  .grid.compact .w-del { width: 44px; }
+  .grid tr.blank .row-del { visibility: hidden; }
   .tsheet .error { margin: 8px 4px 0; }
   .t-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
-
-  .sheet h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 800; }
-  .sheet h3:first-of-type { margin-top: 0; }
-  .note { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
-  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .btn-stack { display: grid; gap: 8px; margin-top: 14px; }
-  .btn.wide { width: 100%; }
-  #xFound { margin: 0; font-weight: 700; }
-  .notes { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
-  .units-title { margin: 16px 0 6px; font-size: 14px; font-weight: 700; }
-  .units { display: flex; flex-wrap: wrap; gap: 6px; }
-  .unit-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    min-height: 36px; padding: 0 10px 0 12px;
-    border: 1px solid var(--line); border-radius: 999px;
-    background: var(--field); font-size: 14px; font-weight: 600;
-  }
-  .unit-chip svg { width: 12px; height: 12px; }
-  .board-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .t-foot .left { display: flex; gap: 8px; }
 </style>
 </head>
 <body>
 
 <div class="app">
   <header class="mast">
-    <button class="title-btn" id="titleBtn" type="button" aria-label="Rename this board"></button>
+    <button class="title-btn" id="titleBtn" type="button"></button>
+    <div class="mast-actions">
+      <button class="icon-btn primary" id="addBtn" type="button" aria-label="Add metric">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+      </button>
+      <button class="icon-btn" id="moreBtn" type="button" aria-label="More">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.9"/><circle cx="10" cy="10" r="1.9"/><circle cx="16" cy="10" r="1.9"/></svg>
+      </button>
+    </div>
     <div class="summary" id="summary" aria-live="polite"></div>
   </header>
   <main>
@@ -500,65 +620,56 @@
     <div class="empty" id="empty" hidden>
       <strong>No metrics yet</strong>
       Add one to start measuring something that probably doesn't need measuring.
-      <div class="empty-act"><button class="btn quiet" type="button" id="emptyResetBtn">Factory reset</button></div>
+      <div class="empty-act">
+        <button class="btn" type="button" id="emptyAddBtn">Add metric</button>
+        <button class="btn quiet" type="button" id="emptyLoadBtn">Load the examples</button>
+      </div>
     </div>
   </main>
-  <p class="ver" id="ver"></p>
 </div>
 
-<div class="bar">
-  <button class="btn quiet" id="dataBtn" type="button" aria-label="Import and export">
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V4M2.5 7.5L6 4l3.5 3.5M14 4v12M10.5 12.5L14 16l3.5-3.5"/></svg>
-    <span class="lbl">Import / export</span>
-  </button>
-  <button class="btn quiet" id="tableBtn" type="button">
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 8h15M2.5 12h15M8 8v8.5"/></svg>
-    Table
-  </button>
-  <button class="btn" id="addBtn" type="button">
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
-    Add metric
-  </button>
+<div class="toast" id="toast" role="status" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" id="toastUndo">Undo</button>
 </div>
 
 <!-- Metric detail -->
 <dialog id="detail" aria-labelledby="dName">
-  <div class="sheet">
+  <div class="sheet" tabindex="-1" autofocus>
     <div class="sheet-head">
       <h2 id="dName"></h2>
       <button class="close" type="button" data-close aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
     </div>
-    <p class="d-desc" id="dDesc"></p>
+    <form class="log" id="logForm">
+      <input type="number" step="any" inputmode="decimal" id="logValue" placeholder="New value" aria-label="New value" required>
+      <button class="btn" type="submit">Log value</button>
+    </form>
     <div class="d-main">
       <div class="value" id="dValue"></div>
       <div id="dSpark"></div>
     </div>
+    <p class="d-exact" id="dExact"></p>
     <div class="d-state" id="dState"></div>
     <p class="d-trend" id="dTrend"></p>
     <div class="meter-wrap" id="dMeterWrap">
       <div class="meter" id="dMeter" role="img"></div>
       <p class="limits" id="dLimits"></p>
     </div>
-    <form class="log" id="logForm">
-      <input type="number" step="any" inputmode="decimal" id="logValue" placeholder="New value" aria-label="New value" required>
-      <button class="btn" type="submit">Log value</button>
-    </form>
-    <div class="d-undo"><button class="btn text plain" type="button" id="undoBtn">Undo last value</button></div>
+    <p class="d-desc" id="dDesc"></p>
     <div class="d-actions">
       <button class="btn quiet" type="button" id="editBtn">Edit metric</button>
-      <button class="btn text" type="button" id="removeBtn">Delete metric</button>
     </div>
   </div>
 </dialog>
 
 <!-- Add / edit metric -->
 <dialog id="editor" aria-labelledby="eTitle">
-  <form class="sheet" id="editForm" novalidate>
+  <form class="sheet" id="editForm" tabindex="-1" novalidate>
     <div class="sheet-head">
       <h2 id="eTitle">Add metric</h2>
-      <button class="close" type="button" data-close aria-label="Close">
+      <button class="close" type="button" id="eClose" aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
     </div>
@@ -567,13 +678,9 @@
       <label for="fName">Metric name</label>
       <input type="text" id="fName" maxlength="60" placeholder="Dad jokes landed" autocomplete="off">
     </div>
-    <div class="field">
-      <label for="fDesc">Description <span class="hint">(optional)</span></label>
-      <textarea id="fDesc" maxlength="200" placeholder="What it measures and why it matters deeply"></textarea>
-    </div>
     <div class="pair">
       <div class="field">
-        <label for="fValue">Value</label>
+        <label for="fValue" id="lValue">Value</label>
         <input type="number" step="any" inputmode="decimal" id="fValue" placeholder="7">
       </div>
       <div class="field">
@@ -585,121 +692,136 @@
       <label for="fCustom">Your own unit</label>
       <input type="text" id="fCustom" maxlength="14" placeholder="cups, naps, km" autocomplete="off" autocapitalize="off">
     </div>
-
-    <fieldset>
-      <legend>Which way is good?</legend>
-      <div class="seg">
-        <label><input type="radio" name="dir" value="up" checked><span>Higher is better</span></label>
-        <label><input type="radio" name="dir" value="down"><span>Lower is better</span></label>
-      </div>
-    </fieldset>
-
     <div class="pair">
       <div class="field">
-        <label for="fGreen" id="lGreen">Green at or above</label>
+        <label for="fGreen">Green at</label>
         <input type="number" step="any" inputmode="decimal" id="fGreen" placeholder="No limit">
       </div>
       <div class="field">
-        <label for="fRed" id="lRed">Red at or below</label>
+        <label for="fRed">Red at</label>
         <input type="number" step="any" inputmode="decimal" id="fRed" placeholder="No limit">
       </div>
     </div>
+    <p class="rule" id="fRule" aria-live="polite"></p>
 
-    <div class="field">
-      <label for="fTrend">Trend</label>
-      <select id="fTrend">
-        <option value="auto">Work it out from logged values</option>
-        <option value="up">Always show trending up</option>
-        <option value="down">Always show trending down</option>
-        <option value="flat">Always show steady</option>
-      </select>
-    </div>
+    <details class="fold" id="moreOpts">
+      <summary>More options</summary>
+      <div class="fold-body">
+        <div class="field">
+          <label for="fDesc">Description</label>
+          <textarea id="fDesc" maxlength="200" placeholder="What it measures and why it matters deeply"></textarea>
+        </div>
+        <fieldset>
+          <legend>Which way is good?</legend>
+          <div class="seg">
+            <label><input type="radio" name="dir" value="up" checked><span>Higher is better</span></label>
+            <label><input type="radio" name="dir" value="down"><span>Lower is better</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="fTrend">Trend</label>
+          <select id="fTrend">
+            <option value="auto">Work it out from logged values</option>
+            <option value="up">Always show increasing</option>
+            <option value="down">Always show declining</option>
+            <option value="flat">Always show steady</option>
+          </select>
+        </div>
+        <div id="editTools" hidden>
+          <div class="tool-row">
+            <span id="posLabel"></span>
+            <span class="btns">
+              <button class="btn quiet small" type="button" id="moveUp">Earlier</button>
+              <button class="btn quiet small" type="button" id="moveDown">Later</button>
+            </span>
+          </div>
+          <div class="tool-row">
+            <span id="histLabel"></span>
+            <span class="btns"><button class="btn quiet small" type="button" id="popBtn">Remove last value</button></span>
+          </div>
+        </div>
+      </div>
+    </details>
 
     <p class="error" id="eError" role="alert"></p>
     <div class="form-actions">
       <button class="btn text" type="button" id="deleteBtn">Delete metric</button>
       <div class="right">
+        <button class="btn quiet" type="button" id="saveMoreBtn">Save and add another</button>
         <button class="btn" type="submit" id="saveBtn">Add metric</button>
       </div>
     </div>
   </form>
 </dialog>
 
-<!-- Board settings -->
-<dialog id="boardDlg" aria-labelledby="bTitle">
-  <form class="sheet" id="boardForm">
+<!-- More -->
+<dialog id="moreDlg" aria-labelledby="mTitle">
+  <div class="sheet" tabindex="-1" autofocus>
     <div class="sheet-head">
-      <h2 id="bTitle">Board</h2>
+      <h2 id="mTitle">More</h2>
       <button class="close" type="button" data-close aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
     </div>
-    <div class="field">
-      <label for="fTitle">Board name</label>
-      <input type="text" id="fTitle" maxlength="40" autocomplete="off">
-    </div>
-    <div class="form-actions">
-      <div class="right"><button class="btn" type="submit">Save name</button></div>
-    </div>
-    <div id="unitsWrap" hidden>
-      <p class="units-title">Your own units</p>
-      <div class="units" id="unitsList"></div>
-    </div>
-    <div class="board-tools">
-      <button class="btn quiet" type="button" id="resetBtn">Factory reset</button>
-      <button class="btn text" type="button" id="clearBtn">Delete all metrics</button>
-    </div>
-  </form>
+    <ul class="menu">
+      <li><button type="button" id="mTable">
+        <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 8h15M2.5 12h15M8 8v8.5"/></svg></span>
+        <span><b>Edit all metrics</b><small>Add or change many at once in a table</small></span>
+      </button></li>
+      <li><button type="button" id="mData">
+        <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V4M2.5 7.5L6 4l3.5 3.5M14 4v12M10.5 12.5L14 16l3.5-3.5"/></svg></span>
+        <span><b>Import / export</b><small>CSV or Excel files</small></span>
+      </button></li>
+      <li><button type="button" id="mPresent">
+        <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10.5" rx="2"/><path d="M10 14v3M6.5 17h7"/></svg></span>
+        <span><b>Presentation mode</b><small>Hides the buttons. Tap anywhere to exit</small></span>
+      </button></li>
+      <li><button type="button" id="mBoard">
+        <span class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg></span>
+        <span><b>Board settings</b><small>Name, your own units, reset</small></span>
+      </button></li>
+    </ul>
+    <p class="ver" id="ver"></p>
+  </div>
 </dialog>
 
-<!-- Table view -->
-<dialog id="tableDlg" class="full" aria-labelledby="tTitle">
-  <div class="tsheet">
+<!-- Board settings -->
+<dialog id="boardDlg" aria-labelledby="bTitle">
+  <div class="sheet" tabindex="-1" autofocus>
     <div class="sheet-head">
-      <h2 id="tTitle">Edit all metrics</h2>
-      <button class="close" type="button" id="tClose" aria-label="Close">
+      <h2 id="bTitle">Board settings</h2>
+      <button class="close" type="button" data-close aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
     </div>
-    <div class="t-tools">
-      <label for="tMode">When a value changes</label>
-      <select id="tMode">
-        <option value="replace">Replace current</option>
-        <option value="log">Log as new</option>
-      </select>
-    </div>
-    <p class="t-note">Fill a blank row to add a metric. Blank rows are ignored, and you can paste rows copied from a spreadsheet.</p>
-    <div class="t-scroll">
-      <table class="grid">
-        <thead>
-          <tr>
-            <th class="w-name" scope="col">Metric</th>
-            <th class="w-num" scope="col">Value</th>
-            <th class="w-unit" scope="col">Measured in</th>
-            <th class="w-dir" scope="col">Good direction</th>
-            <th class="w-num" scope="col">Green limit</th>
-            <th class="w-num" scope="col">Red limit</th>
-            <th class="w-trend" scope="col">Trend</th>
-            <th class="w-desc" scope="col">Description</th>
-            <th scope="col"><span class="sr">Remove</span></th>
-          </tr>
-        </thead>
-        <tbody id="tBody"></tbody>
-      </table>
-    </div>
-    <p class="error" id="tError" role="alert"></p>
-    <div class="t-foot">
-      <button class="btn quiet" type="button" id="tAdd">Add 5 rows</button>
-      <button class="btn" type="button" id="tSave">Save all</button>
-    </div>
+    <form id="boardForm">
+      <div class="field">
+        <label for="fTitle">Board name</label>
+        <input type="text" id="fTitle" maxlength="40" autocomplete="off">
+      </div>
+      <div class="form-actions" style="margin-bottom:18px">
+        <div class="right"><button class="btn" type="submit">Save name</button></div>
+      </div>
+    </form>
+    <h3>Your own units</h3>
+    <p class="note" id="unitsNote"></p>
+    <div class="units" id="unitsList"></div>
+    <details class="fold" id="resetFold">
+      <summary>Reset</summary>
+      <div class="fold-body stack" style="padding-bottom:10px">
+        <p class="note">Factory reset brings back the six starter metrics and the original board name. Both can be undone straight afterwards.</p>
+        <button class="btn quiet" type="button" id="resetBtn">Factory reset</button>
+        <button class="btn text" type="button" id="clearBtn">Delete all metrics</button>
+      </div>
+    </details>
   </div>
 </dialog>
 
 <!-- Import and export -->
 <dialog id="dataDlg" aria-labelledby="xTitle">
-  <div class="sheet">
+  <div class="sheet" tabindex="-1" autofocus>
     <div class="sheet-head">
-      <h2 id="xTitle">Import and export</h2>
+      <h2 id="xTitle">Import / export</h2>
       <button class="close" type="button" data-close aria-label="Close">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
@@ -721,11 +843,57 @@
       <p id="xFound"></p>
       <ul class="notes" id="xNotes"></ul>
       <div class="btn-stack">
-        <button class="btn wide" type="button" id="impReplace">Replace the board</button>
-        <button class="btn quiet wide" type="button" id="impMerge">Add to the board</button>
+        <button class="btn wide" type="button" id="impMerge">Add to the board</button>
+        <button class="btn quiet wide" type="button" id="impReplace">Replace the board</button>
         <button class="btn quiet wide" type="button" id="impBack">Choose a different file</button>
       </div>
-      <p class="note" id="xMergeNote" style="margin-top:12px">Add to the board keeps what's there and updates any metric with the same name.</p>
+      <p class="note" id="xMergeNote" style="margin-top:12px">Add to the board keeps what's there. A metric with the same name is updated, and only the columns in your file change: one value column logs a new value, several replace its history.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Table view -->
+<dialog id="tableDlg" class="full" aria-labelledby="tTitle">
+  <div class="tsheet">
+    <div class="sheet-head">
+      <h2 id="tTitle">Edit all metrics</h2>
+      <button class="close" type="button" id="tClose" aria-label="Close">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+      </button>
+    </div>
+    <div class="t-tools">
+      <label for="tMode">A changed value should</label>
+      <select id="tMode">
+        <option value="log">Add to history</option>
+        <option value="replace">Correct last value</option>
+      </select>
+    </div>
+    <p class="t-note">Fill a blank row to add a metric. Blank rows are ignored, and you can paste rows copied from a spreadsheet.</p>
+    <div class="t-scroll">
+      <table class="grid" id="tGrid">
+        <thead>
+          <tr>
+            <th class="w-name" scope="col">Metric</th>
+            <th class="w-num" scope="col">Value</th>
+            <th class="w-lim" scope="col">Green</th>
+            <th class="w-lim" scope="col">Red</th>
+            <th class="w-unit x" scope="col">Measured in</th>
+            <th class="w-dir x" scope="col">Good direction</th>
+            <th class="w-trend x" scope="col">Trend</th>
+            <th class="w-desc x" scope="col">Description</th>
+            <th class="w-del" scope="col"><span class="sr">Delete</span></th>
+          </tr>
+        </thead>
+        <tbody id="tBody"></tbody>
+      </table>
+    </div>
+    <p class="error" id="tError" role="alert"></p>
+    <div class="t-foot">
+      <div class="left">
+        <button class="btn quiet" type="button" id="tAdd">Add rows</button>
+        <button class="btn quiet" type="button" id="tCols" aria-pressed="false">All columns</button>
+      </div>
+      <button class="btn" type="button" id="tSave">Save all</button>
     </div>
   </div>
 </dialog>
@@ -734,7 +902,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.7';
+  var VERSION = '2.0';
   var KEY = 'very-serious-metrics-v1';
   var MAX_HISTORY = 120;
 
@@ -745,11 +913,13 @@
     none: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg>',
     up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8M6 4h6v6"/></svg>',
     down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l9 8M6 12h6V6"/></svg>',
-    flat: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9.5 4.5L13 8l-3.5 3.5"/></svg>'
+    flat: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9.5 4.5L13 8l-3.5 3.5"/></svg>',
+    cross: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>',
+    back: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7a3.5 3.5 0 010 7H7M3 7l3-3M3 7l3 3"/></svg>'
   };
   var STATE_LABEL = { green: 'Green', amber: 'Amber', red: 'Red', none: 'No limits' };
-  var TREND_LABEL = { up: 'Trending up', down: 'Trending down', flat: 'Steady' };
-  var TILE_TREND = { up: 'Increasing', down: 'Declining', flat: 'Steady' };
+  // One vocabulary everywhere: these words describe which way the number moved, never whether that is good
+  var TREND_LABEL = { up: 'Increasing', down: 'Declining', flat: 'Steady' };
   var UNITS = [
     { value: '', label: 'Count' },
     { value: '%', label: 'Percentage (%)' },
@@ -761,6 +931,7 @@
     { value: '/ 10', label: 'Score out of 10' }
   ];
   var CUSTOM = '__custom__';
+  var DEFAULT_TITLE = 'Very Serious Metrics';
 
   function uid() {
     return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'm' + Date.now() + Math.random().toString(16).slice(2);
@@ -768,8 +939,9 @@
 
   function seed() {
     return {
-      title: 'Very Serious Metrics',
+      title: DEFAULT_TITLE,
       units: [],
+      tableMode: 'log',
       metrics: [
         { id: uid(), name: 'Dad jokes landed', desc: 'Groans count as a pass.', unit: 'per day', dir: 'up', green: 5, red: 2, trend: 'auto', history: [3, 4, 4, 6, 7] },
         { id: uid(), name: 'Washing-up crew', desc: 'Staffing level at the sink after dinner.', unit: 'FTE', dir: 'up', green: 2, red: 1, trend: 'auto', history: [2, 1.5, 1.5, 0.5] },
@@ -806,11 +978,27 @@
     });
   }
   function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  // Exact figure, for sentences and the detail sheet
+  function fmtExact(n) {
+    if (!isNum(n)) return '–';
+    return new Intl.NumberFormat(undefined, { maximumFractionDigits: 6 }).format(n);
+  }
+  // Short figure, for tiles: 12.5K, 1M, 0.004
   function fmt(n) {
     if (!isNum(n)) return '–';
     var abs = Math.abs(n);
-    if (abs >= 1e6) return (n / 1e6).toFixed(abs >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
-    if (abs >= 1e4) return (n / 1e3).toFixed(abs >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K';
+    if (abs >= 10000) {
+      var steps = [[1e3, 'K'], [1e6, 'M'], [1e9, 'B'], [1e12, 'T']], i = 0;
+      while (i < steps.length - 1 && abs >= steps[i + 1][0]) i++;
+      var short = function (j) { var v = n / steps[j][0]; return v.toFixed(Math.abs(v) >= 100 ? 0 : 1); };
+      var text = short(i);
+      if (Math.abs(parseFloat(text)) >= 1000 && i < steps.length - 1) text = short(++i);   // 999,999 is 1M, not 1000K
+      return text.replace(/\.0$/, '') + steps[i][1];
+    }
+    if (abs > 0 && abs < 1) return new Intl.NumberFormat(undefined, { maximumSignificantDigits: 2 }).format(n);
     return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(n);
   }
   function current(m) { return m.history[m.history.length - 1]; }
@@ -830,34 +1018,44 @@
   function trendOf(m) {
     var v = current(m);
     var prev = m.history.length > 1 ? m.history[m.history.length - 2] : null;
-    var way;
-    if (m.trend && m.trend !== 'auto') way = m.trend;
+    var forced = !!m.trend && m.trend !== 'auto', way;
+    if (forced) way = m.trend;
     else if (prev === null) way = null;
     else way = v > prev ? 'up' : v < prev ? 'down' : 'flat';
     var tone = 'neutral';
     if (way === 'up' || way === 'down') tone = (way === 'up') === (m.dir === 'up') ? 'good' : 'bad';
-    return { way: way, tone: tone, prev: prev, forced: m.trend && m.trend !== 'auto' };
+    return { way: way, tone: tone, prev: prev, forced: forced };
   }
 
-  function valueHTML(m) {
-    var unit = (m.unit || '').trim();
-    var v = fmt(current(m));
-    if (/^[$£€¥]$/.test(unit)) return '<b>' + esc(unit) + v + '</b>';
-    if (unit === '%') return '<b>' + v + '%</b>';
-    return '<b>' + v + '</b>' + (unit ? '<span>' + esc(unit) + '</span>' : '');
+  // With both limits set they say which way is good, so the two can never disagree
+  function dirFromLimits(green, red, fallback) {
+    return isNum(green) && isNum(red) && green !== red ? (green > red ? 'up' : 'down') : fallback;
   }
-  function valueSize(m) {
-    var unit = (m.unit || '').trim();
-    var n = fmt(current(m)).length + (unit === '%' || /^[$£€¥]$/.test(unit) ? 1 : 0);
-    return n >= 6 ? ' longer' : n >= 4 ? ' long' : '';
+  function limitsText(m) {
+    var up = m.dir === 'up', g = isNum(m.green), r = isNum(m.red);
+    if (g && r) return 'Green at ' + fmtExact(m.green) + (up ? ' or more' : ' or less') + ', red at ' + fmtExact(m.red) + (up ? ' or less' : ' or more') + ', amber in between.';
+    if (g) return 'Green at ' + fmtExact(m.green) + (up ? ' or more, red below that.' : ' or less, red above that.');
+    if (r) return 'Red at ' + fmtExact(m.red) + (up ? ' or less, green above that.' : ' or more, green below that.');
+    return '';
   }
-  function valueText(m) {
+
+  function unitOf(m) {
     var unit = (m.unit || '').trim();
-    var v = fmt(current(m));
-    if (/^[$£€¥]$/.test(unit)) return unit + v;
-    if (unit === '%') return v + '%';
-    return v + (unit ? ' ' + unit : '');
+    return { unit: unit, glued: unit === '%' || /^[$£€¥]$/.test(unit) };
   }
+  function withUnit(m, text) {
+    var u = unitOf(m);
+    if (u.unit === '%') return text + '%';
+    if (u.glued) return u.unit + text;
+    return text + (u.unit ? ' ' + u.unit : '');
+  }
+  function valueHTML(m, text) {
+    var u = unitOf(m);
+    if (u.unit === '%') return '<b>' + text + '%</b>';
+    if (u.glued) return '<b>' + esc(u.unit) + text + '</b>';
+    return '<b>' + text + '</b>' + (u.unit ? '<span>' + esc(u.unit) + '</span>' : '');
+  }
+  function valueText(m) { return withUnit(m, fmt(current(m))); }
 
   function spark(values, w, h, strokeOpacity, points, weight) {
     if (values.length < 2) return '';
@@ -876,28 +1074,82 @@
       '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="' + r + '" fill="currentColor"/></svg>';
   }
 
+  // Width of a piece of text per pixel of font size, measured with the page's own font so values can be
+  // sized to fit their tile exactly (falls back to an estimate where a canvas is not available)
+  var measureCtx = null, measured = {};
+  function widthOf(text, weight) {
+    var key = weight + '|' + text;
+    if (measured[key] !== undefined) return measured[key];
+    var w = text.length * 0.66;
+    try {
+      if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+      measureCtx.font = weight + ' 100px ' + getComputedStyle(document.body).fontFamily;
+      w = measureCtx.measureText(text).width / 100;
+    } catch (e) { /* keep the estimate */ }
+    return (measured[key] = w);
+  }
+
   var $ = function (id) { return document.getElementById(id); };
   var board = $('board');
+  function find(id) { return data.metrics.filter(function (m) { return m.id === id; })[0]; }
+  function isKnownUnit(u) { return UNITS.some(function (k) { return k.value === u; }); }
+  function rememberUnit(u) { if (u && !isKnownUnit(u) && data.units.indexOf(u) < 0) data.units.push(u); }
 
+  /* ---------- Toast, with undo for anything that changes or removes data ---------- */
+  var toastTimer = 0, toastSnap = null;
+  function snapshot() { return JSON.stringify(data); }
+  function hideToast() { $('toast').hidden = true; toastSnap = null; }
+  function toast(message, snap) {
+    $('toastMsg').textContent = message;
+    toastSnap = snap || null;
+    $('toastUndo').hidden = !snap;
+    $('toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, snap ? 8000 : 3500);
+  }
+  $('toastUndo').addEventListener('click', function () {
+    if (!toastSnap) return;
+    data = JSON.parse(toastSnap);
+    save(); render(); hideToast();
+  });
+
+  /* ---------- Sheets ---------- */
+  function openSheet(dlg, focusEl) {
+    if (!dlg.open) dlg.showModal();
+    var target = focusEl || dlg.querySelector('.sheet');
+    if (target) target.focus({ preventScroll: true });
+  }
+  // The on-screen keyboard covers the bottom of the screen, so lift sheets above it
+  if (window.visualViewport) {
+    var liftSheets = function () {
+      var vv = window.visualViewport, gap = window.innerHeight - vv.height - vv.offsetTop;
+      document.documentElement.style.setProperty('--kb', (gap > 80 ? Math.round(gap) : 0) + 'px');
+    };
+    window.visualViewport.addEventListener('resize', liftSheets);
+    window.visualViewport.addEventListener('scroll', liftSheets);
+  }
+
+  /* ---------- Board ---------- */
   function verdict(counts, total) {
     if (!total) return '';
     var rated = counts.green + counts.amber + counts.red;
     if (!rated) return 'Nothing has limits. Nothing can go wrong.';
     if (counts.green === rated) return 'All green. Suspicious.';
     if (counts.red === rated) return 'All red. Convene an emergency meeting.';
+    if (counts.amber === rated) return 'Nothing on fire. Nothing going well.';
     if (counts.red > counts.green) return 'Questions will be asked.';
     if (counts.red === 0) return 'Cautiously smug.';
     return 'Could be worse.';
   }
 
   /* Share the screen between the tiles: pick the column count whose tiles are closest to a
-     comfortable shape, and fall back to a scrolling two-up grid when there are too many to fit. */
+     comfortable shape, and fall back to a scrolling grid when there are too many to fit. */
   var GAP = 8, MIN_H = 84, MIN_W = 165, SHAPE = 1.45;
   function planBoard(n) {
     var app = document.querySelector('.app');
     var W = board.clientWidth;
     var H = window.innerHeight - board.getBoundingClientRect().top - window.scrollY -
-      parseFloat(getComputedStyle(app).paddingBottom) - $('ver').offsetHeight - 5;
+      parseFloat(getComputedStyle(app).paddingBottom) - 1;
     var best = null, maxCols = Math.max(1, Math.min(6, Math.floor((W + GAP) / (MIN_W + GAP))));
     for (var c = 1; c <= Math.min(maxCols, n); c++) {
       var rows = Math.ceil(n / c);
@@ -910,48 +1162,77 @@
       var cols = Math.max(Math.min(2, maxCols), Math.min(maxCols, Math.floor(W / 190)));
       best = { cols: cols, rows: Math.ceil(n / cols), w: (W - GAP * (cols - 1)) / cols, h: 120 };
     }
-    best.W = W;
     return best;
   }
 
+  /* What a tile shows depends on its size, and the value is always the biggest thing on it:
+     large  - badges with words, name, description, huge value, history full width
+     medium - badges only, name, big value with the history beside it
+     small  - name and badges on one row, value below, no history */
   function tileHTML(m, s, t, w, h, span) {
-    var unit = (m.unit || '').trim(), glued = unit === '%' || /^[$£€¥]$/.test(unit);
-    var chars = fmt(current(m)).length + (glued ? 1 : 0);
-    var unitChars = glued ? 0 : unit.length;
-    var hero = h >= 230 || (h >= 190 && w / h < 1.1);
-    var k = Math.max(1, hero ? Math.min(w / 175, h / 190, 1.9) : Math.min(w / 175, h / 118, 2.2));
+    var u = unitOf(m), text = fmt(current(m));
+    var bigW = widthOf(u.unit === '%' ? text + '%' : u.glued ? u.unit + text : text, 800) * 1.03;   // per px of value size
+    var unitW1 = u.glued || !u.unit ? 0 : widthOf(u.unit, 600) * 1.03;                               // per px of unit size
+    var hero = h >= 230 || (h >= 190 && w / h < 1.1), small = !hero && h < 96, snug = !hero && !small && h < 118;
+    var k = hero ? clamp(Math.min(w / 175, h / 190), 1, 1.9) : small ? 1 : clamp(Math.min(w / 175, h / 118), 1, 2);
     var em = 16 * k, inner = w - 1.5 * em;
-    var cls = 'tile ' + s, vf, sparkHTML;
+    var badge = '<span class="badge">' + ICONS[s] + '</span>';
+    var arrow = t.way ? '<span class="arrow">' + ICONS[t.way] + '</span>' : '';
+    var vf, sparkHTML = '', body, nameLines = 2;
+
     if (hero) {
-      cls += ' hero';
-      vf = Math.min(h * 0.26, inner / (chars * 0.62 + unitChars * 0.17 + 0.2), 220);
-      var sh = Math.round(Math.max(36, Math.min(150, h * 0.18)));
-      sparkHTML = spark(m.history, Math.round(inner), sh, 0.6, 24, Math.min(1.75, Math.max(1.25, k * 0.8)));
+      vf = Math.min(h * 0.26, (inner - 0.3 * em) / (bigW + unitW1 * 0.26), 220);
+      var sh = Math.round(clamp(h * 0.18, 36, 150));
+      sparkHTML = spark(m.history, Math.round(inner), sh, 0.75, 24, clamp(k * 0.8, 1.25, 1.75));
+      var words = inner >= 250;   // narrow large tiles keep the badges and drop the words
+      body =
+        '<span class="tile-top">' +
+          '<span class="state">' + badge + (words ? STATE_LABEL[s] : '') + '</span>' +
+          (t.way ? '<span class="trend">' + arrow + (words ? TREND_LABEL[t.way] : '') + '</span>' : '') +
+        '</span>' +
+        '<span class="tile-head"><span class="tile-name">' + esc(m.name) + '</span></span>' +
+        '<span class="tile-desc">' + esc(m.desc || '') + '</span>';
     } else {
-      if (h < 108 * k) cls += ' tight';
-      vf = 32 * k * (cls.indexOf('tight') > 0 ? 0.85 : 1) * (chars >= 6 ? 0.66 : chars >= 4 ? 0.81 : 1);
-      var need = chars * 0.62 * vf + (unitChars ? unitChars * 0.42 * em + 6 : 0);
-      if (need > inner) vf = Math.max(15, vf * inner / need);
-      var sw = Math.round(58 * k), sh2 = Math.round(26 * k);
-      sparkHTML = need + sw + 10 <= inner ? spark(m.history, sw, sh2, 0.6, 12, Math.min(1.5, k)) : '';
+      var unitW = unitW1 ? unitW1 * 0.8 * em + 0.3 * em : 0;
+      var fit = function (budget) { return (budget - unitW - 2) / bigW; };
+      if (small) {
+        nameLines = 1;
+        vf = clamp(Math.min(h - 0.85 * em - 1.7 * em - 4, fit(inner), 38), 20, 38);
+        body = '<span class="tile-head"><span class="tile-name">' + esc(m.name) + '</span>' +
+          '<span class="tile-marks">' + arrow + badge + '</span></span>';
+      } else {
+        var room1 = h - em * (snug ? 0.85 + 1.7 + 0.4 : 1.18 + 1.7 + 0.7) - 1.13 * em, room2 = room1 - 1.13 * em;
+        nameLines = room2 >= 44 ? 2 : 1;
+        var tall = Math.min(nameLines === 2 ? room2 : room1, h * 0.42);
+        var sw = Math.round(clamp(inner * 0.34, 48, 130)), sh2 = Math.round(clamp(h * 0.22, 22, 64));
+        var beside = Math.min(tall, fit(inner - sw - 10));
+        if (m.history.length > 1 && beside >= Math.min(40, tall)) {
+          vf = beside;
+          sparkHTML = spark(m.history, sw, sh2, 0.75, 12, clamp(k, 1, 1.5));
+        } else vf = Math.min(tall, fit(inner));
+        vf = Math.max(vf, 18);
+        body = '<span class="tile-top">' + badge + arrow + '</span>' +
+          '<span class="tile-head"><span class="tile-name">' + esc(m.name) + '</span></span>';
+      }
     }
+
     var aria = m.name + ', ' + valueText(m) + ', ' + STATE_LABEL[s] + (t.way ? ', ' + TREND_LABEL[t.way] : '');
     return '<li' + (span > 1 ? ' style="grid-column: span ' + span + '"' : '') + '>' +
-      '<button type="button" class="' + cls + '" data-id="' + esc(m.id) + '" aria-label="' + esc(aria) + '"' +
+      '<button type="button" class="tile ' + s + (hero ? ' hero' : small ? ' small' : snug ? ' medium snug' : ' medium') + '" data-id="' + esc(m.id) + '" aria-label="' + esc(aria) + '"' +
       ' style="font-size:' + em.toFixed(1) + 'px;--vf:' + vf.toFixed(1) + 'px;border-radius:' + Math.min(26, 14 * k).toFixed(0) + 'px">' +
-      '<span class="tile-top">' +
-        '<span class="state">' + (s === 'none' ? '' : ICONS[s]) + STATE_LABEL[s] + '</span>' +
-        (t.way ? '<span class="trend">' + ICONS[t.way] + TILE_TREND[t.way] + '</span>' : '') +
-      '</span>' +
-      '<span class="tile-head"><span class="tile-name">' + esc(m.name) + '</span></span>' +
-      '<span class="tile-desc">' + esc(m.desc || '') + '</span>' +
-      '<span class="tile-foot"><span class="value">' + valueHTML(m) + '</span>' + sparkHTML + '</span>' +
+      body.replace('class="tile-name"', 'class="tile-name" style="-webkit-line-clamp:' + nameLines + '"') +
+      '<span class="tile-foot"><span class="value">' + valueHTML(m, text) + '</span>' + sparkHTML + '</span>' +
       '</button></li>';
   }
 
   function render() {
-    $('titleBtn').textContent = data.title || 'Very Serious Metrics';
-    document.title = data.title || 'Very Serious Metrics';
+    var title = data.title || DEFAULT_TITLE;
+    var tb = $('titleBtn'), size = 26;
+    tb.textContent = title;
+    tb.style.fontSize = size + 'px';
+    while (size > 18 && tb.scrollWidth > tb.clientWidth) tb.style.fontSize = (--size) + 'px';   // shrink a long name before cutting it
+    $('titleBtn').setAttribute('aria-label', title + ', board settings');
+    document.title = title;
 
     var n = data.metrics.length;
     var counts = { green: 0, amber: 0, red: 0, none: 0 };
@@ -977,10 +1258,10 @@
       return tileHTML(m, states[i], trendOf(m), w, plan.h, span);
     }).join('');
 
-    // Show as many whole lines of each description as its tile has room for
+    // Large tiles: show as many whole lines of the description as there is room for (two at most)
     Array.prototype.forEach.call(board.querySelectorAll('.tile-desc'), function (d) {
       var lh = parseFloat(getComputedStyle(d).lineHeight);
-      var lines = Math.min(4, Math.floor((d.clientHeight + 1) / lh));
+      var lines = Math.min(2, Math.floor((d.clientHeight + 1) / lh));
       if (lines >= 1 && d.textContent) {
         d.style.webkitLineClamp = lines;
         d.style.maxHeight = (lines * lh).toFixed(1) + 'px';
@@ -996,17 +1277,30 @@
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', onResize);
 
+  /* ---------- Presentation mode: no buttons, nothing opens, tap anywhere to leave ---------- */
+  var wakeLock = null;
+  function present(on) {
+    document.body.classList.toggle('presenting', on);
+    if (on) {
+      toast('Presentation mode. Tap anywhere to exit.');
+      try {
+        if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {});
+      } catch (e) { /* the screen may dim as usual */ }
+    } else {
+      hideToast();
+      if (wakeLock) { try { wakeLock.release(); } catch (e) { /* already released */ } wakeLock = null; }
+    }
+    render();
+  }
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('presenting')) return;
+    e.preventDefault(); e.stopPropagation();
+    present(false);
+  }, true);
+
   /* ---------- Detail sheet ---------- */
   var detail = $('detail');
   var openId = null;
-  function find(id) { return data.metrics.filter(function (m) { return m.id === id; })[0]; }
-
-  function limitsText(m) {
-    var up = m.dir === 'up', bits = [];
-    if (isNum(m.green)) bits.push('Green at ' + fmt(m.green) + (up ? ' or more' : ' or less'));
-    if (isNum(m.red)) bits.push((bits.length ? 'red' : 'Red') + ' at ' + fmt(m.red) + (up ? ' or less' : ' or more'));
-    return bits.length ? bits.join(', ') + '.' : '';
-  }
 
   function meterHTML(m) {
     var v = current(m), up = m.dir === 'up';
@@ -1018,51 +1312,50 @@
     lo -= pad; hi += pad;
     var span = hi - lo;
     var cuts = marks.slice().sort(function (a, b) { return a - b; });
-    var order;
-    if (marks.length === 2) order = up ? ['red', 'amber', 'green'] : ['green', 'amber', 'red'];
-    else if (isNum(m.green)) order = up ? ['red', 'green'] : ['green', 'red'];
-    else order = up ? ['red', 'green'] : ['green', 'red'];
+    var order = marks.length === 2 ? (up ? ['red', 'amber', 'green'] : ['green', 'amber', 'red']) : (up ? ['red', 'green'] : ['green', 'red']);
     var edges = [lo].concat(cuts, [hi]);
     var segs = order.map(function (zone, i) {
       return '<i class="' + zone + '" style="flex:' + Math.max(edges[i + 1] - edges[i], 0.0001) / span + ' 1 0"></i>';
     }).join('');
-    var pct = Math.min(100, Math.max(0, (v - lo) / span * 100));
+    var pct = clamp((v - lo) / span * 100, 0, 100);
     return segs + '<span class="pin" style="left:' + pct.toFixed(1) + '%"></span>';
   }
 
   function trendSentence(m, t) {
-    if (!t.way) return 'No trend yet. Log another value to see one.';
-    if (t.forced) return TREND_LABEL[t.way] + (t.tone === 'good' ? ', which is good.' : t.tone === 'bad' ? ', which is not good.' : '.');
-    if (t.way === 'flat') return 'Steady, no change from last time.';
+    if (!t.way) return 'Log another value to see a trend.';
+    if (t.forced) return 'Shown as ' + TREND_LABEL[t.way].toLowerCase() + ' whatever the numbers say (set by management).';
+    if (t.way === 'flat') return 'No change from last time.';
     var diff = Math.abs(current(m) - t.prev);
-    return (t.tone === 'good' ? 'Improving' : 'Declining') + ', ' + t.way + ' ' + fmt(diff) + ' from ' + fmt(t.prev) + '.';
+    return (t.way === 'up' ? 'Up ' : 'Down ') + fmtExact(diff) + ' from ' + fmtExact(t.prev) + '. ' + (t.tone === 'good' ? 'Good.' : 'Not good.');
   }
 
   function showDetail(id) {
     var m = find(id);
     if (!m) return;
     openId = id;
-    var s = statusOf(m), t = trendOf(m);
+    var s = statusOf(m), t = trendOf(m), short = fmt(current(m)), exact = fmtExact(current(m));
+    var len = short.length + (unitOf(m).glued ? 1 : 0);
     $('dName').textContent = m.name;
-    $('dDesc').textContent = m.desc || '';
-    $('dDesc').hidden = !m.desc;
-    $('dValue').innerHTML = valueHTML(m);
-    $('dValue').className = 'value' + valueSize(m);
-    $('dSpark').innerHTML = spark(m.history, 120, 44, 0.45, 36);
+    $('dValue').innerHTML = valueHTML(m, short);
+    $('dValue').className = 'value' + (len >= 6 ? ' longer' : len >= 4 ? ' long' : '');
+    $('dExact').textContent = short === exact ? '' : 'Exactly ' + withUnit(m, exact);
+    $('dExact').hidden = short === exact;
+    $('dSpark').innerHTML = spark(m.history, 120, 44, 0.5, 36);
     $('dState').innerHTML =
       '<span class="chip ' + s + '">' + ICONS[s] + STATE_LABEL[s] + '</span>' +
       (t.way ? '<span class="chip plain">' + ICONS[t.way] + TREND_LABEL[t.way] + '</span>' : '');
     var dt = $('dTrend');
     dt.textContent = trendSentence(m, t);
-    dt.className = 'd-trend' + (t.tone === 'good' ? ' good' : t.tone === 'bad' ? ' bad' : '');
+    dt.className = 'd-trend' + (t.forced ? '' : t.tone === 'good' ? ' good' : t.tone === 'bad' ? ' bad' : '');
     var meter = meterHTML(m);
     $('dMeterWrap').hidden = !meter;
     $('dMeter').innerHTML = meter;
-    $('dMeter').setAttribute('aria-label', 'Value ' + valueText(m) + '. ' + limitsText(m));
+    $('dMeter').setAttribute('aria-label', 'Value ' + withUnit(m, exact) + '. ' + limitsText(m));
     $('dLimits').textContent = limitsText(m);
+    $('dDesc').textContent = m.desc || '';
+    $('dDesc').hidden = !m.desc;
     $('logValue').value = '';
-    $('undoBtn').hidden = m.history.length < 2;
-    if (!detail.open) detail.showModal();
+    openSheet(detail);
   }
 
   board.addEventListener('click', function (e) {
@@ -1074,186 +1367,264 @@
     e.preventDefault();
     var m = find(openId), v = parseFloat($('logValue').value);
     if (!m || !isNum(v)) return;
-    m.history.push(v);
-    if (m.history.length > MAX_HISTORY) m.history = m.history.slice(-MAX_HISTORY);
-    save(); render(); showDetail(openId);
-  });
-
-  $('undoBtn').addEventListener('click', function () {
-    var m = find(openId);
-    if (!m || m.history.length < 2) return;
-    m.history.pop();
-    save(); render(); showDetail(openId);
+    var snap = snapshot();
+    m.history = m.history.concat([v]).slice(-MAX_HISTORY);
+    save(); render();
+    detail.close();
+    toast('Logged ' + withUnit(m, fmtExact(v)) + ' for ' + m.name + '.', snap);
   });
 
   /* ---------- Add / edit ---------- */
   var editor = $('editor');
-  var editingId = null;
+  var editingId = null, eDirty = false;
 
   function dirValue() { return document.querySelector('input[name="dir"]:checked').value; }
-  function syncLimitLabels() {
-    var up = dirValue() === 'up';
-    $('lGreen').textContent = up ? 'Green at or above' : 'Green at or below';
-    $('lRed').textContent = up ? 'Red at or below' : 'Red at or above';
+  function setDir(d) { document.querySelector('input[name="dir"][value="' + d + '"]').checked = true; }
+  function fieldNum(id) {
+    var el = $(id);
+    if (el.validity.badInput) return NaN;
+    var raw = el.value.trim();
+    return raw === '' ? null : parseFloat(raw);
   }
-  document.querySelectorAll('input[name="dir"]').forEach(function (r) { r.addEventListener('change', syncLimitLabels); });
+  // Keeps "which way is good" in step with the limits, and says in words what the colours will do
+  function syncRule(changed) {
+    var green = fieldNum('fGreen'), red = fieldNum('fRed'), value = fieldNum('fValue');
+    if (isNum(green) && isNum(red) && green !== red) {
+      if (changed === 'dir' && dirFromLimits(green, red) !== dirValue()) {   // flipped the direction: swap the limits to match
+        $('fGreen').value = red; $('fRed').value = green;
+        var swap = green; green = red; red = swap;
+      } else setDir(dirFromLimits(green, red));
+    }
+    var probe = { dir: dirValue(), green: green, red: red, history: [value] };
+    var text = limitsText(probe);
+    if (!text) text = 'No limits yet, so the tile stays grey.';
+    else if (!(isNum(green) && isNum(red))) text += ' Add the other limit for amber in between.';
+    if (isNum(value) && (isNum(green) || isNum(red))) text += ' Right now ' + fmtExact(value) + ' shows ' + statusOf(probe) + '.';
+    $('fRule').textContent = text;
+  }
+  ['fGreen', 'fRed', 'fValue'].forEach(function (id) { $(id).addEventListener('input', function () { syncRule(id); }); });
+  document.querySelectorAll('input[name="dir"]').forEach(function (r) { r.addEventListener('change', function () { syncRule('dir'); }); });
 
   function unitOptions(selected) {
-    var known = UNITS.map(function (u) { return u.value; });
     var own = [];
     data.units.concat(data.metrics.map(function (x) { return (x.unit || '').trim(); }), [selected || ''])
-      .forEach(function (u) { if (u && known.indexOf(u) < 0 && own.indexOf(u) < 0) own.push(u); });
+      .forEach(function (u) { if (u && !isKnownUnit(u) && own.indexOf(u) < 0) own.push(u); });
     $('fUnit').innerHTML = UNITS.concat(own.map(function (u) { return { value: u, label: u }; }))
       .map(function (u) { return '<option value="' + esc(u.value) + '">' + esc(u.label) + '</option>'; }).join('') +
       '<option value="' + CUSTOM + '">Add your own\u2026</option>';
     $('fUnit').value = selected || '';
-    syncCustom();
+    $('customWrap').hidden = true;
   }
-  function syncCustom() {
+  $('fUnit').addEventListener('change', function () {
     var on = $('fUnit').value === CUSTOM;
     $('customWrap').hidden = !on;
     if (on) $('fCustom').focus();
+  });
+
+  function syncEditTools() {
+    var m = find(editingId);
+    $('editTools').hidden = !m;
+    if (!m) return;
+    var i = data.metrics.indexOf(m), n = data.metrics.length;
+    $('posLabel').textContent = 'Position ' + (i + 1) + ' of ' + n;
+    $('moveUp').disabled = i === 0;
+    $('moveDown').disabled = i === n - 1;
+    $('histLabel').textContent = plural(m.history.length, 'value') + ' logged';
+    $('popBtn').disabled = m.history.length < 2;
   }
-  $('fUnit').addEventListener('change', syncCustom);
 
   function openEditor(m) {
     editingId = m ? m.id : null;
+    eDirty = false;
     $('eTitle').textContent = m ? 'Edit metric' : 'Add metric';
     $('saveBtn').textContent = m ? 'Save changes' : 'Add metric';
+    $('saveMoreBtn').hidden = !!m;
     $('deleteBtn').hidden = !m;
+    $('lValue').textContent = m ? 'Current value' : 'Value';
     $('fName').value = m ? m.name : '';
     $('fDesc').value = m ? (m.desc || '') : '';
     $('fValue').value = m ? current(m) : '';
     $('fCustom').value = '';
     unitOptions(m ? (m.unit || '').trim() : '');
-    document.querySelector('input[name="dir"][value="' + (m ? m.dir : 'up') + '"]').checked = true;
+    setDir(m ? m.dir : 'up');
     $('fGreen').value = m && isNum(m.green) ? m.green : '';
     $('fRed').value = m && isNum(m.red) ? m.red : '';
     $('fTrend').value = m ? (m.trend || 'auto') : 'auto';
     $('eError').textContent = '';
-    syncLimitLabels();
-    editor.showModal();
+    // Folded unless this metric already uses something inside
+    $('moreOpts').open = !!m && (!!m.desc || (m.trend && m.trend !== 'auto') || (m.dir === 'down' && !(isNum(m.green) && isNum(m.red))));
+    syncRule();
+    syncEditTools();
+    openSheet(editor, m ? $('editForm') : $('fName'));
+    editor.scrollTop = 0;
   }
-
-  function numOrNull(id) {
-    var raw = $(id).value.trim();
-    if (raw === '') return null;
-    var n = parseFloat(raw);
-    return isNum(n) ? n : NaN;
+  function closeEditor() {
+    if (eDirty && !confirm('Close without saving what you typed?')) return;
+    editor.close();
   }
+  $('editForm').addEventListener('input', function () { eDirty = true; });
+  $('editForm').addEventListener('change', function () { eDirty = true; });
+  $('eClose').addEventListener('click', closeEditor);
+  editor.addEventListener('cancel', function (e) { e.preventDefault(); closeEditor(); });
+  editor.addEventListener('click', function (e) { if (e.target === editor) closeEditor(); });
 
-  $('editForm').addEventListener('submit', function (e) {
-    e.preventDefault();
+  function saveEditor(another) {
     var name = $('fName').value.trim();
-    var value = numOrNull('fValue'), green = numOrNull('fGreen'), red = numOrNull('fRed');
-    var dir = dirValue(), err = '';
-    if (!name) err = 'Give the metric a name.';
-    else if (value === null || isNaN(value)) err = 'Enter a number for the value.';
-    else if ((green !== null && isNaN(green)) || (red !== null && isNaN(red))) err = 'Limits need to be numbers, or left blank.';
-    else if (green !== null && red !== null && (dir === 'up' ? green <= red : green >= red)) {
-      err = dir === 'up'
-        ? 'When higher is better, the green limit needs to be above the red limit.'
-        : 'When lower is better, the green limit needs to be below the red limit.';
-    }
+    var value = fieldNum('fValue'), green = fieldNum('fGreen'), red = fieldNum('fRed'), err = '', at = null;
+    if (!name) { err = 'Give the metric a name.'; at = 'fName'; }
+    else if (!isNum(value)) { err = 'Enter a number for the value.'; at = 'fValue'; }
+    else if (green !== null && !isNum(green)) { err = 'The green limit needs to be a number, or left blank.'; at = 'fGreen'; }
+    else if (red !== null && !isNum(red)) { err = 'The red limit needs to be a number, or left blank.'; at = 'fRed'; }
+    else if (isNum(green) && green === red) { err = 'Green and red can\'t be the same number.'; at = 'fRed'; }
     var unit = $('fUnit').value;
     if (!err && unit === CUSTOM) {
       unit = $('fCustom').value.trim();
-      if (!unit) err = 'Type your own unit, or pick one from the list.';
+      if (!unit) { err = 'Type your own unit, or pick one from the list.'; at = 'fCustom'; }
     }
-    if (err) { $('eError').textContent = err; return; }
-    if (unit && data.units.indexOf(unit) < 0 && !UNITS.some(function (u) { return u.value === unit; })) data.units.push(unit);
+    if (err) { $('eError').textContent = err; $(at).focus(); return; }
 
     var fields = {
       name: name, desc: $('fDesc').value.trim(), unit: unit,
-      dir: dir, green: green, red: red, trend: $('fTrend').value
+      dir: dirFromLimits(green, red, dirValue()), green: green, red: red, trend: $('fTrend').value
     };
+    rememberUnit(unit);
     var m = editingId ? find(editingId) : null;
     if (m) {
       Object.keys(fields).forEach(function (k) { m[k] = fields[k]; });
-      m.history[m.history.length - 1] = value;   // editing corrects the current value
+      m.history[m.history.length - 1] = value;   // editing corrects the current value; logging is done from the tile
     } else {
       fields.id = uid();
       fields.history = [value];
       data.metrics.push(fields);
     }
     save(); render();
+    eDirty = false;
+    if (another) { openEditor(null); toast('Added ' + name + '.'); return; }
     editor.close();
-    if (m && detail.open) showDetail(m.id);
-  });
-
-  $('addBtn').addEventListener('click', function () { openEditor(null); });
-  $('editBtn').addEventListener('click', function () { openEditor(find(openId)); });
-  function deleteMetric(id) {
-    var m = find(id);
-    if (!m || !confirm('Delete "' + m.name + '"? This can\'t be undone.')) return;
-    data.metrics = data.metrics.filter(function (x) { return x.id !== id; });
-    save(); render();
-    if (editor.open) editor.close();
     if (detail.open) detail.close();
   }
-  $('deleteBtn').addEventListener('click', function () { deleteMetric(editingId); });
-  $('removeBtn').addEventListener('click', function () { deleteMetric(openId); });
+  $('editForm').addEventListener('submit', function (e) { e.preventDefault(); saveEditor(false); });
+  $('saveMoreBtn').addEventListener('click', function () { saveEditor(true); });
+
+  function addMetric() { openEditor(null); }
+  $('addBtn').addEventListener('click', addMetric);
+  $('emptyAddBtn').addEventListener('click', addMetric);
+  $('editBtn').addEventListener('click', function () { openEditor(find(openId)); });
+
+  $('deleteBtn').addEventListener('click', function () {
+    var m = find(editingId);
+    if (!m) return;
+    var snap = snapshot();
+    data.metrics = data.metrics.filter(function (x) { return x.id !== m.id; });
+    save(); render();
+    eDirty = false;
+    editor.close();
+    if (detail.open) detail.close();
+    toast('Deleted ' + m.name + '.', snap);
+  });
+  function moveMetric(step) {
+    var m = find(editingId), i = data.metrics.indexOf(m), j = i + step;
+    if (!m || j < 0 || j >= data.metrics.length) return;
+    data.metrics.splice(i, 1);
+    data.metrics.splice(j, 0, m);
+    save(); render(); syncEditTools();
+  }
+  $('moveUp').addEventListener('click', function () { moveMetric(-1); });
+  $('moveDown').addEventListener('click', function () { moveMetric(1); });
+  $('popBtn').addEventListener('click', function () {
+    var m = find(editingId);
+    if (!m || m.history.length < 2) return;
+    m.history.pop();
+    $('fValue').value = current(m);
+    save(); render(); syncRule(); syncEditTools();
+  });
+
+  /* ---------- More menu ---------- */
+  var moreDlg = $('moreDlg');
+  $('moreBtn').addEventListener('click', function () { openSheet(moreDlg); });
+  function fromMore(id, action) {
+    $(id).addEventListener('click', function () { moreDlg.close(); action(); });
+  }
 
   /* ---------- Board settings ---------- */
   var boardDlg = $('boardDlg');
   function renderUnits() {
-    $('unitsWrap').hidden = data.units.length === 0;
-    $('unitsList').innerHTML = data.units.map(function (u, i) {
-      return '<button type="button" class="unit-chip" data-i="' + i + '" aria-label="Remove ' + esc(u) + '">' + esc(u) +
-        '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>';
+    var inUse = {};
+    data.metrics.forEach(function (m) { var u = (m.unit || '').trim(); if (u && !isKnownUnit(u)) inUse[u] = (inUse[u] || 0) + 1; });
+    var all = data.units.slice();
+    Object.keys(inUse).forEach(function (u) { if (all.indexOf(u) < 0) all.push(u); });
+    $('unitsNote').textContent = all.length
+      ? 'Tap a unit to remove it from the list. Units a metric still uses stay until that metric changes.'
+      : 'None yet. Choose "Add your own\u2026" under Measured in to make one.';
+    $('unitsList').innerHTML = all.map(function (u) {
+      if (inUse[u]) return '<span class="unit-chip used">' + esc(u) + ' <small>in use</small></span>';
+      return '<button type="button" class="unit-chip" data-unit="' + esc(u) + '" aria-label="Remove ' + esc(u) + '">' + esc(u) + ICONS.cross + '</button>';
     }).join('');
+    $('unitsList').hidden = !all.length;
   }
   $('unitsList').addEventListener('click', function (e) {
-    var chip = e.target.closest('.unit-chip');
-    if (!chip) return;
-    data.units.splice(+chip.dataset.i, 1);
+    var chip = e.target.closest('button.unit-chip');
+    if (!chip || !confirm('Remove "' + chip.dataset.unit + '" from your units?')) return;
+    data.units = data.units.filter(function (u) { return u !== chip.dataset.unit; });
     save(); renderUnits();
   });
-  $('titleBtn').addEventListener('click', function () {
+  function openBoard() {
     renderUnits();
     $('fTitle').value = data.title || '';
-    boardDlg.showModal();
-  });
+    $('resetFold').open = false;
+    openSheet(boardDlg);
+  }
+  $('titleBtn').addEventListener('click', openBoard);
   $('boardForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    data.title = $('fTitle').value.trim() || 'Very Serious Metrics';
+    data.title = $('fTitle').value.trim() || DEFAULT_TITLE;
     save(); render();
     boardDlg.close();
   });
   $('clearBtn').addEventListener('click', function () {
-    if (!data.metrics.length || !confirm('Delete all ' + data.metrics.length + ' metrics? This can\'t be undone.')) return;
+    var n = data.metrics.length;
+    if (!n || !confirm('Delete all ' + plural(n, 'metric') + '?')) return;
+    var snap = snapshot();
     data.metrics = [];
     save(); render();
     boardDlg.close();
+    toast('Deleted ' + plural(n, 'metric') + '.', snap);
   });
-
-  function restoreStarters() {
-    var n = data.metrics.length, fresh = seed();
-    var untouched = !n && !data.units.length && (data.title || fresh.title) === fresh.title;
-    if (!untouched && !confirm('Factory reset? This replaces ' + (n ? 'your ' + n + (n === 1 ? ' metric' : ' metrics') : 'the board') +
-      ' with the six starter metrics, and resets the board name and your own units. This can\'t be undone.')) return;
-    data = fresh;
+  $('resetBtn').addEventListener('click', function () {
+    if (!confirm('Factory reset? This replaces everything on the board with the six starter metrics, and resets the board name and your own units.')) return;
+    var snap = snapshot();
+    data = seed();
     save(); render();
-    if (boardDlg.open) boardDlg.close();
-  }
-  $('resetBtn').addEventListener('click', restoreStarters);
-  $('emptyResetBtn').addEventListener('click', restoreStarters);
+    boardDlg.close();
+    toast('Board reset.', snap);
+  });
+  $('emptyLoadBtn').addEventListener('click', function () {
+    data.metrics = seed().metrics;
+    save(); render();
+  });
 
   /* ---------- Import and export ---------- */
   var HEAD = ['Metric', 'Description', 'Measured in', 'Good direction', 'Green limit', 'Red limit', 'Trend'];
   var UNIT_NAMES = { '': 'Count', '%': 'Percentage', 'people': 'People', 'FTE': 'FTE', '$': 'Dollars', 'hrs': 'Hours', 'days': 'Days', '/ 10': 'Score out of 10' };
   var UNIT_WORDS = {
     '': '', 'count': '', 'number': '',
-    '%': '%', 'percentage': '%', 'percent': '%', 'pct': '%',
+    '%': '%', 'percentage': '%', 'percentage (%)': '%', 'percent': '%', 'pct': '%',
     'people': 'people', 'person': 'people', 'headcount': 'people',
     'fte': 'FTE',
-    '$': '$', 'dollars': '$', 'dollar': '$',
+    '$': '$', 'dollars': '$', 'dollars ($)': '$', 'dollar': '$',
     'hrs': 'hrs', 'hours': 'hrs', 'hour': 'hrs',
     'days': 'days', 'day': 'days',
     '/ 10': '/ 10', '/10': '/ 10', 'score out of 10': '/ 10', 'out of 10': '/ 10'
   };
-  var TREND_NAMES = { auto: 'Auto', up: 'Trending up', down: 'Trending down', flat: 'Steady' };
-  var NOT_VALUES = /^(target|owner|note|comment|id|status|rag|category|group)/;
+  var TREND_NAMES = { auto: 'Auto', up: 'Increasing', down: 'Declining', flat: 'Steady' };
+  function parseDir(text) { return /low|down|decreas|less|small/i.test(text) ? 'down' : 'up'; }
+  function parseTrend(text) {
+    return /up|increas|ris/i.test(text) ? 'up' : /down|declin|decreas|fall/i.test(text) ? 'down' : /steady|flat|stable/i.test(text) ? 'flat' : 'auto';
+  }
+  function parseUnit(text) {
+    var low = text.toLowerCase();
+    return Object.prototype.hasOwnProperty.call(UNIT_WORDS, low) ? UNIT_WORDS[low] : text.slice(0, 14);
+  }
 
   function toRows() {
     var longest = 12;
@@ -1504,37 +1875,54 @@
     return rows;
   }
 
+
   /* Rows from a file -> metrics */
   function toNum(v) {
     if (typeof v === 'number') return isFinite(v) ? v : null;
-    var s = String(v == null ? '' : v).replace(/[\s$£€¥%,]/g, '');
+    var s = String(v == null ? '' : v).replace(/[\s$£€¥%]/g, '');
     if (s === '') return null;
+    if (s.indexOf(',') >= 0) {
+      if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');             // 1,200 or 1,200.5
+      else if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, '').replace(',', '.');   // 1.200,5
+      else if (/^-?\d*,\d+$/.test(s)) s = s.replace(',', '.');                         // 3,5 is three and a half
+      else return null;
+    }
     var n = Number(s);
     return isFinite(n) ? n : null;
   }
   function cellText(v) { return String(v == null ? '' : v).trim().replace(/^'(?=[=+@])/, ''); }
+  // Only columns that are clearly values count as history, so a "Budget" or "Year" column can't become one
+  function isValueHeader(h) {
+    return /^(value|values|history|current|actual|latest|result)/.test(h) ||
+      /^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*([ \-/.,']*\d{2,4})?$/.test(h) ||
+      /^\d{4}[\-/. ]\d{1,2}([\-/. ]\d{1,2})?$/.test(h) || /^\d{1,2}[\-/.]\d{1,2}([\-/.]\d{2,4})?$/.test(h) ||
+      /^(q[1-4]|w\d+|p\d+|m\d+|(week|wk|day|month|period|quarter) ?\d+)([ \-/]*\d{2,4})?$/.test(h);
+  }
 
   function rowsToMetrics(rows) {
     var h = 0;
     while (h < rows.length && !rows[h].some(function (c) { return cellText(c) !== ''; })) h++;
     if (h >= rows.length) return { error: 'That file is empty.' };
-    var col = { values: [] };
+    var col = { values: [] }, ignored = [];
     rows[h].forEach(function (raw, i) {
-      var k = cellText(raw).toLowerCase().replace(/[^a-z0-9%$/]+/g, ' ').trim();
+      var label = cellText(raw), k = label.toLowerCase().replace(/\s+/g, ' ');
       if (!k) return;
       if (col.name === undefined && /^(metric|kpi|name|measure)( name)?$/.test(k)) col.name = i;
       else if (col.desc === undefined && /^desc/.test(k)) col.desc = i;
       else if (col.unit === undefined && /^(measured in|unit|units|type)$/.test(k)) col.unit = i;
-      else if (col.dir === undefined && /direction|better|good/.test(k)) col.dir = i;
+      else if (col.dir === undefined && /direction|better/.test(k)) col.dir = i;
       else if (col.green === undefined && /^green/.test(k)) col.green = i;
       else if (col.red === undefined && /^red/.test(k)) col.red = i;
       else if (col.trend === undefined && /^trend/.test(k)) col.trend = i;
-      else if (!NOT_VALUES.test(k)) col.values.push(i);
+      else if (isValueHeader(k)) col.values.push(i);
+      else ignored.push(label);
     });
     if (col.name === undefined) return { error: 'No "Metric" column found. Export a file first to see the layout.' };
-    if (!col.values.length) return { error: 'No value columns found. Add at least one column called "Value".' };
+    if (!col.values.length) return { error: 'No value columns found. Call at least one column "Value".' };
 
     var metrics = [], notes = [];
+    var has = { desc: col.desc !== undefined, unit: col.unit !== undefined, dir: col.dir !== undefined,
+      green: col.green !== undefined, red: col.red !== undefined, trend: col.trend !== undefined, history: col.values.length > 1 };
     for (var r = h + 1; r < rows.length; r++) {
       var row = rows[r], get = function (i) { return i === undefined ? '' : row[i]; };
       if (!row.some(function (c) { return cellText(c) !== ''; })) continue;
@@ -1542,36 +1930,40 @@
       if (!name) { notes.push(where + ' skipped: no metric name.'); continue; }
       var history = col.values.map(function (i) { return toNum(row[i]); }).filter(function (n) { return n !== null; });
       if (!history.length) { notes.push(where + ' (' + name + ') skipped: no values.'); continue; }
-      var dir = /low|down|decreas|less|small/i.test(cellText(get(col.dir))) ? 'down' : 'up';
       var green = toNum(get(col.green)), red = toNum(get(col.red));
-      if (green !== null && red !== null && (dir === 'up' ? green <= red : green >= red)) {
-        notes.push(where + ' (' + name + '): limits left off, green and red are the wrong way round.');
+      if (green !== null && green === red) {
+        notes.push(where + ' (' + name + '): limits left off, green and red are the same.');
         green = red = null;
       }
-      var tr = cellText(get(col.trend)).toLowerCase();
-      var trend = /up|increas|ris/.test(tr) ? 'up' : /down|declin|decreas|fall/.test(tr) ? 'down' : /steady|flat|stable/.test(tr) ? 'flat' : 'auto';
-      var u = cellText(get(col.unit)), uk = u.toLowerCase();
-      var unit = Object.prototype.hasOwnProperty.call(UNIT_WORDS, uk) ? UNIT_WORDS[uk] : u.slice(0, 14);
       metrics.push({
-        id: uid(), name: name, desc: cellText(get(col.desc)).slice(0, 200), unit: unit,
-        dir: dir, green: green, red: red, trend: trend, history: history.slice(-MAX_HISTORY)
+        id: uid(), name: name, desc: cellText(get(col.desc)).slice(0, 200), unit: parseUnit(cellText(get(col.unit))),
+        dir: dirFromLimits(green, red, parseDir(cellText(get(col.dir)))), green: green, red: red,
+        trend: parseTrend(cellText(get(col.trend))), history: history.slice(-MAX_HISTORY)
       });
     }
     if (!metrics.length) return { error: 'No metrics found in that file.' + (notes.length ? ' ' + notes[0] : '') };
-    return { metrics: metrics, notes: notes };
+    return { metrics: metrics, notes: notes, ignored: ignored, has: has };
   }
 
-  function applyImport(metrics, replace) {
-    if (replace) data.metrics = metrics;
-    else metrics.forEach(function (m) {
-      var match = data.metrics.filter(function (x) { return x.name.toLowerCase() === m.name.toLowerCase(); })[0];
-      if (match) { m.id = match.id; data.metrics[data.metrics.indexOf(match)] = m; }
-      else data.metrics.push(m);
-    });
-    data.metrics.forEach(function (m) {
-      var u = (m.unit || '').trim();
-      if (u && !Object.prototype.hasOwnProperty.call(UNIT_NAMES, u) && data.units.indexOf(u) < 0) data.units.push(u);
-    });
+  /* Add to the board: a metric with the same name is updated, and only with what the file actually holds */
+  function applyImport(found, replace) {
+    if (replace) data.metrics = found.metrics;
+    else {
+      var taken = [];
+      found.metrics.forEach(function (m) {
+        var match = data.metrics.filter(function (x) {
+          return taken.indexOf(x.id) < 0 && x.name.toLowerCase() === m.name.toLowerCase();
+        })[0];
+        if (!match) { data.metrics.push(m); taken.push(m.id); return; }
+        taken.push(match.id);
+        ['desc', 'unit', 'green', 'red', 'trend'].forEach(function (k) { if (found.has[k]) match[k] = m[k]; });
+        if (found.has.dir) match.dir = m.dir;
+        match.dir = dirFromLimits(match.green, match.red, match.dir);
+        if (found.has.history) match.history = m.history;                       // a full history replaces the old one
+        else if (current(m) !== current(match)) match.history = match.history.concat([current(m)]).slice(-MAX_HISTORY);   // one value is logged
+      });
+    }
+    data.metrics.forEach(function (m) { rememberUnit((m.unit || '').trim()); });
     save(); render();
   }
 
@@ -1599,7 +1991,6 @@
     $('xHome').hidden = false; $('xPreview').hidden = true;
     $('xError').textContent = ''; $('impFile').value = '';
   }
-  $('dataBtn').addEventListener('click', function () { dataHome(); dataDlg.showModal(); });
   $('expCsv').addEventListener('click', function () {
     deliver(new Blob([toCsv(toRows())], { type: 'text/csv' }), fileStem() + '.csv');
   });
@@ -1624,30 +2015,38 @@
     }
     this.value = '';
     if (result.error) { $('xError').textContent = result.error; return; }
-    pending = result.metrics;
-    var values = pending.reduce(function (n, m) { return n + m.history.length; }, 0);
-    $('xFound').textContent = 'Found ' + pending.length + (pending.length === 1 ? ' metric' : ' metrics') +
-      ' with ' + values + (values === 1 ? ' value' : ' values') + ' in ' + file.name + '.';
+    pending = result;
+    var values = result.metrics.reduce(function (n, m) { return n + m.history.length; }, 0);
+    $('xFound').textContent = 'Found ' + plural(result.metrics.length, 'metric') + ' with ' + plural(values, 'value') + ' in ' + file.name + '.';
     var notes = result.notes.slice(0, 4);
     if (result.notes.length > 4) notes.push('And ' + (result.notes.length - 4) + ' more rows with problems.');
+    if (result.ignored.length) notes.push('Columns not used: ' + result.ignored.slice(0, 6).join(', ') + (result.ignored.length > 6 ? ' and more' : '') + '.');
     $('xNotes').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
     $('xNotes').hidden = !notes.length;
-    var empty = data.metrics.length === 0;
-    $('impReplace').textContent = empty ? 'Import metrics' : 'Replace the board';
-    $('impMerge').hidden = empty; $('xMergeNote').hidden = empty;
+    var n = data.metrics.length;
+    $('impMerge').textContent = n ? 'Add to the board' : 'Import metrics';
+    $('impReplace').textContent = 'Replace all ' + plural(n, 'metric');
+    $('impReplace').hidden = !n; $('xMergeNote').hidden = !n;
     $('xHome').hidden = true; $('xPreview').hidden = false;
   });
-  $('impReplace').addEventListener('click', function () { if (pending) applyImport(pending, true); dataDlg.close(); });
-  $('impMerge').addEventListener('click', function () { if (pending) applyImport(pending, false); dataDlg.close(); });
+  function finishImport(replace) {
+    if (!pending) return;
+    var snap = snapshot(), count = pending.metrics.length;
+    applyImport(pending, replace);
+    dataDlg.close();
+    toast('Imported ' + plural(count, 'metric') + '.', snap);
+  }
+  $('impMerge').addEventListener('click', function () { finishImport(false); });
+  $('impReplace').addEventListener('click', function () { finishImport(true); });
   $('impBack').addEventListener('click', dataHome);
 
   /* ---------- Table view: create and edit many metrics at once ---------- */
-  var tableDlg = $('tableDlg'), tBody = $('tBody'), tDirty = false, tUnits = [];
+  var tableDlg = $('tableDlg'), tBody = $('tBody'), tGrid = $('tGrid'), tDirty = false, tUnits = [];
 
   function tableUnitOptions(selected) {
-    var known = UNITS.map(function (u) { return u.value; }), own = [];
+    var own = [];
     data.units.concat(data.metrics.map(function (x) { return (x.unit || '').trim(); }), tUnits, [selected || ''])
-      .forEach(function (u) { if (u && known.indexOf(u) < 0 && own.indexOf(u) < 0) own.push(u); });
+      .forEach(function (u) { if (u && !isKnownUnit(u) && own.indexOf(u) < 0) own.push(u); });
     return UNITS.concat(own.map(function (u) { return { value: u, label: u }; })).map(function (u) {
       return '<option value="' + esc(u.value) + '"' + (u.value === (selected || '') ? ' selected' : '') + '>' + esc(u.label) + '</option>';
     }).join('') + '<option value="' + CUSTOM + '">Add your own\u2026</option>';
@@ -1665,13 +2064,14 @@
     tr.innerHTML =
       '<td class="c-name"><input type="text" data-f="name" maxlength="60" autocomplete="off" aria-label="Metric name" placeholder="New metric" value="' + esc(m ? m.name : '') + '"></td>' +
       '<td><input type="number" step="any" inputmode="decimal" data-f="value" aria-label="Value" value="' + (m ? n(current(m)) : '') + '"></td>' +
-      '<td><select data-f="unit" aria-label="Measured in" data-prev="' + esc(unit) + '">' + tableUnitOptions(unit) + '</select></td>' +
-      '<td><select data-f="dir" aria-label="Good direction">' + pick([['up', 'Higher is better'], ['down', 'Lower is better']], m ? m.dir : 'up') + '</select></td>' +
-      '<td><input type="number" step="any" inputmode="decimal" data-f="green" aria-label="Green limit" placeholder="None" value="' + (m ? n(m.green) : '') + '"></td>' +
-      '<td><input type="number" step="any" inputmode="decimal" data-f="red" aria-label="Red limit" placeholder="None" value="' + (m ? n(m.red) : '') + '"></td>' +
-      '<td><select data-f="trend" aria-label="Trend">' + pick([['auto', 'Auto'], ['up', 'Trending up'], ['down', 'Trending down'], ['flat', 'Steady']], m ? (m.trend || 'auto') : 'auto') + '</select></td>' +
-      '<td><input type="text" data-f="desc" maxlength="200" autocomplete="off" aria-label="Description" value="' + esc(m ? (m.desc || '') : '') + '"></td>' +
-      '<td class="c-act"><button type="button" class="row-del">' + (m ? 'Delete' : 'Clear') + '</button></td>';
+      '<td><input type="number" step="any" inputmode="decimal" data-f="green" aria-label="Green at" placeholder="None" value="' + (m ? n(m.green) : '') + '"></td>' +
+      '<td><input type="number" step="any" inputmode="decimal" data-f="red" aria-label="Red at" placeholder="None" value="' + (m ? n(m.red) : '') + '"></td>' +
+      '<td class="x"><select data-f="unit" aria-label="Measured in" data-prev="' + esc(unit) + '">' + tableUnitOptions(unit) + '</select></td>' +
+      '<td class="x"><select data-f="dir" aria-label="Good direction">' + pick([['up', 'Higher is better'], ['down', 'Lower is better']], m ? m.dir : 'up') + '</select></td>' +
+      '<td class="x"><select data-f="trend" aria-label="Trend">' + pick([['auto', 'Auto'], ['up', 'Increasing'], ['down', 'Declining'], ['flat', 'Steady']], m ? (m.trend || 'auto') : 'auto') + '</select></td>' +
+      '<td class="x"><input type="text" data-f="desc" maxlength="200" autocomplete="off" aria-label="Description" value="' + esc(m ? (m.desc || '') : '') + '"></td>' +
+      '<td><button type="button" class="row-del" aria-label="' + (m ? 'Delete this metric' : 'Clear this row') + '">' + ICONS.cross + '</button></td>';
+    tr.classList.toggle('blank', !m);
     tBody.appendChild(tr);
     return tr;
   }
@@ -1695,10 +2095,21 @@
   }
   function setUnit(sel, unit) {
     unit = unit.slice(0, 14);
-    if (unit && tUnits.indexOf(unit) < 0 && !UNITS.some(function (u) { return u.value === unit; })) tUnits.push(unit);
+    if (unit && tUnits.indexOf(unit) < 0 && !isKnownUnit(unit)) tUnits.push(unit);
     sel.dataset.prev = unit;
     refreshUnitLists();
     sel.value = unit;
+  }
+  // As in the form: once both limits are in, they decide the direction
+  function syncRowDir(tr) {
+    var g = cellOf(tr, 'green'), r = cellOf(tr, 'red');
+    var green = g.value.trim() === '' ? null : parseFloat(g.value), red = r.value.trim() === '' ? null : parseFloat(r.value);
+    cellOf(tr, 'dir').value = dirFromLimits(green, red, cellOf(tr, 'dir').value);
+  }
+  function setColumns(all) {
+    tGrid.classList.toggle('compact', !all);
+    $('tCols').setAttribute('aria-pressed', all ? 'true' : 'false');
+    $('tCols').textContent = all ? 'Fewer columns' : 'All columns';
   }
 
   function openTable() {
@@ -1707,17 +2118,20 @@
     data.metrics.forEach(tableRow);
     for (var i = 0; i < (data.metrics.length ? 3 : 8); i++) tableRow(null);
     $('tError').textContent = '';
-    $('tMode').value = 'replace';
+    $('tMode').value = data.tableMode === 'replace' ? 'replace' : 'log';
+    setColumns(window.innerWidth >= 700);
     tableDlg.showModal();
+    $('tClose').focus({ preventScroll: true });
     document.querySelector('.t-scroll').scrollTop = 0;
   }
   function closeTable() {
     if (tDirty && !confirm('Close without saving your changes?')) return;
     tableDlg.close();
   }
-  $('tableBtn').addEventListener('click', openTable);
   $('tClose').addEventListener('click', closeTable);
   tableDlg.addEventListener('cancel', function (e) { e.preventDefault(); closeTable(); });
+  $('tCols').addEventListener('click', function () { setColumns(tGrid.classList.contains('compact')); });
+  $('tMode').addEventListener('change', function () { data.tableMode = $('tMode').value; save(); });
   $('tAdd').addEventListener('click', function () {
     var first = tableRow(null);
     for (var i = 0; i < 4; i++) tableRow(null);
@@ -1727,8 +2141,10 @@
 
   tBody.addEventListener('input', function (e) {
     tDirty = true;
-    var td = e.target.closest('td');
+    var td = e.target.closest('td'), f = e.target.dataset.f;
     if (td) td.classList.remove('bad');
+    if (f === 'green' || f === 'red') syncRowDir(td.parentNode);
+    if (td) td.parentNode.classList.toggle('blank', rowIsBlank(td.parentNode));
     keepSpareRow();
   });
   tBody.addEventListener('change', function (e) {
@@ -1745,41 +2161,75 @@
     tDirty = true;
     if (!tr.dataset.id) { tr.remove(); keepSpareRow(); return; }
     var gone = tr.classList.toggle('gone');
-    btn.textContent = gone ? 'Undo' : 'Delete';
+    btn.innerHTML = gone ? ICONS.back : ICONS.cross;
+    btn.setAttribute('aria-label', gone ? 'Keep this metric' : 'Delete this metric');
     Array.prototype.forEach.call(tr.querySelectorAll('[data-f]'), function (c) { c.disabled = gone; });
     Array.prototype.forEach.call(tr.cells, function (td) { td.classList.remove('bad'); });
   });
 
-  // Paste a block copied from a spreadsheet: it fills across and down from the cell you are in
+  /* Pasting a block copied from a spreadsheet. Rows with a header line, or laid out like the export,
+     are matched by column; anything else fills across and down from the cell you are in. */
   function setCell(ctl, text) {
-    var f = ctl.dataset.f, low = text.toLowerCase();
-    if (f === 'unit') setUnit(ctl, Object.prototype.hasOwnProperty.call(UNIT_WORDS, low) ? UNIT_WORDS[low] : text);
-    else if (f === 'dir') ctl.value = /low|down|decreas|less|small/.test(low) ? 'down' : 'up';
-    else if (f === 'trend') ctl.value = /up|increas|ris/.test(low) ? 'up' : /down|declin|decreas|fall/.test(low) ? 'down' : /steady|flat|stable/.test(low) ? 'flat' : 'auto';
+    var f = ctl.dataset.f;
+    if (f === 'unit') setUnit(ctl, parseUnit(text));
+    else if (f === 'dir') ctl.value = parseDir(text);
+    else if (f === 'trend') ctl.value = parseTrend(text);
     else if (ctl.type === 'number') { var num = toNum(text); ctl.value = num === null ? '' : num; }
     else ctl.value = cellText(text).slice(0, ctl.maxLength > 0 ? ctl.maxLength : 200);
+  }
+  function fillRow(tr, m) {
+    cellOf(tr, 'name').value = m.name;
+    cellOf(tr, 'value').value = current(m);
+    cellOf(tr, 'green').value = isNum(m.green) ? m.green : '';
+    cellOf(tr, 'red').value = isNum(m.red) ? m.red : '';
+    setUnit(cellOf(tr, 'unit'), m.unit);
+    cellOf(tr, 'dir').value = m.dir;
+    cellOf(tr, 'trend').value = m.trend;
+    cellOf(tr, 'desc').value = m.desc;
+    if (!tr.dataset.id) tr.dataset.history = JSON.stringify(m.history);   // new rows keep the whole pasted history
+    tr.classList.remove('blank');
   }
   tBody.addEventListener('paste', function (e) {
     var text = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\r/g, '').replace(/\n+$/, '');
     var td = e.target.closest('td');
     if (!td || !/[\t\n]/.test(text)) return;                 // a single value pastes as normal
     e.preventDefault();
-    var startRow = td.parentNode.sectionRowIndex, startCol = td.cellIndex;
-    text.split('\n').forEach(function (line, r) {
-      while (tBody.rows.length <= startRow + r) tableRow(null);
-      var tr = tBody.rows[startRow + r];
-      if (tr.classList.contains('gone')) return;
-      line.split('\t').forEach(function (value, c) {
-        var cell = tr.cells[startCol + c], ctl = cell && cell.querySelector('[data-f]');
-        if (ctl) { setCell(ctl, value.trim()); cell.classList.remove('bad'); }
+    var grid = text.split('\n').map(function (line) { return line.split('\t'); });
+    var startRow = td.parentNode.sectionRowIndex, startCol = td.cellIndex, mapped = null;
+    var first = grid[0].map(function (c) { return cellText(c).toLowerCase(); });
+    if (first.length > 1 && first.some(function (c) { return /^(metric|kpi|name)( name)?$/.test(c); })) {
+      mapped = rowsToMetrics(grid);                          // the block brought its own headers
+    } else if (grid[0].length >= 8 && /higher|lower/i.test(grid[0][3] || '')) {
+      var head = HEAD.concat(grid[0].slice(7).map(function (x, i) { return 'Value ' + (i + 1); }));
+      mapped = rowsToMetrics([head].concat(grid));           // rows copied from an exported file
+    }
+    var rowAt = function (i) {
+      while (tBody.rows.length <= i) tableRow(null);
+      return tBody.rows[i];
+    };
+    if (mapped && !mapped.error) {
+      mapped.metrics.forEach(function (m, r) {
+        var tr = rowAt(startRow + r);
+        if (!tr.classList.contains('gone')) fillRow(tr, m);
       });
-    });
+    } else {
+      grid.forEach(function (line, r) {
+        var tr = rowAt(startRow + r);
+        if (tr.classList.contains('gone')) return;
+        line.forEach(function (value, c) {
+          var cell = tr.cells[startCol + c], ctl = cell && cell.querySelector('[data-f]');
+          if (ctl) { setCell(ctl, value.trim()); cell.classList.remove('bad'); }
+        });
+        syncRowDir(tr);
+        tr.classList.toggle('blank', rowIsBlank(tr));
+      });
+    }
     tDirty = true;
     keepSpareRow();
   });
 
   $('tSave').addEventListener('click', function () {
-    var problems = [], keep = [], removed = 0, logNew = $('tMode').value === 'log';
+    var problems = [], keep = [], removed = 0, logNew = $('tMode').value !== 'replace';
     Array.prototype.forEach.call(tBody.querySelectorAll('td.bad'), function (td) { td.classList.remove('bad'); });
     Array.prototype.forEach.call(tBody.rows, function (tr, i) {
       if (tr.classList.contains('gone')) { removed++; return; }
@@ -1791,55 +2241,67 @@
         if (c.validity.badInput) return NaN;
         return c.value.trim() === '' ? null : parseFloat(c.value);
       };
-      var name = get('name').value.trim(), value = numOf('value'), green = numOf('green'), red = numOf('red'), dir = get('dir').value;
+      var name = get('name').value.trim(), value = numOf('value'), green = numOf('green'), red = numOf('red');
       if (!name) bad('name', 'add a name');
       if (value === null || isNaN(value)) bad('value', 'add a number for the value');
       if (green !== null && isNaN(green)) bad('green', 'the green limit needs to be a number');
       if (red !== null && isNaN(red)) bad('red', 'the red limit needs to be a number');
-      if (isNum(green) && isNum(red) && (dir === 'up' ? green <= red : green >= red)) {
-        bad('green', dir === 'up' ? 'green needs to be above red when higher is better' : 'green needs to be below red when lower is better');
-        get('red').closest('td').classList.add('bad');
-      }
+      if (isNum(green) && green === red) { bad('red', 'green and red can\'t be the same number'); get('green').closest('td').classList.add('bad'); }
       var unit = get('unit').value === CUSTOM ? get('unit').dataset.prev : get('unit').value;
-      keep.push({ id: tr.dataset.id, name: name, desc: get('desc').value.trim(), unit: unit, dir: dir,
-        green: green, red: red, trend: get('trend').value, value: value });
+      keep.push({ id: tr.dataset.id, pasted: tr.dataset.history, name: name, desc: get('desc').value.trim(), unit: unit,
+        dir: dirFromLimits(green, red, get('dir').value), green: green, red: red, trend: get('trend').value, value: value });
     });
 
     if (problems.length) {
       var rows = problems.map(function (p) { return p.row; }).filter(function (r, i, a) { return a.indexOf(r) === i; });
       $('tError').textContent = (rows.length === 1 ? '1 row needs' : rows.length + ' rows need') + ' fixing before saving. Row ' +
         problems[0].row + ': ' + problems[0].msg + '.';
+      if (problems[0].el.closest('.x') && tGrid.classList.contains('compact')) setColumns(true);
       problems[0].el.scrollIntoView({ block: 'center', inline: 'center' });
       problems[0].el.focus({ preventScroll: true });
       return;
     }
-    if (removed && !confirm('Save changes and delete ' + removed + (removed === 1 ? ' metric' : ' metrics') + '? This can\'t be undone.')) return;
 
+    var snap = snapshot(), added = 0;
     data.metrics = keep.map(function (row) {
       var m = row.id ? find(row.id) : null;
-      if (!m) m = { id: uid(), history: [row.value] };
-      else if (row.value !== current(m)) {
+      if (!m) {
+        added++;
+        var history = [row.value];
+        if (row.pasted) { try { history = JSON.parse(row.pasted); history[history.length - 1] = row.value; } catch (e) { history = [row.value]; } }
+        m = { id: uid(), history: history };
+      } else if (row.value !== current(m)) {
         if (logNew) m.history = m.history.concat([row.value]).slice(-MAX_HISTORY);
         else m.history[m.history.length - 1] = row.value;
       }
       ['name', 'desc', 'unit', 'dir', 'green', 'red', 'trend'].forEach(function (k) { m[k] = row[k]; });
-      if (m.unit && data.units.indexOf(m.unit) < 0 && !UNITS.some(function (u) { return u.value === m.unit; })) data.units.push(m.unit);
+      rememberUnit(m.unit);
       return m;
     });
     save(); render();
     tDirty = false;
     tableDlg.close();
+    var parts = ['Saved ' + plural(keep.length, 'metric')];
+    if (added) parts.push(added + ' new');
+    if (removed) parts.push(removed + ' deleted');
+    toast(parts.join(', ') + '.', snap);
   });
+
+  /* ---------- More menu wiring ---------- */
+  fromMore('mTable', openTable);
+  fromMore('mData', function () { dataHome(); openSheet(dataDlg); });
+  fromMore('mPresent', function () { present(true); });
+  fromMore('mBoard', openBoard);
 
   /* ---------- Closing sheets ---------- */
   document.querySelectorAll('dialog').forEach(function (dlg) {
-    if (dlg.id === 'tableDlg') return;   // the table asks before discarding changes
+    if (dlg === tableDlg || dlg === editor) return;   // these two ask before discarding changes
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
     });
   });
 
-  $('ver').textContent = 'v' + VERSION;
+  $('ver').textContent = 'Version ' + VERSION;
   data = load();
   render();
 })();
