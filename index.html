@@ -5,25 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Metrics">
-<meta name="theme-color" content="#eef0f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#12151c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171b24" media="(prefers-color-scheme: dark)">
 <title>Very Serious Metrics</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect width=%22512%22 height=%22512%22 fill=%22%23151a2d%22/%3E%3Crect x=%2270%22 y=%2270%22 width=%22174%22 height=%22174%22 rx=%2238%22 fill=%22%2312a23a%22/%3E%3Crect x=%22268%22 y=%2270%22 width=%22174%22 height=%22174%22 rx=%2238%22 fill=%22%23f6b40e%22/%3E%3Crect x=%2270%22 y=%22268%22 width=%22174%22 height=%22174%22 rx=%2238%22 fill=%22%23d8393a%22/%3E%3Crect x=%22268%22 y=%22268%22 width=%22174%22 height=%22174%22 rx=%2238%22 fill=%22%2312a23a%22/%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%22104%2C396 206%2C292 272%2C344 404%2C150%22 stroke=%22%23151a2d%22 stroke-width=%2272%22/%3E%3Cpolyline points=%22314.6%2C171.9 404%2C150 416.4%2C241.2%22 stroke=%22%23151a2d%22 stroke-width=%2272%22/%3E%3Cpolyline points=%22104%2C396 206%2C292 272%2C344 404%2C150%22 stroke=%22%23ffffff%22 stroke-width=%2236%22/%3E%3Cpolyline points=%22314.6%2C171.9 404%2C150 416.4%2C241.2%22 stroke=%22%23ffffff%22 stroke-width=%2236%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <style>
+  /* ---------- Tokens. Phone values are the base; tablet and desktop override sizes at the end of this file ---------- */
   :root {
-    --page: #eef0f5;
+    --page: #eceef3;
     --sheet: #ffffff;
-    --ink: #151a2d;
-    --ink-2: #5b6377;
-    --line: #d9dde7;
-    --field: #f4f5f9;
-    --action: #2343d3;
+    --ink: #12151c;
+    --ink-2: #586074;
+    --line: #d5d9e3;
+    --field: #f2f4f8;
+    --field-line: #7c8498;
+    --action: #12151c;
     --action-ink: #ffffff;
+    --focus: #2f55e8;
     --danger: #b3261e;
     --up-good: #006c10;
+    --scrim: rgba(6, 8, 14, 0.55);
+    --press: rgba(18, 21, 28, 0.06);        /* hover on quiet buttons */
+    --tile-edge: rgba(0, 0, 0, 0.28);
+
+    /* The plate: masthead and toolbar, dark in both schemes */
+    --plate: #12151c;
+    --plate-ink: #f3f5f9;
+    --plate-ink-2: #a9b1c1;
+    --plate-line: rgba(255, 255, 255, 0.16);
+    --plate-edge: rgba(255, 255, 255, 0.34);
 
     /* Tile fills: darker steps of the status hues so the text on them stays readable */
     --green: #0b7a2a;
@@ -35,114 +48,207 @@
     --none: #4a5266;
     --none-ink: #ffffff;
 
+    /* Brighter steps for dots and the meter only, never for text */
     --zone-green: #0aac23;
     --zone-amber: #fbb315;
     --zone-red: #dc3c3d;
 
-    --kb: 0px;   /* height of the on-screen keyboard, set by the script */
-    --font: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-fig: "DIN Alternate", Bahnschrift, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+
+    --fs-title: 22px;     /* board title; the script shrinks a long one to 17px */
+    --fs-head: 20px;      /* sheet and pane titles */
+    --fs-body: 16px;      /* body and inputs (below 16px an iPhone zooms in on focus) */
+    --fs-label: 15px;     /* buttons and labels */
+    --fs-note: 13px;
+    --h-btn: 48px;
+    --h-input: 46px;
+    --h-tool: 44px;       /* toolbar, icon and close buttons */
+    --pad: 12px;          /* around the board */
+    --pad-top: 8px;
+    --tile-r: 10px;
+    --r: 10px;            /* controls */
+
+    --hair: 1px;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --kb: 0px;            /* height of the on-screen keyboard, set by the script */
+    --plate-h: 0px;       /* height of the masthead, set by the script */
   }
+  @media (min-resolution: 2dppx) { :root { --hair: .5px; } }
+  @media (min-resolution: 3dppx) { :root { --hair: .34px; } }
   @media (prefers-color-scheme: dark) {
     :root {
-      --page: #0f1218;
-      --sheet: #1a1f2a;
+      --page: #0a0c10;
+      --sheet: #171b24;
+      --plate: #171b24;
       --ink: #eef1f7;
       --ink-2: #9ba5b8;
-      --line: #2d3443;
-      --field: #232937;
-      --action: #9db0ff;
-      --action-ink: #0b0f1f;
+      --line: #2c3342;
+      --field: #212734;
+      --field-line: #77819a;
+      --action: #eef1f7;
+      --action-ink: #0f1218;
+      --focus: #9db0ff;
       --danger: #ff8a80;
       --up-good: #53c556;
       --none: #3a4254;
+      --press: rgba(238, 241, 247, 0.06);
+      --tile-edge: rgba(255, 255, 255, 0.18);
     }
   }
 
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html { -webkit-text-size-adjust: 100%; }
-  html, body { overflow-x: hidden; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; overscroll-behavior-y: none; }
   body {
     margin: 0;
     background: var(--page);
     color: var(--ink);
     font-family: var(--font);
-    font-size: 16px;
+    font-size: var(--fs-body);
     line-height: 1.35;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
   button, input, select, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+  button { cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   ::placeholder { color: var(--ink-2); opacity: 1; }
 
-  .app {
-    padding: calc(env(safe-area-inset-top) + 10px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left));
+  /* The strip behind the clock and Dynamic Island stays dark when a long board scrolls under it */
+  body::before {
+    content: "";
+    position: fixed;
+    z-index: 5;
+    top: 0; left: 0; right: 0;
+    height: env(safe-area-inset-top);
+    background: var(--plate);
   }
 
-  /* Masthead: the board name, and the only two buttons on the board */
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0 0 max(var(--pad), calc(env(safe-area-inset-bottom) - 10px));
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--pad-top) max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+  }
+  /* Phone layout chosen on a wide screen */
+  .phone-column .app { width: 100%; max-width: 440px; margin: 0 auto; }
+
+  /* Masthead: the board name, the tallies, and the only two buttons on the phone board */
   .mast {
+    --focus: #9db0ff;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 8px;
+    gap: 2px 12px;
     align-items: center;
-    padding: 0 4px 10px;
+    padding: calc(env(safe-area-inset-top) + 6px) max(12px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+    border-bottom: var(--hair) solid var(--plate-line);
+    background: var(--plate);
+    color: var(--plate-ink);
   }
   .title-btn {
-    min-height: 44px;
+    min-height: var(--h-tool);
     padding: 0;
     border: 0;
+    border-radius: 4px;
     background: none;
     text-align: left;
-    font-size: 26px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-size: var(--fs-title);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .title-btn:focus-visible { outline-offset: -2px; }
   .mast-actions { display: flex; gap: 8px; }
   .icon-btn {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: var(--h-tool);
+    height: var(--h-tool);
+    padding: 0;
     border: 0;
-    border-radius: 50%;
-    background: var(--sheet);
-    color: var(--ink);
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--plate-ink);
+    box-shadow: inset 0 0 0 var(--hair) var(--plate-edge);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    white-space: nowrap;
   }
-  .icon-btn.primary { background: var(--action); color: var(--action-ink); }
-  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-btn.primary { background: var(--plate-ink); color: var(--plate); box-shadow: none; }
+  .icon-btn svg { width: 20px; height: 20px; flex: none; }
+  .icon-btn .lbl { display: none; }        /* wide layouts show it */
+  /* Toolbar: hidden on a phone, where the More menu holds the same four actions */
+  .mast-tools { display: none; gap: 4px; }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: var(--h-tool);
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--plate-ink);
+    font-size: var(--fs-label);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tool-btn svg { width: 20px; height: 20px; flex: none; }
   .summary {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 2px 12px;
-    font-size: 14px;
-    color: var(--ink-2);
+    font-size: var(--fs-note);
+    font-variant-numeric: tabular-nums;
+    color: var(--plate-ink-2);
   }
-  .tally { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .tally { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
   .dot.green { background: var(--zone-green); }
   .dot.amber { background: var(--zone-amber); }
   .dot.red { background: var(--zone-red); }
-  .verdict { color: var(--ink); font-weight: 600; }
-  body.presenting .mast-actions { visibility: hidden; }
+  .verdict { margin-left: auto; color: var(--plate-ink); font-weight: 600; }
+  .verdict:first-child { margin-left: 0; }
+  body.presenting .mast-actions, body.presenting .mast-tools { visibility: hidden; }
   body.presenting .tile:active { transform: none; }
+  /* A phone on its side has little height, so the tallies join the title's row */
+  @media (orientation: landscape) and (max-height: 499px) {
+    html[data-device="phone"]:not(.phone-column) .mast { grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; column-gap: 20px; padding-bottom: 6px; }
+    html[data-device="phone"]:not(.phone-column) .mast > * { grid-row: 1; }
+    html[data-device="phone"]:not(.phone-column) .mast-actions { grid-column: 3; }
+    html[data-device="phone"]:not(.phone-column) .summary { grid-column: 2; }
+    html[data-device="phone"] .empty { justify-content: flex-start; }
+    html[data-device="phone"] .empty .badge { display: none; }
+  }
 
   /* Board: the script shares the screen between the tiles (columns, row height, type size) */
   .board {
     display: grid;
     grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
     grid-auto-rows: var(--row, 116px);
-    gap: 8px;
+    gap: var(--gap, 6px);
     list-style: none;
-    margin: 0;
+    width: 100%;
+    margin: 0 auto;
     padding: 0;
   }
   .board li { display: grid; min-width: 0; }
@@ -157,14 +263,16 @@
     overflow: hidden;
     padding: 0.62em 0.75em 0.56em;
     border: 0;
-    border-radius: 14px;
+    border-radius: var(--tile-r);
     font-size: 16px;
     text-align: left;
     background: var(--none);
     color: var(--none-ink);
-    transition: transform 0.12s ease;
+    box-shadow: inset 0 0 0 var(--hair) var(--tile-edge);
+    transition: transform 120ms var(--ease);
   }
-  .tile:active { transform: scale(0.97); }
+  @media (pointer: coarse) { .tile:active { transform: scale(0.97); } }
+  .tile:focus-visible, .tile.sel { position: relative; z-index: 1; outline: 3px solid var(--ink); outline-offset: 2px; }
   .tile.green { background: var(--green); color: var(--green-ink); }
   .tile.amber { background: var(--amber); color: var(--amber-ink); --chip: rgba(0, 0, 0, 0.13); }
   .tile.red { background: var(--red); color: var(--red-ink); }
@@ -235,9 +343,10 @@
     min-width: 0;
   }
   .value b {
+    font-family: var(--font-fig);
     font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: 0;
     line-height: 1;
     white-space: nowrap;
   }
@@ -251,12 +360,12 @@
   .tile .value { gap: 0.25em; }
   .tile .value b { font-size: var(--vf, 32px); }
   .tile .value span { font-size: 0.8em; }
-  .spark { flex: none; display: block; }
+  .spark { flex: none; display: block; overflow: visible; }
 
   /* Large tiles: words beside the badges, a description, the history full width */
   .tile.hero .tile-top { font-size: max(13px, 0.8em); }
   .tile.hero .tile-head { margin-top: 0.5em; }
-  .tile.hero .tile-foot { flex-direction: column; align-items: stretch; }
+  .tile.hero .tile-foot { flex-direction: column; align-items: stretch; padding-top: 0.1em; }
   .tile.hero .value { flex-wrap: wrap; row-gap: 0; }
   .tile.hero .value span { font-size: max(14px, calc(var(--vf) * 0.26)); }
   .tile.hero .spark { width: 100%; margin-top: 0.3em; }
@@ -271,14 +380,23 @@
 
   /* Empty board */
   .empty {
-    padding: 36px 20px;
-    border: 2px dashed var(--line);
-    border-radius: 14px;
+    --chip: var(--none);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: var(--hair) solid var(--field-line);
+    border-radius: var(--tile-r);
     text-align: center;
     color: var(--ink-2);
   }
-  .empty strong { display: block; color: var(--ink); font-size: 18px; margin-bottom: 4px; }
-  .empty-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .empty .badge { width: 44px; height: 44px; margin-bottom: 16px; color: var(--none-ink); }
+  .empty .badge svg { width: 24px; height: 24px; }
+  .empty strong { color: var(--ink); font-family: var(--font-display); font-size: var(--fs-head); }
+  .empty p { max-width: 300px; margin: 4px 0 0; }
+  .empty-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
   .empty .btn.quiet { background: var(--sheet); }
 
   .btn {
@@ -286,53 +404,58 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    padding: 0 20px;
+    min-height: var(--h-btn);
+    padding: 0 16px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--r);
     background: var(--action);
     color: var(--action-ink);
-    font-weight: 700;
+    font-size: var(--fs-label);
+    font-weight: 600;
     white-space: nowrap;
   }
-  .btn.quiet { background: var(--field); color: var(--ink); }
+  .btn.quiet { background: var(--field); color: var(--ink); box-shadow: inset 0 0 0 var(--hair) var(--line); }
   .btn.text { background: none; color: var(--danger); padding: 0 8px; }
-  .btn.text.plain { color: var(--action); }
-  .btn.small { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .btn.text.plain { color: var(--ink); }
+  .btn.small { min-height: min(44px, var(--h-btn)); padding: 0 12px; }
   .btn.wide { width: 100%; }
-  .btn svg { width: 18px; height: 18px; }
+  .btn svg { width: 20px; height: 20px; }
   .btn:disabled { opacity: 0.4; }
 
   /* Toast with undo */
   .toast {
     position: fixed;
-    left: 50%;
-    bottom: calc(env(safe-area-inset-bottom) + 16px);
-    transform: translateX(-50%);
+    left: 12px;
+    right: 12px;
+    bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
     z-index: 20;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    width: fit-content;
     max-width: calc(100vw - 24px);
-    min-height: 48px;
-    padding: 4px 6px 4px 18px;
-    border-radius: 999px;
+    min-height: 52px;
+    margin: 0 auto;
+    padding: 4px 4px 4px 16px;
+    border-radius: 12px;
     background: var(--ink);
     color: var(--page);
-    font-size: 15px;
+    font-size: var(--fs-label);
     font-weight: 600;
-    box-shadow: 0 8px 24px rgba(10, 13, 24, 0.3);
+    box-shadow: 0 8px 24px rgba(6, 8, 14, 0.3);
+    animation: toast-rise 160ms var(--ease);
   }
+  @keyframes toast-rise { from { transform: translateY(8px); opacity: 0; } }
   .toast span { padding: 8px 12px 8px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .toast button {
     flex: none;
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 16px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--r);
     background: var(--page);
     color: var(--ink);
-    font-weight: 800;
+    font-weight: 700;
   }
 
   /* Sheets */
@@ -344,21 +467,22 @@
     margin: auto auto 0;
     inset-block-end: var(--kb);
     padding: 0;
-    border: 0;
-    border-radius: 22px 22px 0 0;
+    border: 0 solid var(--line);
+    border-top-width: var(--hair);
+    border-radius: 20px 20px 0 0;
     background: var(--sheet);
     color: var(--ink);
     overflow: auto;
+    overscroll-behavior: contain;
   }
-  @media (min-width: 560px) { dialog { margin: auto; border-radius: 22px; } }
-  dialog::backdrop { background: rgba(10, 13, 24, 0.55); }
-  dialog[open] { animation: rise 0.2s ease-out; }
+  .phone-column dialog { max-width: 440px; }
+  .phone-column dialog.full { width: min(440px, 100vw); margin: 0 auto; }
+  /* While a sheet or dialog is open the toast shows inside it, at the top, clear of its buttons */
+  dialog .toast { bottom: auto; top: calc(env(safe-area-inset-top) + 12px); left: 50%; right: auto; transform: translateX(-50%); border: 1px solid rgba(255, 255, 255, 0.28); }
+  dialog::backdrop { background: var(--scrim); }
+  dialog[open] { animation: rise 220ms var(--ease); }
   @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) {
-    dialog[open] { animation: none; }
-    .tile { transition: none; }
-  }
-  .sheet { padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px); }
+  .sheet { --side: 16px; padding: 16px var(--side) calc(max(env(safe-area-inset-bottom) - var(--kb), 0px) + 16px); }
   .sheet:focus { outline: none; }
   .sheet-head {
     display: flex;
@@ -367,53 +491,50 @@
     gap: 12px;
     margin-bottom: 12px;
   }
-  .sheet-head h2 { margin: 0; padding-top: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; overflow-wrap: anywhere; }
+  .sheet-head h2 { margin: 0; padding-top: calc((var(--h-tool) - 1.2em) / 2); font-family: var(--font-display); font-size: var(--fs-head); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; overflow-wrap: anywhere; }
   .close {
     flex: none;
-    width: 44px; height: 44px;
+    width: var(--h-tool); height: var(--h-tool);
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--r);
     background: var(--field);
     display: grid;
     place-items: center;
   }
   .close svg { width: 16px; height: 16px; }
-  .note { margin: 0 0 10px; font-size: 14px; color: var(--ink-2); }
-  .sheet h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 800; }
-  .sheet h3:first-of-type { margin-top: 0; }
+  .note { margin: 0 0 12px; font-size: var(--fs-note); color: var(--ink-2); }
+  .sheet h3 { margin: 24px 0 4px; font-size: var(--fs-body); font-weight: 700; }
+  #xHome h3:first-child { margin-top: 0; }
 
   /* Detail sheet */
-  .log { display: flex; gap: 8px; margin-bottom: 18px; }
-  .log input { flex: 1; min-width: 0; }
-  .d-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-  .d-main .value { flex-wrap: wrap; }
-  .d-main .value b { font-size: 48px; }
-  .d-main .value.long b { font-size: 40px; }
-  .d-main .value.longer b { font-size: 32px; }
-  .d-main .value span { font-size: 16px; }
-  .d-exact { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .d-state { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 30px;
-    padding: 0 12px 0 8px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
+  .log, .inline { display: flex; gap: 8px; }
+  .log input, .inline input { flex: 1; min-width: 0; }
+  .log .btn, .inline .btn { min-height: var(--h-input); }
+  .d-panel {
+    --chip: rgba(255, 255, 255, 0.22);
+    margin-bottom: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
     background: var(--none);
     color: var(--none-ink);
+    box-shadow: inset 0 0 0 var(--hair) var(--tile-edge);
   }
-  .chip svg { width: 15px; height: 15px; }
-  .chip.green { background: var(--green); color: var(--green-ink); }
-  .chip.amber { background: var(--amber); color: var(--amber-ink); }
-  .chip.red { background: var(--red); color: var(--red-ink); }
-  .chip.plain { background: var(--field); color: var(--ink); }
-  .d-trend { margin: 10px 0 0; font-size: 15px; }
+  .d-panel.green { background: var(--green); color: var(--green-ink); }
+  .d-panel.amber { background: var(--amber); color: var(--amber-ink); --chip: rgba(0, 0, 0, 0.13); }
+  .d-panel.red { background: var(--red); color: var(--red-ink); }
+  .d-state { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: var(--fs-label); font-weight: 700; }
+  .d-state .state, .d-state .trend { display: inline-flex; align-items: center; gap: 8px; }
+  .d-main { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .d-main .value { flex: 1; flex-wrap: wrap; column-gap: 6px; }
+  .d-main .value b { font-size: 56px; }            /* the script shrinks a long value to fit */
+  .d-main .value span { font-size: 16px; }
+  #dSpark { flex: none; }
+  .d-more { margin-top: 16px; }
+  .d-exact { margin: 0 0 4px; font-size: var(--fs-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .d-trend { margin: 0; font-size: var(--fs-label); font-variant-numeric: tabular-nums; }
   .d-trend.good { color: var(--up-good); font-weight: 600; }
   .d-trend.bad { color: var(--danger); font-weight: 600; }
-  .meter-wrap { margin-top: 18px; }
+  .meter-wrap { margin-top: 16px; }
   .meter { position: relative; display: flex; gap: 2px; height: 8px; }
   .meter i { display: block; height: 100%; border-radius: 4px; min-width: 6px; }
   .meter i.green { background: var(--zone-green); }
@@ -428,57 +549,78 @@
     background: var(--ink);
     box-shadow: 0 0 0 3px var(--sheet);
   }
-  .limits { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+  .limits { margin: 12px 0 0; font-size: var(--fs-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .d-desc { margin: 16px 0 0; color: var(--ink-2); overflow-wrap: anywhere; }
-  .d-actions { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .d-recent { margin: 12px 0 0; font-size: var(--fs-note); color: var(--ink-2); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .d-recent b { color: var(--ink); font-weight: 600; margin-right: 4px; }
+  html[data-device="phone"] .d-recent { display: none; }
+  .d-actions { margin-top: 16px; padding-top: 16px; border-top: var(--hair) solid var(--line); }
 
   /* Forms */
-  label, legend { display: block; margin: 0 0 5px; padding: 0; font-size: 14px; font-weight: 700; }
+  label, legend { display: block; margin: 0 0 6px; padding: 0; font-size: var(--fs-label); font-weight: 600; }
   .hint { font-weight: 400; color: var(--ink-2); }
   input[type="text"], input[type="number"], select, textarea {
     width: 100%;
-    min-height: 46px;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    min-height: var(--h-input);
+    padding: 6px 12px;
+    border: 1px solid var(--field-line);
+    border-radius: var(--r);
     background: var(--field);
-    font-size: 16px;
+    font-size: var(--fs-body);
+    text-overflow: ellipsis;
     appearance: none;
     -webkit-appearance: none;
   }
+  input[type="number"] { font-variant-numeric: tabular-nums; }
   select {
     background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
-    background-position: calc(100% - 20px) 20px, calc(100% - 14px) 20px;
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
     background-size: 6px 6px;
     background-repeat: no-repeat;
     padding-right: 36px;
   }
-  textarea { min-height: 68px; resize: vertical; }
-  .field { margin-bottom: 14px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .rule { margin: -6px 0 14px; font-size: 14px; color: var(--ink-2); }
-  fieldset { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
-  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); }
+  textarea { min-height: 72px; padding: 10px 12px; resize: vertical; }
+  .field { margin-bottom: 16px; }
+  .field .note { margin: 8px 0 0; }
+  .field .inline { align-items: center; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .rule { margin: -4px 0 16px; font-size: var(--fs-note); color: var(--ink-2); }
+  fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px; border-radius: var(--r); background: var(--field); border: 1px solid var(--field-line); }
   .seg label { margin: 0; font-weight: 600; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span { display: grid; place-items: center; min-height: 44px; border-radius: 10px; font-size: 15px; }
+  .seg span { display: grid; place-items: center; min-height: min(44px, var(--h-btn)); border-radius: 7px; font-size: var(--fs-label); }
   .seg input:checked + span { background: var(--action); color: var(--action-ink); }
-  .seg input:focus-visible + span { outline: 3px solid var(--action); outline-offset: 2px; }
-  .error { margin: 0 0 12px; color: var(--danger); font-size: 14px; font-weight: 600; }
+  .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .error { margin: 0 0 12px; color: var(--danger); font-size: var(--fs-label); font-weight: 600; }
   .error:empty { display: none; }
-  .form-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+  .form-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
   .form-actions .right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+  /* Add / edit: the buttons stay in reach while the form scrolls behind them */
+  #editForm { padding-bottom: 0; }
+  #editor { scroll-padding-bottom: 100px; }
+  #editForm .form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 0 calc(0px - var(--side));
+    padding: 12px var(--side) calc(max(env(safe-area-inset-bottom) - var(--kb), 0px) + 12px);
+    border-top: var(--hair) solid var(--line);
+    background: var(--sheet);
+  }
+  #deleteBtn { margin-left: -8px; }
+  #editForm .form-actions .error { flex: 1 0 100%; margin: 0; }
 
   /* Folded sections */
-  details.fold { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; }
+  details.fold { margin: 0 0 16px; border: var(--hair) solid var(--field-line); border-radius: var(--r); }
   details.fold > summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 48px;
-    padding: 0 14px;
-    font-size: 15px;
-    font-weight: 700;
+    min-height: var(--h-btn);
+    padding: 0 16px 0 12px;
+    font-size: var(--fs-label);
+    font-weight: 600;
     cursor: pointer;
     list-style: none;
   }
@@ -491,38 +633,41 @@
     transform: rotate(45deg) translate(-2px, -2px);
   }
   details.fold[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
-  details.fold > .fold-body { padding: 4px 14px 2px; }
-  .tool-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 14px; white-space: nowrap; }
-  .tool-row .btns { display: flex; gap: 6px; flex: none; }
+  details.fold > .fold-body { padding: 4px 12px 0; }
+  .tool-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: var(--fs-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tool-row .btns { display: flex; gap: 8px; flex: none; }
 
   /* More menu */
-  .menu { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .menu { margin: 0; padding: 0; list-style: none; }
+  .menu li + li { border-top: var(--hair) solid var(--line); }
   .menu button {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 20px minmax(0, 1fr);
     align-items: center;
-    column-gap: 12px;
-    width: 100%;
-    min-height: 60px;
-    padding: 8px 14px 8px 10px;
+    column-gap: 16px;
+    width: calc(100% + 2 * var(--side));
+    min-height: 56px;
+    margin: 0 calc(0px - var(--side));
+    padding: 8px var(--side);
     border: 0;
-    border-radius: 14px;
-    background: var(--field);
+    background: none;
     text-align: left;
   }
-  .menu .ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sheet); }
+  .menu button:focus-visible { outline-offset: -4px; }
+  .menu button:active { background: var(--press); }
+  .menu .ico { display: grid; place-items: center; }
   .menu .ico svg { width: 20px; height: 20px; }
-  .menu b { display: block; font-size: 16px; }
-  .menu small { display: block; font-size: 13px; color: var(--ink-2); }
-  .ver { margin: 14px 0 0; text-align: center; font-size: 12px; color: var(--ink-2); }
+  .menu b { display: block; font-size: var(--fs-body); font-weight: 600; }
+  .menu small { display: block; font-size: var(--fs-note); color: var(--ink-2); }
+  .ver { margin: 0; padding-top: 12px; border-top: var(--hair) solid var(--line); font-size: var(--fs-note); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
   /* Board settings */
-  .units { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .units { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .unit-chip {
     display: inline-flex; align-items: center; gap: 8px;
-    min-height: 44px; padding: 0 12px 0 14px;
-    border: 1px solid var(--line); border-radius: 999px;
-    background: var(--field); font-size: 14px; font-weight: 600;
+    min-height: min(44px, var(--h-btn)); padding: 0 12px;
+    border: var(--hair) solid var(--field-line); border-radius: var(--r);
+    background: var(--field); font-size: var(--fs-label); font-weight: 600;
   }
   .unit-chip svg { width: 12px; height: 12px; }
   .unit-chip.used { color: var(--ink-2); }
@@ -531,39 +676,47 @@
 
   /* Import preview */
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .btn-stack { display: grid; gap: 8px; margin-top: 14px; }
+  .btn-stack { display: grid; gap: 8px; margin-top: 16px; }
   #xFound { margin: 0; font-weight: 700; }
-  .notes { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  .notes { margin: 8px 0 0; padding-left: 18px; font-size: var(--fs-note); color: var(--ink-2); }
 
   /* Table view */
   dialog.full {
     width: 100vw; max-width: none;
     height: calc(100vh - var(--kb)); height: calc(100dvh - var(--kb)); max-height: none;
-    margin: 0; border-radius: 0; overflow: hidden;
-  }
-  @media (min-width: 760px) and (min-height: 600px) {
-    dialog.full { width: min(96vw, 1180px); height: min(92dvh, 900px); margin: auto; border-radius: 22px; }
+    margin: 0; border: 0; border-radius: 0; overflow: hidden;
   }
   .tsheet {
     display: flex; flex-direction: column; height: 100%;
-    padding: calc(env(safe-area-inset-top) + 10px) max(12px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(12px, env(safe-area-inset-left));
+    padding: 12px max(12px, env(safe-area-inset-right)) max(12px, calc(env(safe-area-inset-bottom) - var(--kb) - 10px)) max(12px, env(safe-area-inset-left));
   }
-  .tsheet .sheet-head { margin-bottom: 6px; padding: 0 4px; }
-  .t-tools { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
-  .t-tools label { margin: 0; flex: none; font-size: 14px; }
-  .t-tools select { min-height: 44px; padding-top: 8px; padding-bottom: 8px; background-position: calc(100% - 20px) 19px, calc(100% - 14px) 19px; }
-  .t-note { margin: 8px 4px; font-size: 13px; color: var(--ink-2); }
+  .tsheet .sheet-head { margin-bottom: 4px; }
+  /* Full screen on a phone: the head becomes the plate, so the status bar text stays on dark */
+  html[data-device="phone"] .tsheet { padding-top: 0; }
+  html[data-device="phone"] .tsheet .sheet-head {
+    --focus: #9db0ff;
+    margin: 0 calc(0px - max(12px, env(safe-area-inset-right))) 8px calc(0px - max(12px, env(safe-area-inset-left)));
+    padding: calc(env(safe-area-inset-top) + 6px) max(12px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+    background: var(--plate);
+    color: var(--plate-ink);
+    border-bottom: var(--hair) solid var(--plate-line);
+  }
+  html[data-device="phone"] .tsheet .close { background: none; box-shadow: inset 0 0 0 var(--hair) var(--plate-edge); }
+  .t-tools { display: flex; align-items: center; gap: 8px; }
+  .t-tools label { margin: 0; flex: none; }
+  .t-tools select { min-height: min(44px, var(--h-input)); }
+  .t-note { margin: 8px 0; font-size: var(--fs-note); color: var(--ink-2); }
   .t-scroll {
     flex: 1 1 0; min-height: 0; overflow: auto;
-    border: 1px solid var(--line); border-radius: 12px;
+    border: var(--hair) solid var(--field-line); border-radius: var(--r);
     -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   }
-  .grid { min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; }
-  .grid th, .grid td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 0; background: var(--sheet); }
+  .grid { min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-body); }
+  .grid th, .grid td { border-right: var(--hair) solid var(--line); border-bottom: var(--hair) solid var(--line); padding: 0; background: var(--sheet); }
   .grid th {
     position: sticky; top: 0; z-index: 2;
-    padding: 9px 12px; text-align: left; white-space: nowrap;
-    font-size: 13px; font-weight: 700; color: var(--ink-2); background: var(--field);
+    padding: 10px 12px; text-align: left; white-space: nowrap;
+    font-size: var(--fs-note); font-weight: 600; color: var(--ink-2); background: var(--field);
   }
   .grid:not(.compact) th:first-child, .grid:not(.compact) td.c-name { position: sticky; left: 0; z-index: 1; }
   .grid:not(.compact) th:first-child { z-index: 3; }
@@ -572,8 +725,8 @@
     display: block; width: 100%; min-height: 44px;
     border: 0; border-radius: 0; background-color: transparent;
   }
-  .grid select { background-position: calc(100% - 18px) 19px, calc(100% - 12px) 19px; padding-right: 32px; }
-  .grid input:focus-visible, .grid select:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  .grid select { background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; padding-right: 32px; }
+  .grid input:focus-visible, .grid select:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .grid td.bad { box-shadow: inset 0 0 0 2px var(--danger); }
   .grid tr.gone td { background: var(--field); }
   .grid tr.gone [data-f] { opacity: 0.45; text-decoration: line-through; }
@@ -584,20 +737,316 @@
     border: 0; background: none; color: var(--danger);
   }
   .row-del svg { width: 16px; height: 16px; }
-  .grid tr.gone .row-del { color: var(--action); }
+  .grid tr.gone .row-del { color: var(--ink); }
   /* Phone layout: the four columns that matter, no sideways scrolling */
   .grid.compact { width: 100%; table-layout: fixed; }
   .grid.compact .x { display: none; }
-  .grid.compact th { padding: 9px 8px; }
+  .grid.compact th { padding: 10px 8px; }
   .grid.compact input { padding: 10px 8px; }
   .grid.compact .w-name { min-width: 0; width: auto; }
-  .grid.compact .w-num { min-width: 0; width: 78px; }
-  .grid.compact .w-lim { min-width: 0; width: 62px; }
+  .grid.compact .w-num { min-width: 0; width: 94px; }
+  .grid.compact .w-lim { min-width: 0; width: 58px; }
+  .grid.compact input[type="number"] { padding-left: 8px; padding-right: 4px; }
   .grid.compact .w-del { width: 44px; }
   .grid tr.blank .row-del { visibility: hidden; }
-  .tsheet .error { margin: 8px 4px 0; }
-  .t-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .tsheet .error { margin: 8px 0 0; }
+  .t-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; }
   .t-foot .left { display: flex; gap: 8px; }
+
+  /* ---------- Hover, wherever a mouse or trackpad is attached (an iPad's included) ---------- */
+  @media (any-hover: hover) {
+    .tile:hover { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6); }
+    .tile.amber:hover { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.45); }
+    body.presenting .tile:hover { box-shadow: inset 0 0 0 var(--hair) var(--tile-edge); }
+    .icon-btn:not(.primary):hover, .tool-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    .btn.quiet:hover:enabled, .close:hover, button.unit-chip:hover { background-image: linear-gradient(var(--press), var(--press)); }
+    .btn.text:hover, .menu button:hover, .row-del:hover { background: var(--press); }
+    .grid tbody tr:hover td { background: var(--field); }
+  }
+
+  /* ---------- Device blocks. No bare width media queries: the script sets html[data-device],
+     html[data-pane] ("side" or "bottom", wide layouts only) and html[data-layout]. ---------- */
+
+  /* Shared by tablet and desktop: dialogs are centred modals */
+  html:not([data-device="phone"]) dialog {
+    max-width: min(520px, calc(100vw - 32px));
+    margin: auto;
+    border-width: var(--hair);
+    border-radius: 14px;
+    box-shadow: 0 24px 64px rgba(6, 8, 14, 0.35);
+  }
+  html:not([data-device="phone"]) dialog[open] { animation: pop 160ms var(--ease); }
+  @keyframes pop { from { transform: scale(0.98); opacity: 0; } }
+  html:not([data-device="phone"]) dialog.full { width: calc(100vw - 32px); max-width: none; height: calc(100dvh - 32px - var(--kb)); }
+  html:not([data-device="phone"]) .sheet { --side: 24px; padding: 20px var(--side) 24px; }
+  html:not([data-device="phone"]) #editForm { padding-bottom: 0; }
+  html:not([data-device="phone"]) #editForm .form-actions { padding: 12px var(--side) 16px; }
+
+  /* ----- Toolbar plate: one 56px row, with the tallies on a 32px row below it until the window is 1280px wide ----- */
+  html:not([data-device="phone"]) .mast {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: 56px;
+    gap: 0 8px;
+    padding: env(safe-area-inset-top) max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+  }
+  html:not([data-device="phone"]) .title-btn {
+    grid-area: 1 / 1;
+    justify-self: start;
+    max-width: calc(100% + 8px);
+    margin-left: -8px;
+    padding: 0 8px;
+    border-radius: var(--r);
+  }
+  html:not([data-device="phone"]) .mast-tools { grid-area: 1 / 2; display: flex; }
+  html:not([data-device="phone"]) .mast-actions { grid-area: 1 / 3; }
+  html:not([data-device="phone"]) #moreBtn { display: none; }
+  html:not([data-device="phone"]) #addBtn { padding: 0 14px 0 10px; }
+  html:not([data-device="phone"]) #addBtn .lbl { display: inline; }
+  html:not([data-device="phone"]) .summary {
+    grid-area: 2 / 1 / 3 / -1;
+    flex-wrap: nowrap;
+    gap: 0 12px;
+    height: 32px;
+    margin: 0 calc(0px - max(var(--pad), env(safe-area-inset-right))) 0 calc(0px - max(var(--pad), env(safe-area-inset-left)));
+    padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+    border-top: var(--hair) solid var(--plate-line);
+    overflow: hidden;
+  }
+  html:not([data-device="phone"]) .summary:empty { display: none; }
+  html:not([data-device="phone"]) .tally { flex: none; white-space: nowrap; }
+  html:not([data-device="phone"]) .verdict { margin-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Too little room for the board name: the four tools keep their icons and drop their words (the script decides) */
+  html:not([data-device="phone"]) .mast.tight .tool-btn { position: relative; justify-content: center; width: var(--h-tool); padding: 0; }
+  html:not([data-device="phone"]) .mast.tight .tool-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (min-width: 1280px) {
+    html:not([data-device="phone"]) .mast { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+    html:not([data-device="phone"]) .title-btn { max-width: none; }
+    html:not([data-device="phone"]) .mast-tools { grid-area: 1 / 3; }
+    html:not([data-device="phone"]) .mast-actions { grid-area: 1 / 4; }
+    /* One line high and wrapping, so a tally or verdict that does not fit drops out whole instead of being cut */
+    html:not([data-device="phone"]) .summary {
+      grid-area: 1 / 2;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      row-gap: 24px;
+      height: 1.4em;
+      line-height: 1.4;
+      margin: 0 0 0 8px;
+      padding: 0 0 0 16px;
+      border-top: 0;
+      border-left: var(--hair) solid var(--plate-edge);
+    }
+  }
+
+  /* ----- Inspector: the detail as a pane beside the board (side) or under it (bottom). Not modal, no backdrop ----- */
+  html:not([data-device="phone"]) { --pane-w: 360px; --pane-h: min(360px, 44vh); }
+  html.inspecting #detail {
+    position: fixed;
+    z-index: 3;
+    inset: auto;
+    width: auto;
+    max-width: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html.inspecting #detail .sheet { --side: 20px; min-height: 100%; padding: 12px max(var(--side), env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom) - var(--kb), 0px) + 20px) var(--side); }
+  html.inspecting #detail .sheet-head { margin-bottom: 8px; }
+  html.inspecting[data-pane="side"] #detail {
+    top: var(--plate-h);
+    right: 0;
+    bottom: var(--kb);
+    width: var(--pane-w);
+    border-left-width: var(--hair);
+    animation: pane-side 180ms var(--ease);
+  }
+  html.inspecting[data-pane="bottom"] #detail {
+    left: 0;
+    right: 0;
+    bottom: var(--kb);
+    height: var(--pane-h);
+    border-top-width: var(--hair);
+    animation: pane-bottom 180ms var(--ease);
+  }
+  @keyframes pane-side { from { transform: translateX(16px); opacity: 0; } }
+  @keyframes pane-bottom { from { transform: translateY(16px); opacity: 0; } }
+  /* The board re-plans in what is left; the plate keeps the full width */
+  html.inspecting[data-pane="side"] .app { padding-right: var(--pane-w); }
+  html.inspecting[data-pane="side"] .mast { margin-right: calc(0px - var(--pane-w)); }
+  html.inspecting[data-pane="bottom"] .app { padding-bottom: calc(max(var(--pad), calc(env(safe-area-inset-bottom) - 10px)) + var(--pane-h)); }
+  /* Side: one column in reading order, with logging after the facts */
+  html.inspecting[data-pane="side"] .d-body { display: flex; flex-direction: column; }
+  html.inspecting[data-pane="side"] .d-primary, html.inspecting[data-pane="side"] .d-more { display: contents; }
+  html.inspecting[data-pane="side"] .d-panel { margin-bottom: 16px; }
+  html.inspecting[data-pane="side"] #logForm { order: 1; margin-top: 20px; }
+  html.inspecting[data-pane="side"] .d-actions { order: 2; }
+  /* Bottom: the figure and logging on the left, the rest on the right */
+  html.inspecting[data-pane="bottom"] .d-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  html.inspecting[data-pane="bottom"] .d-more { margin-top: 0; }
+  html.inspecting[data-pane="bottom"] .meter-wrap { margin-top: 12px; }
+  html.inspecting[data-pane="bottom"] .d-desc { margin-top: 12px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  html.inspecting[data-pane="bottom"] .d-actions { margin-top: 12px; padding-top: 12px; }
+  html.inspecting #detail .d-recent { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
+  /* Keyboard focus and a newly selected tile scroll clear of the plate and the pane */
+  html:not([data-device="phone"]) .tile { scroll-margin: calc(var(--plate-h) + 12px) 0 12px; }
+  html.inspecting[data-pane="bottom"] .tile { scroll-margin-bottom: calc(var(--pane-h) + 12px); }
+
+  /* ----- Toast: bottom left of the board, above a bottom pane ----- */
+  html:not([data-device="phone"]) .toast {
+    left: max(var(--pad), env(safe-area-inset-left));
+    right: auto;
+    bottom: max(var(--pad), calc(env(safe-area-inset-bottom) + 8px));
+    max-width: calc(100vw - 2 * var(--pad));
+    margin: 0;
+  }
+  html.inspecting[data-pane="side"] .toast { max-width: calc(100vw - var(--pane-w) - 2 * var(--pad)); }
+  html.inspecting[data-pane="bottom"] .toast { bottom: calc(var(--pane-h) + var(--kb) + 12px); }
+
+  /* ----- Add / edit: two columns, with More options always open as the second ----- */
+  html:not([data-device="phone"]) #editor { max-width: min(720px, calc(100vw - 32px)); }
+  html:not([data-device="phone"]) .e-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  html:not([data-device="phone"]) #moreOpts { margin: 0; border: 0; }
+  html:not([data-device="phone"]) #moreOpts > summary { display: none; }
+  html:not([data-device="phone"]) #moreOpts > .fold-body { padding: 0; }
+  html:not([data-device="phone"]) #editTools { padding-top: 4px; }
+
+  /* ----- Table: an inset editor with every column. From 1024px the columns share the width; below that
+     the name column stays put while the rest scroll sideways ----- */
+  html:not([data-device="phone"]) .tsheet { padding: 16px 20px 20px; }
+  html:not([data-device="phone"]) .tsheet .sheet-head { margin-bottom: 8px; }
+  html:not([data-device="phone"]) .t-tools select { width: auto; min-width: 220px; }
+  html[data-pane="side"] #tCols { display: none; }
+  html[data-pane="side"] .grid { width: 100%; table-layout: fixed; }
+  html[data-pane="side"] .grid th { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  html[data-pane="side"] .grid td.c-name { box-shadow: none; }
+  html[data-pane="side"] .grid .w-name { width: 17%; }
+  html[data-pane="side"] .grid .w-num { width: 8%; }
+  html[data-pane="side"] .grid .w-lim { width: 7%; }
+  html[data-pane="side"] .grid .w-unit { width: 15%; }
+  html[data-pane="side"] .grid .w-dir { width: 15%; }
+  html[data-pane="side"] .grid .w-trend { width: 10%; }
+  html[data-pane="side"] .grid .w-desc { width: auto; }
+  html[data-pane="side"] .grid .w-del { width: 44px; }
+  html[data-pane="side"] .grid select { padding-left: 10px; padding-right: 26px; background-position: calc(100% - 15px) 50%, calc(100% - 9px) 50%; }
+  html[data-pane="side"] .grid input { padding-left: 10px; padding-right: 10px; }
+
+  /* ----- Hover, on top of the shared set ----- */
+  @media (any-hover: hover) {
+    html:not([data-device="phone"]) .title-btn:hover { background: rgba(255, 255, 255, 0.1); }
+    html:not([data-device="phone"]) .icon-btn.primary:hover { background: #ffffff; }
+    html:not([data-device="phone"]) .btn:not(.quiet):not(.text):hover:enabled { opacity: 0.88; }
+    html:not([data-device="phone"]) .seg input:not(:checked) + span:hover { background: var(--press); }
+    html:not([data-device="phone"]) details.fold > summary:hover { background: var(--press); }
+    html:not([data-device="phone"]) .toast button:hover { opacity: 0.88; }
+  }
+
+  /* ===== TABLET ===== */
+  html[data-device="tablet"] {
+    --fs-title: 20px;
+    --h-btn: 44px;
+    --h-input: 44px;
+    --pad: 16px;
+    --pad-top: 16px;
+    --tile-r: 12px;
+  }
+  html[data-device="tablet"] .tool-btn { gap: 6px; padding: 0 8px; }
+  html[data-device="tablet"] .mast-tools { gap: 0; }
+
+  /* ===== DESKTOP ===== tablet shell at desktop density, plus keys, drop target and full screen */
+  html[data-device="desktop"] {
+    --fs-title: 18px;
+    --fs-head: 18px;
+    --fs-body: 14px;
+    --fs-label: 13px;
+    --fs-note: 12px;
+    --h-btn: 36px;
+    --h-input: 36px;
+    --h-tool: 36px;
+    --pad: 20px;
+    --pad-top: 20px;
+    --tile-r: 12px;
+    --pane-w: 400px;
+  }
+  @media (min-width: 1680px) { html[data-device="desktop"] { --pane-w: 440px; } }
+  html[data-device="desktop"] .tool-btn { gap: 6px; padding: 0 10px; }
+  html[data-device="desktop"] .tool-btn svg, html[data-device="desktop"] .icon-btn svg { width: 16px; height: 16px; }
+  html[data-device="desktop"] #addBtn { gap: 6px; padding: 0 12px 0 10px; }
+  html[data-device="desktop"] .mast-actions { margin-left: 4px; }
+  html[data-device="desktop"] .close svg { width: 14px; height: 14px; }
+  html[data-device="desktop"] .btn svg { width: 16px; height: 16px; }
+  html[data-device="desktop"] .btn { padding: 0 14px; }
+  html[data-device="desktop"] .btn.small { padding: 0 10px; }
+  html[data-device="desktop"] .btn.text { padding: 0 8px; }
+  html[data-device="desktop"] input[type="text"], html[data-device="desktop"] input[type="number"], html[data-device="desktop"] select { padding: 4px 10px; }
+  html[data-device="desktop"] select { padding-right: 30px; background-position: calc(100% - 17px) 50%, calc(100% - 11px) 50%; }
+  html[data-device="desktop"] textarea { padding: 8px 10px; }
+  html[data-device="desktop"] label, html[data-device="desktop"] legend { margin-bottom: 4px; }
+  html[data-device="desktop"] .field, html[data-device="desktop"] fieldset { margin-bottom: 14px; }
+  html[data-device="desktop"] .rule { margin: -2px 0 14px; }
+  html[data-device="desktop"] .seg span { min-height: 28px; border-radius: 6px; }
+  html[data-device="desktop"] .unit-chip { min-height: 30px; padding: 0 10px; }
+  html[data-device="desktop"] .toast { min-height: 44px; }
+  html[data-device="desktop"] .toast button { min-height: 36px; padding: 0 14px; }
+  html[data-device="desktop"] .d-state { font-size: 13px; }
+  html[data-device="desktop"] .empty p { max-width: 280px; }
+  /* Keyboard shortcuts, listed in Board settings */
+  html[data-device="desktop"] #keysNote kbd {
+    display: inline-block;
+    min-width: 20px;
+    margin-right: 2px;
+    padding: 1px 5px;
+    border: var(--hair) solid var(--field-line);
+    border-radius: 5px;
+    background: var(--field);
+    color: var(--ink);
+    font: 600 11px/1.5 var(--font);
+    text-align: center;
+  }
+  html[data-device="desktop"] #keysNote .note { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 8px 0 16px; }
+  /* Wide table editor: 34px rows */
+  html[data-device="desktop"] dialog.full { width: min(1600px, calc(100vw - 48px)); height: calc(100dvh - 48px - var(--kb)); }
+  html[data-device="desktop"] .grid input, html[data-device="desktop"] .grid select { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+  html[data-device="desktop"] .grid th { padding: 8px 10px; }
+  html[data-device="desktop"] .row-del { width: 34px; min-height: 34px; }
+  html[data-device="desktop"] .row-del svg { width: 14px; height: 14px; }
+  html[data-device="desktop"][data-pane="side"] .grid .w-del { width: 40px; }
+  /* Dropping a file anywhere on the window imports it */
+  html[data-device="desktop"] #dropZone {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 32px;
+    border: 0;
+    background: var(--scrim);
+    color: var(--plate-ink);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    pointer-events: none;
+  }
+  html[data-device="desktop"] #dropZone::before { content: ""; position: absolute; inset: 16px; border: 2px dashed var(--plate-ink); border-radius: 14px; }
+  html[data-device="desktop"] #dropZone span { padding: 14px 24px; border-radius: 12px; background: var(--plate); box-shadow: inset 0 0 0 var(--hair) var(--plate-edge); }
+  /* Presenting: the pointer goes away after three seconds without moving */
+  html[data-device="desktop"] body.presenting.idle, html[data-device="desktop"] body.presenting.idle * { cursor: none; }
+
+  /* Last, so it wins over every block above */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -605,9 +1054,16 @@
 <div class="app">
   <header class="mast">
     <button class="title-btn" id="titleBtn" type="button"></button>
+    <div class="mast-tools">
+      <button class="tool-btn" type="button" id="tbTable"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.5"/><path d="M2.5 8h15M2.5 12h15M8 8v8.5"/></svg><span>Edit all</span></button>
+      <button class="tool-btn" type="button" id="tbData"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V4M2.5 7.5L6 4l3.5 3.5M14 4v12M10.5 12.5L14 16l3.5-3.5"/></svg><span>Import / export</span></button>
+      <button class="tool-btn" type="button" id="tbPresent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10.5" rx="2"/><path d="M10 14v3M6.5 17h7"/></svg><span>Present</span></button>
+      <button class="tool-btn" type="button" id="tbBoard"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg><span>Settings</span></button>
+    </div>
     <div class="mast-actions">
       <button class="icon-btn primary" id="addBtn" type="button" aria-label="Add metric">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+        <span class="lbl">Add metric</span>
       </button>
       <button class="icon-btn" id="moreBtn" type="button" aria-label="More">
         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.9"/><circle cx="10" cy="10" r="1.9"/><circle cx="16" cy="10" r="1.9"/></svg>
@@ -618,8 +1074,9 @@
   <main>
     <ul class="board" id="board"></ul>
     <div class="empty" id="empty" hidden>
+      <span class="badge"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg></span>
       <strong>No metrics yet</strong>
-      Add one to start measuring something that probably doesn't need measuring.
+      <p>Add one to start measuring something that probably doesn't need measuring.</p>
       <div class="empty-act">
         <button class="btn" type="button" id="emptyAddBtn">Add metric</button>
         <button class="btn quiet" type="button" id="emptyLoadBtn">Load the examples</button>
@@ -633,6 +1090,9 @@
   <button type="button" id="toastUndo">Undo</button>
 </div>
 
+<!-- Desktop: shown while a file is dragged over the window -->
+<div id="dropZone" hidden><span>Drop the file to import</span></div>
+
 <!-- Metric detail -->
 <dialog id="detail" aria-labelledby="dName">
   <div class="sheet" tabindex="-1" autofocus>
@@ -642,24 +1102,33 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
       </button>
     </div>
-    <form class="log" id="logForm">
-      <input type="number" step="any" inputmode="decimal" id="logValue" placeholder="New value" aria-label="New value" required>
-      <button class="btn" type="submit">Log value</button>
-    </form>
-    <div class="d-main">
-      <div class="value" id="dValue"></div>
-      <div id="dSpark"></div>
-    </div>
-    <p class="d-exact" id="dExact"></p>
-    <div class="d-state" id="dState"></div>
-    <p class="d-trend" id="dTrend"></p>
-    <div class="meter-wrap" id="dMeterWrap">
-      <div class="meter" id="dMeter" role="img"></div>
-      <p class="limits" id="dLimits"></p>
-    </div>
-    <p class="d-desc" id="dDesc"></p>
-    <div class="d-actions">
-      <button class="btn quiet" type="button" id="editBtn">Edit metric</button>
+    <div class="d-body">
+      <div class="d-primary">
+        <div class="d-panel" id="dPanel">
+          <div class="d-state" id="dState"></div>
+          <div class="d-main">
+            <div class="value" id="dValue"></div>
+            <div id="dSpark"></div>
+          </div>
+        </div>
+        <form class="log" id="logForm">
+          <input type="number" step="any" inputmode="decimal" id="logValue" placeholder="New value" aria-label="New value" required>
+          <button class="btn" type="submit">Log value</button>
+        </form>
+      </div>
+      <div class="d-more">
+        <p class="d-exact" id="dExact"></p>
+        <p class="d-trend" id="dTrend"></p>
+        <div class="meter-wrap" id="dMeterWrap">
+          <div class="meter" id="dMeter" role="img"></div>
+          <p class="limits" id="dLimits"></p>
+        </div>
+        <p class="d-desc" id="dDesc"></p>
+        <p class="d-recent" id="dRecent"></p>
+        <div class="d-actions">
+          <button class="btn quiet" type="button" id="editBtn">Edit metric</button>
+        </div>
+      </div>
     </div>
   </div>
 </dialog>
@@ -674,6 +1143,8 @@
       </button>
     </div>
 
+    <div class="e-body">
+    <div class="e-basics">
     <div class="field">
       <label for="fName">Metric name</label>
       <input type="text" id="fName" maxlength="60" placeholder="Dad jokes landed" autocomplete="off">
@@ -703,6 +1174,7 @@
       </div>
     </div>
     <p class="rule" id="fRule" aria-live="polite"></p>
+    </div>
 
     <details class="fold" id="moreOpts">
       <summary>More options</summary>
@@ -742,9 +1214,10 @@
         </div>
       </div>
     </details>
+    </div>
 
-    <p class="error" id="eError" role="alert"></p>
     <div class="form-actions">
+      <p class="error" id="eError" role="alert"></p>
       <button class="btn text" type="button" id="deleteBtn">Delete metric</button>
       <div class="right">
         <button class="btn quiet" type="button" id="saveMoreBtn">Save and add another</button>
@@ -797,18 +1270,43 @@
     <form id="boardForm">
       <div class="field">
         <label for="fTitle">Board name</label>
-        <input type="text" id="fTitle" maxlength="40" autocomplete="off">
-      </div>
-      <div class="form-actions" style="margin-bottom:18px">
-        <div class="right"><button class="btn" type="submit">Save name</button></div>
+        <div class="inline">
+          <input type="text" id="fTitle" maxlength="40" autocomplete="off">
+          <button class="btn" type="submit">Save name</button>
+        </div>
       </div>
     </form>
+    <div class="field">
+      <label for="fLayout">Layout</label>
+      <select id="fLayout" aria-describedby="layoutNote">
+        <option value="auto">Automatic</option>
+        <option value="phone">Phone</option>
+        <option value="tablet">iPad</option>
+        <option value="desktop">Desktop</option>
+      </select>
+      <p class="note" id="layoutNote"></p>
+    </div>
     <h3>Your own units</h3>
     <p class="note" id="unitsNote"></p>
     <div class="units" id="unitsList"></div>
+    <div id="keysNote" hidden>
+      <h3>Keyboard shortcuts</h3>
+      <p class="note">
+        <span><kbd>N</kbd> Add metric</span>
+        <span><kbd>T</kbd> Edit all metrics</span>
+        <span><kbd>E</kbd> Edit the selected metric</span>
+        <span><kbd>I</kbd> Import / export</span>
+        <span><kbd>L</kbd> Log a new value</span>
+        <span><kbd>P</kbd> Present</span>
+        <span><kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> Move between tiles</span>
+        <span><kbd>S</kbd> Board settings</span>
+        <span><kbd>Enter</kbd> Open a tile</span>
+        <span><kbd>Esc</kbd> Close the pane or stop presenting</span>
+      </p>
+    </div>
     <details class="fold" id="resetFold">
       <summary>Reset</summary>
-      <div class="fold-body stack" style="padding-bottom:10px">
+      <div class="fold-body stack" style="padding-bottom:8px">
         <p class="note">Factory reset brings back the six starter metrics and the original board name. Both can be undone straight afterwards.</p>
         <button class="btn quiet" type="button" id="resetBtn">Factory reset</button>
         <button class="btn text" type="button" id="clearBtn">Delete all metrics</button>
@@ -836,6 +1334,7 @@
       <h3>Import</h3>
       <p class="note">Choose a CSV or Excel (.xlsx) file laid out like the export. Value columns run oldest to newest, and the last filled one is the current value.</p>
       <button class="btn wide" type="button" id="impBtn">Choose a file</button>
+      <p class="note" id="dropHint" hidden style="margin:8px 0 0">Or drag a file onto this window.</p>
       <input type="file" id="impFile" hidden accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
       <p class="error" id="xError" role="alert" style="margin-top:12px"></p>
     </div>
@@ -902,8 +1401,9 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.0';
+  var VERSION = '3.0';
   var KEY = 'very-serious-metrics-v1';
+  var UI_KEY = 'very-serious-metrics-ui';   // this device's layout choice; kept apart from the board so it is never exported
   var MAX_HISTORY = 120;
 
   var ICONS = {
@@ -969,7 +1469,51 @@
     return seed();
   }
   function save() {
+    if (toastSnap) hideToast();   // an older Undo would roll this change back too, so it goes once anything else is saved
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* in-memory only */ }
+  }
+
+  /* ---------- Device: phone, tablet or desktop ----------
+     html[data-device] is the layout in use, html[data-layout] the stored choice, and
+     html[data-pane] where the detail pane sits (absent on a phone). CSS and LAYOUT key off these. */
+  var ui = { layout: 'auto' }, device = 'phone';
+  try {
+    var storedUi = JSON.parse(localStorage.getItem(UI_KEY));
+    if (storedUi && /^(phone|tablet|desktop)$/.test(storedUi.layout)) ui.layout = storedUi.layout;
+  } catch (e) { /* stay on automatic */ }
+
+  function detectDevice() {
+    var w = window.innerWidth, h = window.innerHeight, coarse = matchMedia('(pointer: coarse)').matches;
+    var iPad = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (w < 640 || (coarse && Math.min(w, h) < 500)) return 'phone';       // phones both ways up, narrow windows, Slide Over
+    if (iPad || coarse || !matchMedia('(hover: hover)').matches) return 'tablet';
+    return 'desktop';
+  }
+  // Safe to call at any time; follow it with render()
+  function applyDevice() {
+    var root = document.documentElement, wide = window.innerWidth >= 640, before = root.dataset.device;
+    device = ui.layout !== 'auto' && wide ? ui.layout : detectDevice();
+    root.dataset.device = device;
+    root.dataset.layout = ui.layout;
+    if (device === 'phone') delete root.dataset.pane;
+    else root.dataset.pane = window.innerWidth >= 1024 || (window.innerHeight < 620 && window.innerWidth >= 760) ? 'side' : 'bottom';   // a short window has no room for a pane underneath
+    root.classList.toggle('phone-column', device === 'phone' && ui.layout === 'phone' && wide);
+    if (before && before !== device && detail.open && !detailModal) closePane(false, true);   // modal sheets stay open and restyle
+    syncLayoutNote();
+    syncChrome();
+  }
+  function setLayout(choice) {
+    ui.layout = choice;
+    try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* this visit only */ }
+    applyDevice(); render();
+  }
+  function syncLayoutNote() {
+    var note = '';
+    if (ui.layout === 'auto') note = 'Automatic chose the ' + { phone: 'phone', tablet: 'iPad', desktop: 'desktop' }[device] + ' layout for this screen.';
+    else if (ui.layout !== device) note = 'This window is too narrow for that layout, so the phone layout is showing.';
+    $('fLayout').value = ui.layout;
+    $('layoutNote').textContent = note;
+    $('layoutNote').hidden = !note;
   }
 
   function esc(s) {
@@ -1063,9 +1607,9 @@
     var pts = values.slice(-points);
     var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
     var span = hi - lo || 1, r = 4 * weight, pad = r + 1;
-    var step = (w - pad * 2) / (pts.length - 1);
+    var step = (w - weight - r) / (pts.length - 1);   // the line starts and ends exactly on the text's edges
     var xy = pts.map(function (p, i) {
-      return [pad + i * step, pad + (h - pad * 2) * (1 - (p - lo) / span)];
+      return [weight + i * step, pad + (h - pad * 2) * (1 - (p - lo) / span)];
     });
     var last = xy[xy.length - 1];
     return '<svg class="spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">' +
@@ -1074,16 +1618,17 @@
       '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="' + r + '" fill="currentColor"/></svg>';
   }
 
-  // Width of a piece of text per pixel of font size, measured with the page's own font so values can be
-  // sized to fit their tile exactly (falls back to an estimate where a canvas is not available)
-  var measureCtx = null, measured = {};
-  function widthOf(text, weight) {
-    var key = weight + '|' + text;
+  // Width of a piece of text per pixel of font size, measured in the font it is drawn in so values can be
+  // sized to fit their tile exactly (falls back to an estimate where a canvas is not available).
+  // family is a CSS token: '--font' for words, '--font-fig' for values.
+  var measureCtx = null, measured = {}, families = {};
+  function widthOf(text, weight, family) {
+    var key = family + '|' + weight + '|' + text;
     if (measured[key] !== undefined) return measured[key];
     var w = text.length * 0.66;
     try {
       if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
-      measureCtx.font = weight + ' 100px ' + getComputedStyle(document.body).fontFamily;
+      measureCtx.font = weight + ' 100px ' + (families[family] || (families[family] = getComputedStyle(document.documentElement).getPropertyValue(family).trim()));
       w = measureCtx.measureText(text).width / 100;
     } catch (e) { /* keep the estimate */ }
     return (measured[key] = w);
@@ -1099,7 +1644,21 @@
   var toastTimer = 0, toastSnap = null;
   function snapshot() { return JSON.stringify(data); }
   function hideToast() { $('toast').hidden = true; toastSnap = null; }
+  function homeToast() {
+    var el = $('toast'), host = document.body;
+    Array.prototype.forEach.call(document.querySelectorAll('dialog[open]'), function (d) {
+      try { if (d.matches(':modal')) host = d; } catch (e) { /* no :modal support: the toast stays on the page */ }
+    });
+    if (el.parentNode !== host) host.appendChild(el);
+  }
+  if (window.MutationObserver) {
+    var dialogWatch = new MutationObserver(homeToast);
+    Array.prototype.forEach.call(document.querySelectorAll('dialog'), function (d) {
+      dialogWatch.observe(d, { attributes: true, attributeFilter: ['open'] });
+    });
+  }
   function toast(message, snap) {
+    homeToast();
     $('toastMsg').textContent = message;
     toastSnap = snap || null;
     $('toastUndo').hidden = !snap;
@@ -1144,24 +1703,49 @@
 
   /* Share the screen between the tiles: pick the column count whose tiles are closest to a
      comfortable shape, and fall back to a scrolling grid when there are too many to fit. */
-  var GAP = 8, MIN_H = 84, MIN_W = 165, SHAPE = 1.45;
-  function planBoard(n) {
-    var app = document.querySelector('.app');
-    var W = board.clientWidth;
-    var H = window.innerHeight - board.getBoundingClientRect().top - window.scrollY -
+  // Every size that differs by device. Widths and heights are in px; Infinity means no cap.
+  // "presenting" overrides the row while presentation mode is on.
+  var LAYOUT = {
+    phone:   { gap: 6,  minW: 165, minH: 84,  maxW: Infinity, maxH: Infinity, maxCols: 6, shape: 1.45, valueCap: 220, scrollRow: 120, scrollCol: 190 },
+    tablet:  { gap: 8,  minW: 200, minH: 120, maxW: 640,      maxH: 520,      maxCols: 5, shape: 1.35, valueCap: 200, scrollRow: 150, scrollCol: 220 },
+    desktop: { gap: 10, minW: 220, minH: 120, maxW: 760,      maxH: 560,      maxCols: 6, shape: 1.5,  valueCap: 200, scrollRow: 160, scrollCol: 240,
+               presenting: { maxW: Infinity, maxH: Infinity, valueCap: 320 } }
+  };
+  function layoutNow() {
+    var row = LAYOUT[device];
+    if (row.presenting && document.body.classList.contains('presenting')) return Object.assign({}, row, row.presenting);
+    if (device === 'phone') return row;
+    // On big screens the largest tile grows with the window, so one metric still reads as a wall panel
+    var maxH = Math.max(row.maxH, Math.round(window.innerHeight * 0.72));
+    var share = window.innerWidth < window.innerHeight ? 0.86 : 0.62;   // an upright screen gives a tile most of its width
+    return Object.assign({}, row, { maxW: Math.max(row.maxW, Math.round(window.innerWidth * share)), maxH: maxH,
+      valueCap: Math.max(row.valueCap, Math.round(maxH * 0.3)) });
+  }
+  // Returns { cols, rows, w, h, top }: the cell size after capping, and the space above a capped board.
+  // Measures <main>, not the board, because the board's own size is an output.
+  function planBoard(n, L) {
+    var GAP = L.gap, MIN_H = L.minH, MIN_W = L.minW, SHAPE = L.shape;
+    var app = document.querySelector('.app'), main = document.querySelector('main'), pad = getComputedStyle(main);
+    var W = main.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight);
+    var H = window.innerHeight - main.getBoundingClientRect().top - parseFloat(pad.paddingTop) - window.scrollY -
       parseFloat(getComputedStyle(app).paddingBottom) - 1;
-    var best = null, maxCols = Math.max(1, Math.min(6, Math.floor((W + GAP) / (MIN_W + GAP))));
+    var best = null, maxCols = Math.max(1, Math.min(L.maxCols, Math.floor((W + GAP) / (MIN_W + GAP))));
     for (var c = 1; c <= Math.min(maxCols, n); c++) {
       var rows = Math.ceil(n / c);
       var w = (W - GAP * (c - 1)) / c, h = Math.floor((H - GAP * (rows - 1)) / rows);
       if (h < MIN_H) continue;
-      var score = Math.abs(Math.log(w / h / SHAPE)) + 0.15 * (c * rows - n);   // prefer fewer leftover cells
+      var spareCost = device !== 'phone' && n <= 4 ? 0.7 : 0.15;                // wide screens take one row of three over two and one
+      var score = Math.abs(Math.log(Math.min(w, L.maxW) / Math.min(h, L.maxH) / SHAPE)) + spareCost * (c * rows - n);   // prefer fewer leftover cells
       if (!best || score < best.score) best = { cols: c, rows: rows, w: w, h: h, score: score };
     }
     if (!best) {
-      var cols = Math.max(Math.min(2, maxCols), Math.min(maxCols, Math.floor(W / 190)));
-      best = { cols: cols, rows: Math.ceil(n / cols), w: (W - GAP * (cols - 1)) / cols, h: 120 };
+      var cols = Math.max(Math.min(2, maxCols), Math.min(maxCols, Math.floor(W / L.scrollCol)));
+      best = { cols: cols, rows: Math.ceil(n / cols), w: (W - GAP * (cols - 1)) / cols, h: L.scrollRow };
     }
+    best.w = Math.min(best.w, L.maxW);
+    best.h = Math.min(best.h, L.maxH);
+    best.top = Math.max(0, Math.floor((H - best.h * best.rows - GAP * (best.rows - 1)) / 2));
+    if (best.h < L.maxH) best.top = 0;   // only a capped board floats; otherwise it starts under the masthead
     return best;
   }
 
@@ -1169,22 +1753,25 @@
      large  - badges with words, name, description, huge value, history full width
      medium - badges only, name, big value with the history beside it
      small  - name and badges on one row, value below, no history */
-  function tileHTML(m, s, t, w, h, span) {
+  function tileHTML(m, s, t, w, h, span, L, shift) {
     var u = unitOf(m), text = fmt(current(m));
-    var bigW = widthOf(u.unit === '%' ? text + '%' : u.glued ? u.unit + text : text, 800) * 1.03;   // per px of value size
-    var unitW1 = u.glued || !u.unit ? 0 : widthOf(u.unit, 600) * 1.03;                               // per px of unit size
+    var bigW = widthOf(u.unit === '%' ? text + '%' : u.glued ? u.unit + text : text, 700, '--font-fig') * 1.03;   // per px of value size
+    var unitW1 = u.glued || !u.unit ? 0 : widthOf(u.unit, 600, '--font') * 1.03;   // per px of unit size
     var hero = h >= 230 || (h >= 190 && w / h < 1.1), small = !hero && h < 96, snug = !hero && !small && h < 118;
-    var k = hero ? clamp(Math.min(w / 175, h / 190), 1, 1.9) : small ? 1 : clamp(Math.min(w / 175, h / 118), 1, 2);
+    var k = hero ? clamp(Math.min(w / 175, h / 190), 1, 1.9) : small ? 1 : clamp(Math.min(w / 175, h / 118), 1, 1.5);
     var em = 16 * k, inner = w - 1.5 * em;
+    var nameW = widthOf(m.name, 700, '--font') * 0.94 * em * 1.03, nameRoom = inner;   // the name's width on one line
     var badge = '<span class="badge">' + ICONS[s] + '</span>';
     var arrow = t.way ? '<span class="arrow">' + ICONS[t.way] + '</span>' : '';
-    var vf, sparkHTML = '', body, nameLines = 2;
+    var vf, sparkHTML = '', body, nameLines = 2, nameFit = 1;
 
     if (hero) {
-      vf = Math.min(h * 0.26, (inner - 0.3 * em) / (bigW + unitW1 * 0.26), 220);
+      vf = Math.min(h * 0.26, (inner - 0.3 * em) / (bigW + unitW1 * 0.26), L.valueCap);
       var sh = Math.round(clamp(h * 0.18, 36, 150));
       sparkHTML = spark(m.history, Math.round(inner), sh, 0.75, 24, clamp(k * 0.8, 1.25, 1.75));
-      var words = inner >= 250;   // narrow large tiles keep the badges and drop the words
+      var topF = Math.max(13, 0.8 * em);   // the words stay only where both fit, measured rather than guessed
+      var words = topF * (1.7 + 0.45 + 0.6) + widthOf(STATE_LABEL[s], 700, '--font') * topF * 1.04 +
+        (t.way ? topF * (1.35 + 0.45) + widthOf(TREND_LABEL[t.way], 700, '--font') * topF * 1.04 : 0) <= inner;
       body =
         '<span class="tile-top">' +
           '<span class="state">' + badge + (words ? STATE_LABEL[s] : '') + '</span>' +
@@ -1197,13 +1784,14 @@
       var fit = function (budget) { return (budget - unitW - 2) / bigW; };
       if (small) {
         nameLines = 1;
+        nameRoom = inner - (1.35 + 1.7 + 0.3 + 0.5) * em;
         vf = clamp(Math.min(h - 0.85 * em - 1.7 * em - 4, fit(inner), 38), 20, 38);
         body = '<span class="tile-head"><span class="tile-name">' + esc(m.name) + '</span>' +
           '<span class="tile-marks">' + arrow + badge + '</span></span>';
       } else {
         var room1 = h - em * (snug ? 0.85 + 1.7 + 0.4 : 1.18 + 1.7 + 0.7) - 1.13 * em, room2 = room1 - 1.13 * em;
-        nameLines = room2 >= 44 ? 2 : 1;
-        var tall = Math.min(nameLines === 2 ? room2 : room1, h * 0.42);
+        nameLines = nameW > inner && room2 >= 44 ? 2 : 1;   // a second line only for a name that needs it: the room goes to the value
+        var tall = Math.min(nameLines === 2 ? room2 : room1, h * 0.46);
         var sw = Math.round(clamp(inner * 0.34, 48, 130)), sh2 = Math.round(clamp(h * 0.22, 22, 64));
         var beside = Math.min(tall, fit(inner - sw - 10));
         if (m.history.length > 1 && beside >= Math.min(40, tall)) {
@@ -1216,21 +1804,32 @@
       }
     }
 
+    // A one-line name that is a little too long is set slightly smaller before it is cut
+    if (!hero && nameLines === 1 && nameW > nameRoom) nameFit = clamp(nameRoom / nameW, Math.max(0.8, 12.5 / (0.94 * em)), 1);
     var aria = m.name + ', ' + valueText(m) + ', ' + STATE_LABEL[s] + (t.way ? ', ' + TREND_LABEL[t.way] : '');
-    return '<li' + (span > 1 ? ' style="grid-column: span ' + span + '"' : '') + '>' +
+    var place = (span > 1 ? 'grid-column: span ' + span : '') + (shift ? (span > 1 ? ';' : '') + 'position:relative;left:' + shift + 'px' : '');
+    return '<li' + (place ? ' style="' + place + '"' : '') + '>' +
       '<button type="button" class="tile ' + s + (hero ? ' hero' : small ? ' small' : snug ? ' medium snug' : ' medium') + '" data-id="' + esc(m.id) + '" aria-label="' + esc(aria) + '"' +
-      ' style="font-size:' + em.toFixed(1) + 'px;--vf:' + vf.toFixed(1) + 'px;border-radius:' + Math.min(26, 14 * k).toFixed(0) + 'px">' +
-      body.replace('class="tile-name"', 'class="tile-name" style="-webkit-line-clamp:' + nameLines + '"') +
+      ' style="font-size:' + em.toFixed(1) + 'px;--vf:' + vf.toFixed(1) + 'px">' +
+      body.replace('class="tile-name"', 'class="tile-name" style="-webkit-line-clamp:' + nameLines + (nameFit < 1 ? ';font-size:' + (0.94 * nameFit).toFixed(3) + 'em' : '') + '"') +
       '<span class="tile-foot"><span class="value">' + valueHTML(m, text) + '</span>' + sparkHTML + '</span>' +
       '</button></li>';
   }
 
   function render() {
     var title = data.title || DEFAULT_TITLE;
-    var tb = $('titleBtn'), size = 26;
+    var tb = $('titleBtn');
     tb.textContent = title;
-    tb.style.fontSize = size + 'px';
-    while (size > 18 && tb.scrollWidth > tb.clientWidth) tb.style.fontSize = (--size) + 'px';   // shrink a long name before cutting it
+    tb.style.fontSize = '';                                        // full size comes from --fs-title
+    if (device !== 'phone') {                                      // a name that does not fit takes the toolbar's words first
+      var mast = tb.parentNode;                                    // (only once shrinking it, as below, would not be enough)
+      mast.classList.remove('tight');
+      tb.style.fontSize = '17px';
+      mast.classList.toggle('tight', tb.scrollWidth > tb.clientWidth && tb.clientWidth < 140);        // a long name is cut short; the words go only when the name has almost no room
+      tb.style.fontSize = '';
+    }
+    var size = parseFloat(getComputedStyle(tb).fontSize);
+    while (size > 17 && tb.scrollWidth > tb.clientWidth) tb.style.fontSize = (--size) + 'px';   // shrink a long name before cutting it
     $('titleBtn').setAttribute('aria-label', title + ', board settings');
     document.title = title;
 
@@ -1242,21 +1841,34 @@
     });
     var v = verdict(counts, n);
     $('summary').innerHTML = parts.join('') + (v ? '<span class="verdict">' + esc(v) + '</span>' : '');
+    document.documentElement.style.setProperty('--plate-h', document.querySelector('.mast').offsetHeight + 'px');
+    if (detail.open) refreshDetail();
 
     $('empty').hidden = n > 0;
     board.hidden = n === 0;
     if (!n) { board.innerHTML = ''; return; }
 
     // The header above is final now, so the space left for the board can be measured
-    var plan = planBoard(n);
+    var L = layoutNow(), plan = planBoard(n, L), focused = document.activeElement;
+    var focusedId = focused && focused.classList.contains('tile') ? focused.dataset.id : null;
+    board.style.setProperty('--gap', L.gap + 'px');
+    board.style.width = plan.w < L.maxW ? '' : (plan.w * plan.cols + L.gap * (plan.cols - 1)) + 'px';
+    board.style.marginTop = plan.top ? plan.top + 'px' : '';
     board.style.setProperty('--cols', plan.cols);
     board.style.setProperty('--row', plan.h + 'px');
     var spare = plan.cols * plan.rows - n;
+    // The last tile fills the spare cells, but never past the widest a tile may be: then it spans what
+    // fits and the short last row is centred instead (no cap on a phone, so nothing changes there)
+    var lastSpan = spare + 1, lastRow = (plan.rows - 1) * plan.cols;
+    while (lastSpan > 1 && plan.w * lastSpan + L.gap * (lastSpan - 1) > L.maxW) lastSpan--;
+    var shift = Math.round((spare + 1 - lastSpan) * (plan.w + L.gap) / 2);
     board.innerHTML = data.metrics.map(function (m, i) {
-      var span = i === n - 1 ? spare + 1 : 1;
-      var w = plan.w * span + GAP * (span - 1);
-      return tileHTML(m, states[i], trendOf(m), w, plan.h, span);
+      var span = i === n - 1 ? lastSpan : 1;
+      var w = plan.w * span + L.gap * (span - 1);
+      return tileHTML(m, states[i], trendOf(m), w, plan.h, span, L, i >= lastRow ? shift : 0);
     }).join('');
+    if (focusedId && tileFor(focusedId)) tileFor(focusedId).focus({ preventScroll: true });   // redrawing must not lose the keyboard's place
+    if (device !== 'phone') markSelected();
 
     // Large tiles: show as many whole lines of the description as there is room for (two at most)
     Array.prototype.forEach.call(board.querySelectorAll('.tile-desc'), function (d) {
@@ -1269,20 +1881,33 @@
     });
   }
 
+  function tileFor(id) {
+    return Array.prototype.filter.call(board.querySelectorAll('.tile'), function (t) { return t.dataset.id === id; })[0];
+  }
+
   var relayout = 0;
   function onResize() {
     cancelAnimationFrame(relayout);
-    relayout = requestAnimationFrame(render);
+    relayout = requestAnimationFrame(function () {
+      applyDevice(); render();
+      var sel = paneOpen() && tileFor(openId);
+      if (sel) sel.scrollIntoView({ block: 'nearest' });   // the selected tile stays in view beside or above the pane
+    });
   }
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', onResize);
+  ['(pointer: coarse)', '(hover: hover)'].forEach(function (q) {
+    var mq = matchMedia(q);
+    if (mq.addEventListener) mq.addEventListener('change', onResize); else mq.addListener(onResize);
+  });
 
   /* ---------- Presentation mode: no buttons, nothing opens, tap anywhere to leave ---------- */
   var wakeLock = null;
   function present(on) {
+    if (on && device !== 'phone') closePane(false, true);   // the pane is hidden with the tools; render() below re-plans
     document.body.classList.toggle('presenting', on);
     if (on) {
-      toast('Presentation mode. Tap anywhere to exit.');
+      toast(device === 'desktop' ? 'Presentation mode. Click anywhere or press Esc to exit.' : 'Presentation mode. Tap anywhere to exit.');
       try {
         if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {});
       } catch (e) { /* the screen may dim as usual */ }
@@ -1290,8 +1915,41 @@
       hideToast();
       if (wakeLock) { try { wakeLock.release(); } catch (e) { /* already released */ } wakeLock = null; }
     }
+    if (device === 'desktop' || !on) stage(on);
     render();
   }
+  // Desktop: full screen where the browser allows it, and the pointer hides after three seconds without moving
+  var idleTimer = 0, wasFull = false;
+  function wakePointer() {
+    document.body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { document.body.classList.add('idle'); }, 3000);
+  }
+  function leaveFullScreen() {
+    if (!document.fullscreenElement || !document.exitFullscreen) return;
+    try { var left = document.exitFullscreen(); if (left && left.catch) left.catch(function () {}); } catch (e) { /* already out */ }
+  }
+  function stage(on) {
+    clearTimeout(idleTimer);
+    document.body.classList.remove('idle');
+    document.removeEventListener('mousemove', wakePointer);
+    if (!on) { if (wasFull) leaveFullScreen(); return; }
+    wakePointer();
+    document.addEventListener('mousemove', wakePointer);
+    try {
+      var root = document.documentElement, asked = root.requestFullscreen && root.requestFullscreen();
+      if (asked && asked.then) asked.then(function () {
+        wasFull = true;
+        if (!document.body.classList.contains('presenting')) leaveFullScreen();   // left again before the browser got there
+      }, function () { /* not allowed: present inside the window */ });
+    } catch (e) { /* present inside the window */ }
+  }
+  document.addEventListener('fullscreenchange', function () {
+    if (document.fullscreenElement) { wasFull = true; return; }
+    var left = wasFull;
+    wasFull = false;
+    if (left && document.body.classList.contains('presenting')) present(false);   // Esc or the browser's own exit
+  });
   document.addEventListener('click', function (e) {
     if (!document.body.classList.contains('presenting')) return;
     e.preventDefault(); e.stopPropagation();
@@ -1301,6 +1959,7 @@
   /* ---------- Detail sheet ---------- */
   var detail = $('detail');
   var openId = null;
+  var detailModal = true;   // false when #detail is a pane opened with show() instead of a sheet
 
   function meterHTML(m) {
     var v = current(m), up = m.dir === 'up';
@@ -1329,21 +1988,101 @@
     return (t.way === 'up' ? 'Up ' : 'Down ') + fmtExact(diff) + ' from ' + fmtExact(t.prev) + '. ' + (t.tone === 'good' ? 'Good.' : 'Not good.');
   }
 
-  function showDetail(id) {
+  // Open the detail for a metric: a sheet on a phone, the pane on wider layouts
+  function openDetail(id) {
     var m = find(id);
     if (!m) return;
+    if (device !== 'phone') { openPane(m); return; }
     openId = id;
+    fillDetail(m);
+    $('logValue').value = '';
+    detailModal = true;
+    openSheet(detail);
+    fitDetailValue(m);
+  }
+  // Called by render() while the detail is open. Leaves a half-typed new value alone.
+  function refreshDetail() {
+    var m = find(openId);
+    if (!m) { if (detailModal) detail.close(); else closePane(false, true); return; }
+    fillDetail(m);
+    fitDetailValue(m);
+    if (!detailModal) fitRecent(m);
+  }
+  // Saving closes the sheet; a pane stays open and is refreshed by render()
+  function closeDetailSheet() { if (detail.open && detailModal) detail.close(); }
+
+  /* ---------- The pane: #detail opened with show() beside the board (html[data-pane="side"]) or under it
+     ("bottom"). It is not modal, so Esc, the selected tile and where focus goes are all handled here. ---------- */
+  function paneOpen() { return detail.open && !detailModal; }
+  function openPane(m) {
+    var root = document.documentElement, fresh = !paneOpen() || openId !== m.id;
+    if (detail.open && detailModal) detail.close();        // a sheet left over from the phone layout
+    if (fresh) $('logValue').value = '';
+    openId = m.id;
+    detailModal = false;
+    root.classList.add('inspecting');                      // CSS makes room first, so render() plans the board around the pane
+    if (!detail.open) detail.show();
+    render();                                              // fills the pane (refreshDetail) and marks the tile
+    if (fresh) detail.scrollTop = 0;
+    var tile = tileFor(m.id);
+    if (tile) {                                            // show() moved focus into the pane: the tile keeps it, so arrow keys carry on
+      tile.focus({ preventScroll: true });
+      tile.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  // refocus: put focus back on the tile. noRender: the caller is about to render() anyway.
+  function closePane(refocus, noRender) {
+    var root = document.documentElement, was = root.classList.contains('inspecting'), id = openId;
+    root.classList.remove('inspecting');
+    if (paneOpen()) detail.close();
+    detailModal = true;
+    if (!was || noRender) return;
+    render();
+    var tile = refocus && tileFor(id);
+    if (tile) tile.focus({ preventScroll: true });
+  }
+  detail.addEventListener('close', function () {           // however it was closed, the board gets its space back
+    if (!detail.open && document.documentElement.classList.contains('inspecting')) closePane(false);
+  });
+  function markSelected() {
+    var on = paneOpen() ? openId : null;
+    Array.prototype.forEach.call(board.querySelectorAll('.tile'), function (t) {
+      var sel = t.dataset.id === on;
+      t.classList.toggle('sel', sel);
+      if (sel) t.setAttribute('aria-expanded', 'true'); else t.removeAttribute('aria-expanded');
+    });
+  }
+  // Recent values stay on one line: drop the oldest until they fit
+  function fitRecent(m) {
+    var el = $('dRecent'), n = Math.min(8, m.history.length);
+    while (n > 2 && el.scrollWidth > el.clientWidth) el.innerHTML = recentHTML(m.history.slice(-(--n)));
+  }
+  function recentHTML(values) {
+    return '<b>Last ' + values.length + ' values</b> ' + values.map(function (v) { return esc(fmtExact(v)); }).join(' \u00b7 ');
+  }
+
+  // The value is 56px, or as large as fits beside the sparkline; a long unit drops to its own line first
+  function fitDetailValue(m) {
+    var row = $('dPanel').querySelector('.d-main'), room = row.clientWidth - ($('dSpark').offsetWidth ? $('dSpark').offsetWidth + 12 : 0);
+    if (room <= 0) return;
+    var b = $('dValue').querySelector('b'), unit = $('dValue').querySelector('span');
+    var per = widthOf(b.textContent, 700, '--font-fig') * 1.03;
+    var beside = (room - (unit ? widthOf(unit.textContent, 600, '--font') * 16 * 1.03 + 6 : 0)) / per;
+    var size = beside >= 40 ? beside : room / per;
+    b.style.fontSize = clamp(size, 20, 56).toFixed(1) + 'px';
+  }
+
+  function fillDetail(m) {
     var s = statusOf(m), t = trendOf(m), short = fmt(current(m)), exact = fmtExact(current(m));
-    var len = short.length + (unitOf(m).glued ? 1 : 0);
     $('dName').textContent = m.name;
     $('dValue').innerHTML = valueHTML(m, short);
-    $('dValue').className = 'value' + (len >= 6 ? ' longer' : len >= 4 ? ' long' : '');
+    $('dPanel').className = 'd-panel ' + s;
     $('dExact').textContent = short === exact ? '' : 'Exactly ' + withUnit(m, exact);
     $('dExact').hidden = short === exact;
-    $('dSpark').innerHTML = spark(m.history, 120, 44, 0.5, 36);
+    $('dSpark').innerHTML = spark(m.history, 120, 48, 0.75, 36, 1.25);
     $('dState').innerHTML =
-      '<span class="chip ' + s + '">' + ICONS[s] + STATE_LABEL[s] + '</span>' +
-      (t.way ? '<span class="chip plain">' + ICONS[t.way] + TREND_LABEL[t.way] + '</span>' : '');
+      '<span class="state"><span class="badge">' + ICONS[s] + '</span>' + STATE_LABEL[s] + '</span>' +
+      (t.way ? '<span class="trend"><span class="arrow">' + ICONS[t.way] + '</span>' + TREND_LABEL[t.way] + '</span>' : '');
     var dt = $('dTrend');
     dt.textContent = trendSentence(m, t);
     dt.className = 'd-trend' + (t.forced ? '' : t.tone === 'good' ? ' good' : t.tone === 'bad' ? ' bad' : '');
@@ -1354,13 +2093,16 @@
     $('dLimits').textContent = limitsText(m);
     $('dDesc').textContent = m.desc || '';
     $('dDesc').hidden = !m.desc;
-    $('logValue').value = '';
-    openSheet(detail);
+    var recent = m.history.slice(-8);
+    $('dRecent').innerHTML = recent.length > 1 ? recentHTML(recent) : '';
+    $('dRecent').hidden = recent.length < 2;
   }
 
   board.addEventListener('click', function (e) {
     var tile = e.target.closest('.tile');
-    if (tile) showDetail(tile.dataset.id);
+    if (!tile) return;
+    if (paneOpen() && openId === tile.dataset.id) { closePane(true); return; }   // the selected tile closes its pane
+    openDetail(tile.dataset.id);
   });
 
   $('logForm').addEventListener('submit', function (e) {
@@ -1369,8 +2111,9 @@
     if (!m || !isNum(v)) return;
     var snap = snapshot();
     m.history = m.history.concat([v]).slice(-MAX_HISTORY);
+    $('logValue').value = '';
     save(); render();
-    detail.close();
+    closeDetailSheet();
     toast('Logged ' + withUnit(m, fmtExact(v)) + ' for ' + m.name + '.', snap);
   });
 
@@ -1452,7 +2195,8 @@
     $('fTrend').value = m ? (m.trend || 'auto') : 'auto';
     $('eError').textContent = '';
     // Folded unless this metric already uses something inside
-    $('moreOpts').open = !!m && (!!m.desc || (m.trend && m.trend !== 'auto') || (m.dir === 'down' && !(isNum(m.green) && isNum(m.red))));
+    // On wider layouts it is the form's second column and always open
+    $('moreOpts').open = device !== 'phone' || (!!m && (!!m.desc || (m.trend && m.trend !== 'auto') || (m.dir === 'down' && !(isNum(m.green) && isNum(m.red)))));
     syncRule();
     syncEditTools();
     openSheet(editor, m ? $('editForm') : $('fName'));
@@ -1501,7 +2245,7 @@
     eDirty = false;
     if (another) { openEditor(null); toast('Added ' + name + '.'); return; }
     editor.close();
-    if (detail.open) detail.close();
+    closeDetailSheet();
   }
   $('editForm').addEventListener('submit', function (e) { e.preventDefault(); saveEditor(false); });
   $('saveMoreBtn').addEventListener('click', function () { saveEditor(true); });
@@ -1519,7 +2263,6 @@
     save(); render();
     eDirty = false;
     editor.close();
-    if (detail.open) detail.close();
     toast('Deleted ' + m.name + '.', snap);
   });
   function moveMetric(step) {
@@ -1554,7 +2297,7 @@
     var all = data.units.slice();
     Object.keys(inUse).forEach(function (u) { if (all.indexOf(u) < 0) all.push(u); });
     $('unitsNote').textContent = all.length
-      ? 'Tap a unit to remove it from the list. Units a metric still uses stay until that metric changes.'
+      ? 'Select a unit to remove it from the list. Units a metric still uses stay until that metric changes.'
       : 'None yet. Choose "Add your own\u2026" under Measured in to make one.';
     $('unitsList').innerHTML = all.map(function (u) {
       if (inUse[u]) return '<span class="unit-chip used">' + esc(u) + ' <small>in use</small></span>';
@@ -1574,6 +2317,7 @@
     $('resetFold').open = false;
     openSheet(boardDlg);
   }
+  $('fLayout').addEventListener('change', function () { setLayout($('fLayout').value); });
   $('titleBtn').addEventListener('click', openBoard);
   $('boardForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -1998,9 +2742,17 @@
     deliver(toXlsx(toRows()), fileStem() + '.xlsx');
   });
   $('impBtn').addEventListener('click', function () { $('impFile').click(); });
+  function openData() { dataHome(); openSheet(dataDlg); }
   $('impFile').addEventListener('change', async function () {
-    var file = this.files && this.files[0];
+    await importFile(this.files && this.files[0]);
+    this.value = '';
+  });
+  // Read a file and show the import preview (or what went wrong), opening Import / export if it isn't already
+  async function importFile(file) {
     if (!file) return;
+    if (!dataDlg.open) openSheet(dataDlg);
+    pending = null;
+    $('xHome').hidden = false; $('xPreview').hidden = true;
     $('xError').textContent = '';
     var result;
     try {
@@ -2013,7 +2765,6 @@
         ? 'This browser can\'t open Excel files. Save the file as CSV and import that instead.'
         : 'That file couldn\'t be read. Use a CSV or .xlsx laid out like the export.' };
     }
-    this.value = '';
     if (result.error) { $('xError').textContent = result.error; return; }
     pending = result;
     var values = result.metrics.reduce(function (n, m) { return n + m.history.length; }, 0);
@@ -2028,7 +2779,7 @@
     $('impReplace').textContent = 'Replace all ' + plural(n, 'metric');
     $('impReplace').hidden = !n; $('xMergeNote').hidden = !n;
     $('xHome').hidden = true; $('xPreview').hidden = false;
-  });
+  }
   function finishImport(replace) {
     if (!pending) return;
     var snap = snapshot(), count = pending.metrics.length;
@@ -2119,7 +2870,7 @@
     for (var i = 0; i < (data.metrics.length ? 3 : 8); i++) tableRow(null);
     $('tError').textContent = '';
     $('tMode').value = data.tableMode === 'replace' ? 'replace' : 'log';
-    setColumns(window.innerWidth >= 700);
+    setColumns(device !== 'phone' || (window.innerWidth >= 700 && !document.documentElement.classList.contains('phone-column')));
     tableDlg.showModal();
     $('tClose').focus({ preventScroll: true });
     document.querySelector('.t-scroll').scrollTop = 0;
@@ -2288,21 +3039,188 @@
   });
 
   /* ---------- More menu wiring ---------- */
+  function startPresenting() { present(true); }
   fromMore('mTable', openTable);
-  fromMore('mData', function () { dataHome(); openSheet(dataDlg); });
-  fromMore('mPresent', function () { present(true); });
+  fromMore('mData', openData);
+  fromMore('mPresent', startPresenting);
   fromMore('mBoard', openBoard);
+  // The same four, straight from the toolbar on wide layouts
+  $('tbTable').addEventListener('click', openTable);
+  $('tbData').addEventListener('click', openData);
+  $('tbPresent').addEventListener('click', startPresenting);
+  $('tbBoard').addEventListener('click', openBoard);
+
+  /* ---------- Wider layouts: what follows the device, keys, dropping a file ---------- */
+  var KEYS = [['addBtn', 'Add metric', 'N'], ['tbTable', 'Edit all metrics', 'T'], ['tbData', 'Import / export', 'I'],
+    ['tbPresent', 'Presentation mode', 'P'], ['tbBoard', 'Board settings', 'S']];
+  var SAVE_KEY = (/Mac|iPhone|iPad/.test(navigator.platform) ? 'Cmd' : 'Ctrl') + '+S';
+  // Called by applyDevice(): tooltips and notes that only make sense with a keyboard, and anything a
+  // dialog left open needs when the layout changes under it
+  function syncChrome() {
+    var desk = device === 'desktop';
+    KEYS.forEach(function (k) {
+      var el = $(k[0]);
+      if (desk) { el.title = k[1] + ' (' + k[2] + ')'; el.setAttribute('aria-keyshortcuts', k[2]); }
+      else { el.removeAttribute('title'); el.removeAttribute('aria-keyshortcuts'); }
+    });
+    if (desk) $('tSave').title = 'Save all (' + SAVE_KEY + ')'; else $('tSave').removeAttribute('title');
+    $('keysNote').hidden = !desk;
+    $('dropHint').hidden = !desk;
+    if (!desk) showDrop(false);
+    if (device === 'phone') return;
+    if (editor.open) $('moreOpts').open = true;
+    if (tableDlg.open && window.innerWidth >= 1024) setColumns(true);   // the columns button is hidden from there up
+  }
+  function presenting() { return document.body.classList.contains('presenting'); }
+  // A sheet or modal is open (the pane does not count)
+  function modalOpen(except) {
+    return Array.prototype.some.call(document.querySelectorAll('dialog'), function (dlg) {
+      return dlg.open && dlg !== except && !(dlg === detail && !detailModal);
+    });
+  }
+  function focusedTile() {
+    var el = document.activeElement;
+    return el && el.classList.contains('tile') ? el : null;
+  }
+  // Arrow keys: left and right follow the reading order, up and down go to the nearest tile in the next row
+  function moveTile(key) {
+    var tiles = Array.prototype.slice.call(board.querySelectorAll('.tile'));
+    var from = focusedTile() || (paneOpen() ? tileFor(openId) : null), to = null;
+    if (!tiles.length) return;
+    if (!from) to = tiles[0];
+    else if (key === 'ArrowLeft') to = tiles[tiles.indexOf(from) - 1];
+    else if (key === 'ArrowRight') to = tiles[tiles.indexOf(from) + 1];
+    else {
+      var a = from.getBoundingClientRect(), mid = a.left + a.width / 2, down = key === 'ArrowDown', best = Infinity;
+      tiles.forEach(function (t) {
+        var b = t.getBoundingClientRect(), rows = down ? b.top - a.top : a.top - b.top;
+        if (rows < 2) return;
+        var d = rows * 10000 + Math.abs(b.left + b.width / 2 - mid);
+        if (d < best) { best = d; to = t; }
+      });
+    }
+    if (!to) return;
+    to.focus();
+    if (paneOpen()) openDetail(to.dataset.id);            // an open pane follows the focus
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented) return;
+    if (e.key === 'Escape' && presenting() && !modalOpen()) { e.preventDefault(); present(false); return; }   // any layout, whenever there is a keyboard
+    if (device === 'phone') return;
+    var key = e.key || '', modal = modalOpen();
+    if (key === 'Escape') {                                // a modal closes itself; the pane and presentation mode need telling
+      showDrop(false);
+      if (modal) return;
+      if (presenting()) { e.preventDefault(); present(false); }
+      else if (paneOpen()) { e.preventDefault(); closePane(true); }
+      return;
+    }
+    if (key === 'Tab' && !modal && paneOpen() && !e.ctrlKey && !e.metaKey && !e.altKey) {   // Tab steps from the selected tile into its pane, and back
+      var selTile = tileFor(openId), stops = Array.prototype.filter.call(detail.querySelectorAll('button, input, select, textarea'), function (el) {
+        return !el.disabled && el.offsetParent !== null;
+      });
+      if (!e.shiftKey && stops.length && document.activeElement === selTile) { e.preventDefault(); stops[0].focus(); return; }
+      if (e.shiftKey && selTile && document.activeElement === stops[0]) { e.preventDefault(); selTile.focus(); return; }
+    }
+    if (device !== 'desktop' || modal || presenting() || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    var at = e.target, tile = focusedTile();
+    if (at && at.closest && at.closest('input, textarea, select, [contenteditable]')) return;
+    if (key === 'Enter') {                                 // Enter opens; it never closes the pane it has just opened
+      if (tile && paneOpen() && openId === tile.dataset.id) e.preventDefault();
+      return;
+    }
+    if (/^Arrow/.test(key)) { e.preventDefault(); moveTile(key); return; }
+    var id = paneOpen() ? openId : tile ? tile.dataset.id : null;
+    switch (key.toLowerCase()) {
+      case 'n': addMetric(); break;
+      case 'e': if (find(id)) openEditor(find(id)); break;
+      case 'l':
+        if (!find(id)) break;
+        if (!paneOpen()) openDetail(id);
+        $('logValue').focus();
+        break;
+      case 't': openTable(); break;
+      case 'i': openData(); break;
+      case 'p': startPresenting(); break;
+      case 's': openBoard(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  // Table, desktop: Enter moves down a row (Shift+Enter up) and Ctrl or Cmd+S saves
+  tableDlg.addEventListener('keydown', function (e) {
+    if (device !== 'desktop') return;
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 's') { e.preventDefault(); $('tSave').click(); return; }
+    var ctl = e.target;
+    if (e.key !== 'Enter' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing || !ctl.matches('#tBody input')) return;
+    e.preventDefault();
+    var next = ctl.closest('tr');
+    do { next = e.shiftKey ? next.previousElementSibling : next.nextElementSibling; } while (next && next.classList.contains('gone'));
+    if (!next && !e.shiftKey) next = tableRow(null);
+    if (!next) return;
+    var cell = cellOf(next, ctl.dataset.f);
+    cell.focus();
+    cell.select();
+  });
+
+  // Desktop: drop a .csv or .xlsx anywhere on the window to import it
+  var dropZone = $('dropZone'), dragDepth = 0;
+  function hasFiles(e) {
+    var types = e.dataTransfer && e.dataTransfer.types;
+    return !!types && Array.prototype.indexOf.call(types, 'Files') >= 0;
+  }
+  // Not while presenting, and not over a form that may hold unsaved work; Import / export itself is fine
+  function canDrop() { return device === 'desktop' && !presenting() && !modalOpen(dataDlg); }
+  function showDrop(on) {
+    if (dropZone.hidden === !on) return;
+    dropZone.hidden = !on;
+    try {                                                  // the top layer, where there is one, so it also covers an open dialog
+      if (on && dropZone.showPopover) { dropZone.setAttribute('popover', 'manual'); dropZone.showPopover(); }
+      else if (!on && dropZone.hasAttribute('popover')) { dropZone.hidePopover(); dropZone.removeAttribute('popover'); }
+    } catch (e) { dropZone.removeAttribute('popover'); }
+    if (!on) dragDepth = 0;
+  }
+  window.addEventListener('dragenter', function (e) {
+    if (device !== 'desktop' || !hasFiles(e)) return;
+    e.preventDefault();
+    dragDepth++;
+    if (canDrop()) showDrop(true);
+  });
+  window.addEventListener('dragover', function (e) {
+    if (device !== 'desktop' || !hasFiles(e)) return;
+    e.preventDefault();                                    // otherwise the browser opens the file in place of the app
+    e.dataTransfer.dropEffect = canDrop() ? 'copy' : 'none';
+  });
+  window.addEventListener('dragleave', function (e) {
+    if (device !== 'desktop' || !hasFiles(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) showDrop(false);
+  });
+  window.addEventListener('drop', function (e) {
+    if (device !== 'desktop' || !hasFiles(e)) return;
+    e.preventDefault();
+    var file = canDrop() && e.dataTransfer.files && e.dataTransfer.files[0];
+    dragDepth = 0;
+    showDrop(false);
+    if (file) importFile(file);
+  });
 
   /* ---------- Closing sheets ---------- */
   document.querySelectorAll('dialog').forEach(function (dlg) {
     if (dlg === tableDlg || dlg === editor) return;   // these two ask before discarding changes
     dlg.addEventListener('click', function (e) {
+      if (dlg === detail && !detailModal) {                // the pane: only its close button closes it
+        if (e.target.closest('[data-close]')) closePane(true);
+        return;
+      }
       if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
     });
   });
 
   $('ver').textContent = 'Version ' + VERSION;
   data = load();
+  applyDevice();
   render();
 })();
 </script>
